@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "rnaseq_map"
+description: Download, trim and map RNA-seq reads
+keywords:
+  - rna-seq
+  - fastq
+  - trimming
+  - alignment
+components:
+  - fastq_download_prefetch_fasterqdump_sratools
+  - trimmomatic
+  - fastqc
+  - fastq_align_hisat2
+input:
+  - ch_fastq:
+      type: file
+      description: |
+        RNA-seq reads. meta has id, genome and single_end
+        Structure: [ val(meta), [ path(reads) ] ]
+      pattern: "*.{fastq,fq}.gz"
+  - ch_runs:
+      type: string
+      description: |
+        Accessions of runs to download
+        Structure: [ val(meta), val(accession) ]
+  - ch_index:
+      type: directory
+      description: |
+        HISAT2 index of each genome
+        Structure: [ val(genome), path(index) ]
+output:
+  - bam:
+      type: file
+      description: |
+        Sorted alignments
+        Structure: [ val(meta), path(bam) ]
+      pattern: "*.bam"
+  - flagstat:
+      type: file
+      description: |
+        Number of mapped reads
+        Structure: [ val(meta), path(flagstat) ]
+      pattern: "*.flagstat"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

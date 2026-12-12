@@ -30,7 +30,7 @@ workflow RNASEQ_INPUT {
 
     def ch_fastq = ch_own.fastq.map { genome, reads, _accession ->
         def name = reads[0].name.replaceFirst(/\.f(ast)?q\.gz$/, '').replaceFirst(/_R?1(_001)?$/, '')
-        [ [ id: "${genome}.${name}", genome: genome, single_end: reads.size() == 1, role: 'annotation' ], reads ]
+        [ [ id: "${genome}.${name}", genome: genome, single_end: reads.size() == 1, role: 'annotation', own: true ], reads ]
     }
 
     //
@@ -51,7 +51,7 @@ workflow RNASEQ_INPUT {
             by: 0
         )
         .map { accession, genome, layout ->
-            [ [ id: "${genome}.${accession}", genome: genome, single_end: layout == 'SINGLE', role: 'annotation' ], accession ]
+            [ [ id: "${genome}.${accession}", genome: genome, single_end: layout == 'SINGLE', role: 'annotation', own: true ], accession ]
         }
 
     //
@@ -92,7 +92,7 @@ workflow RNASEQ_INPUT {
     def ch_public_runs = SELECTRNASEQRUNS.out.tsv
         .splitCsv(header: true, sep: '\t')
         .map { meta, run ->
-            [ [ id: "${meta.id}.${run.Run}", genome: meta.id, single_end: run.LibraryLayout == 'SINGLE', role: run.role ], run.Run ]
+            [ [ id: "${meta.id}.${run.Run}", genome: meta.id, single_end: run.LibraryLayout == 'SINGLE', role: run.role, own: false ], run.Run ]
         }
 
     // A run that the user chose can also be one of the public runs, and should only be used once
@@ -100,10 +100,10 @@ workflow RNASEQ_INPUT {
         .mix(ch_public_runs)
         .map { meta, accession -> [ meta.id, meta, accession ] }
         .groupTuple()
-        .map { _id, metas, accessions -> [ metas.find { meta -> meta.role == 'annotation' } ?: metas[0], accessions[0] ] }
+        .map { _id, metas, accessions -> [ metas.find { meta -> meta.own } ?: metas[0], accessions[0] ] }
 
     emit:
-    fastq    = ch_fastq                        // channel: [ val(meta), [ path(reads) ] ]; meta has id, genome, single_end and role
+    fastq    = ch_fastq                        // channel: [ val(meta), [ path(reads) ] ]; meta has id, genome, single_end, role and own
     runs     = ch_runs                         // channel: [ val(meta), val(accession) ]; role is 'annotation' or 'reserve'
     selected = SELECTRNASEQRUNS.out.tsv        // channel: [ val(meta), path(tsv) ]; public runs chosen for each genome
 }

@@ -1,0 +1,135 @@
+nextflow_workflow {
+
+    name "Test Subworkflow RNASEQ_EVIDENCE"
+    script "../main.nf"
+    workflow "RNASEQ_EVIDENCE"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "rnaseq_evidence"
+
+    // Each genome should have two good libraries. Genome 'one' has two first choices, and genome 'two' has one
+
+    test("maps the user's own reads to their genome") {
+
+        setup {
+            run("GUNZIP") {
+                script "../../../../modules/nf-core/gunzip/main.nf"
+                process {
+                    """
+                    input[0] = [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ]
+                    """
+                }
+            }
+        }
+
+        when {
+            workflow {
+                """
+                input[0] = GUNZIP.out.gunzip.mix(
+                    channel.of([ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ])
+                )
+                def reads = [
+                    file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                    file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                ]
+                input[1] = channel.of(
+                    [ [ id:'apis_mellifera.paired', genome:'apis_mellifera', single_end:false, role:'annotation', own:true ], reads ],
+                    [ [ id:'apis_mellifera.single', genome:'apis_mellifera', single_end:true, role:'annotation', own:true ], [ reads[0] ] ],
+                    [ [ id:'bombus_terrestris.wrong_species', genome:'bombus_terrestris', single_end:false, role:'annotation', own:true ], reads ]
+                )
+                input[2] = channel.empty()
+                input[3] = 3
+                input[4] = 1000000
+                input[5] = 'standard'
+                """
+            }
+        }
+
+        then {
+            def libraries = [:]
+            workflow.out.libraries.each { meta, library -> libraries[meta.id as String] = library }
+            assert workflow.success
+            assertAll(
+                // 4,000 pairs were simulated from this genome. The user's own libraries don't need 'min_mapped_reads'
+                { assert libraries['apis_mellifera.paired'].reads > 7800 },
+                { assert libraries['apis_mellifera.single'].reads > 3900 },
+                { assert libraries['apis_mellifera.paired'].used && libraries['apis_mellifera.single'].used },
+                // Both libraries are grouped for their genome. The reads from the wrong species don't map, so that library isn't used
+                { assert libraries['bombus_terrestris.wrong_species'].reads < 100 },
+                { assert workflow.out.bam.collect { genome, bams -> "${genome} ${bams.size()}" as String }.contains('apis_mellifera 2') }
+            )
+        }
+    }
+
+    test("standard - uses the reserve if the first choices have too few reads - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def genome = file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true)
+                input[0] = channel.of([ [ id:'one' ], genome ], [ [ id:'two' ], genome ], [ [ id:'no_rnaseq' ], genome ])
+                input[1] = channel.empty()
+                input[2] = channel.of(
+                    [ [ id:'one.SRR1', genome:'one', single_end:false, role:'annotation', own:false ], 'SRR1' ],
+                    [ [ id:'one.SRR2', genome:'one', single_end:true, role:'annotation', own:false ], 'SRR2' ],
+                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', own:false ], 'SRR3' ],
+                    [ [ id:'two.SRR4', genome:'two', single_end:false, role:'annotation', own:false ], 'SRR4' ],
+                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', own:false ], 'SRR5' ]
+                )
+                input[3] = 2
+                input[4] = 1000
+                input[5] = 'standard'
+                """
+            }
+        }
+
+        then {
+            // Stub libraries have no mapped reads
+            def libraries = workflow.out.libraries.collect { meta, library -> "${meta.id} ${library.used}" as String }.sort()
+            assert workflow.success
+            assertAll(
+                { assert libraries == [ 'one.SRR1 false', 'one.SRR2 false', 'one.SRR3 false', 'two.SRR4 false', 'two.SRR5 false' ] },
+                { assert workflow.out.bam.size() == 0 }
+            )
+        }
+    }
+
+    test("original - only uses the reserve if there are too few libraries - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def genome = file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true)
+                input[0] = channel.of([ [ id:'one' ], genome ], [ [ id:'two' ], genome ], [ [ id:'no_rnaseq' ], genome ])
+                input[1] = channel.empty()
+                input[2] = channel.of(
+                    [ [ id:'one.SRR1', genome:'one', single_end:false, role:'annotation', own:false ], 'SRR1' ],
+                    [ [ id:'one.SRR2', genome:'one', single_end:true, role:'annotation', own:false ], 'SRR2' ],
+                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', own:false ], 'SRR3' ],
+                    [ [ id:'two.SRR4', genome:'two', single_end:false, role:'annotation', own:false ], 'SRR4' ],
+                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', own:false ], 'SRR5' ]
+                )
+                input[3] = 2
+                input[4] = 1000
+                input[5] = 'original'
+                """
+            }
+        }
+
+        then {
+            // Stub libraries have no mapped reads
+            def libraries = workflow.out.libraries.collect { meta, library -> "${meta.id} ${library.used}" as String }.sort()
+            assert workflow.success
+            assertAll(
+                // Reads are never counted, so genome 'one' has enough and SRR3 is not needed
+                { assert libraries == [ 'one.SRR1 true', 'one.SRR2 true', 'two.SRR4 true', 'two.SRR5 true' ] },
+                { assert workflow.out.bam.collect { genome, bams -> "${genome} ${bams.size()}" as String }.sort() == [ 'one 2', 'two 2' ] }
+            )
+        }
+    }
+}

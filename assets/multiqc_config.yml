@@ -17,6 +17,8 @@ extra_fn_clean_exts:
     pattern: '^short_summary\.specific\..+_odb\d+(\.\d+)?\.'
   - type: regex
     pattern: '\.(fa|fna|fasta)(\.txt)?$'
+  - type: regex
+    pattern: '\.(paired\.trim|SE\.paired\.trim|sorted)(?=[._]|$)'
 
 disable_version_detection: true
 
@@ -56,8 +58,29 @@ custom_data:
       ylab: "% of assembly"
       cpswitch: false
       stacking: "normal"
+  rnaseq_libraries:
+    section_name: "RNA-seq libraries"
+    description: "Reads of each RNA-seq library that map to its genome, and whether the library is used for gene prediction. Public runs with too few mapped reads are not used."
+    file_format: "tsv"
+    plot_type: "table"
+    pconfig:
+      id: "rnaseq_libraries_table"
+      title: "RNA-seq: libraries"
+      col1_header: "Library"
+    headers:
+      genome:
+        title: "Genome"
+      layout:
+        title: "Layout"
+      mapped_reads:
+        title: "Mapped reads"
+        format: "{:,.0f}"
+      used:
+        title: "Used"
 
 sp:
+  rnaseq_libraries:
+    fn: "rnaseq_libraries.tsv"
   repeats_summary:
     fn: "repeats_summary.tsv"
   fcsgx_contamination:

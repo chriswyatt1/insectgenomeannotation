@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "rnaseq_evidence"
+description: Map the RNA-seq libraries of each genome, and choose which ones to use for gene prediction
+keywords:
+  - rna-seq
+  - alignment
+  - annotation
+components:
+  - hisat2/build
+  - rnaseq_map
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Uncompressed genome assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - ch_fastq:
+      type: file
+      description: |
+        RNA-seq reads. meta has id, genome, single_end, role and own
+        Structure: [ val(meta), [ path(reads) ] ]
+      pattern: "*.{fastq,fq}.gz"
+  - ch_runs:
+      type: string
+      description: |
+        Accessions of runs to download
+        Structure: [ val(meta), val(accession) ]
+  - val_runs:
+      type: integer
+      description: |
+        Use the reserve runs if fewer libraries than this have enough reads
+  - val_min_reads:
+      type: integer
+      description: |
+        Number of mapped reads that a public run needs
+  - val_compat_mode:
+      type: string
+      description: |
+        'standard', or 'original' to do the same as the original scripts
+output:
+  - bam:
+      type: file
+      description: |
+        Alignments to use for each genome. Only genomes with good libraries
+        Structure: [ val(genome), [ path(bam) ] ]
+      pattern: "*.bam"
+  - libraries:
+      type: map
+      description: |
+        Number of mapped reads of each library, and whether it is used
+        Structure: [ val(meta), val(library) ]
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

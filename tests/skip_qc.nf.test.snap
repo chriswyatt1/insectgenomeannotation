@@ -32,7 +32,8 @@
                 "multiqc/multiqc_data/multiqc_sources.txt",
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
-                "pipeline_info/insectgenomeannotation_software_mqc_versions.yml"
+                "pipeline_info/insectgenomeannotation_software_mqc_versions.yml",
+                "rnaseq"
             ],
             [
                 "apis_mellifera.fna.fai:md5,e36e51a1e99ce6418867ecd5ab02e3b6",
@@ -42,7 +43,7 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-12T14:41:27.404953",
+        "timestamp": "2026-12-12T15:39:59.197251",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

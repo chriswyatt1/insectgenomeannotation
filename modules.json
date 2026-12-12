@@ -41,6 +41,16 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
+                    "custom/sratoolsncbisettings": {
+                        "branch": "master",
+                        "git_sha": "d09f9f75fb3d6854578773f0f768265d9bbc5b73",
+                        "installed_by": ["fastq_download_prefetch_fasterqdump_sratools"]
+                    },
+                    "fastqc": {
+                        "branch": "master",
+                        "git_sha": "e53065dc88b45d4764d0149f32d76e6270e1c9d6",
+                        "installed_by": ["modules"]
+                    },
                     "fcsgx/rungx": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
@@ -59,6 +69,16 @@
                     "gunzip": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "hisat2/align": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["fastq_align_hisat2"]
+                    },
+                    "hisat2/build": {
+                        "branch": "master",
+                        "git_sha": "2d1a9bd65d96494ffb62f5b8a060dcb560e02f3b",
                         "installed_by": ["modules"]
                     },
                     "minimap2/align": {
@@ -96,15 +116,75 @@
                         "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["modules"]
                     },
+                    "samtools/flagstat": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["bam_stats_samtools"]
+                    },
+                    "samtools/idxstats": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["bam_stats_samtools"]
+                    },
+                    "samtools/index": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["bam_sort_stats_samtools"]
+                    },
+                    "samtools/sort": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["bam_sort_stats_samtools"]
+                    },
+                    "samtools/stats": {
+                        "branch": "master",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["bam_stats_samtools"]
+                    },
                     "seqkit/seq": {
                         "branch": "master",
                         "git_sha": "b37c02fb23e80372e4857dc6695b699d62fea612",
+                        "installed_by": ["modules"]
+                    },
+                    "sratools/fasterqdump": {
+                        "branch": "master",
+                        "git_sha": "595d15e7378f8e673074e6adb38b3b66e5eafe9b",
+                        "installed_by": ["fastq_download_prefetch_fasterqdump_sratools"]
+                    },
+                    "sratools/prefetch": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["fastq_download_prefetch_fasterqdump_sratools"]
+                    },
+                    "trimmomatic": {
+                        "branch": "master",
+                        "git_sha": "60f2b1ddfd68488e0cf2283c5ce68f6c44ff1722",
                         "installed_by": ["modules"]
                     }
                 }
             },
             "subworkflows": {
                 "nf-core": {
+                    "bam_sort_stats_samtools": {
+                        "branch": "master",
+                        "git_sha": "a582d5633f7df32396681ef4458068e2b509ca91",
+                        "installed_by": ["fastq_align_hisat2"]
+                    },
+                    "bam_stats_samtools": {
+                        "branch": "master",
+                        "git_sha": "a582d5633f7df32396681ef4458068e2b509ca91",
+                        "installed_by": ["bam_sort_stats_samtools"]
+                    },
+                    "fastq_align_hisat2": {
+                        "branch": "master",
+                        "git_sha": "a582d5633f7df32396681ef4458068e2b509ca91",
+                        "installed_by": ["subworkflows"]
+                    },
+                    "fastq_download_prefetch_fasterqdump_sratools": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["subworkflows"]
+                    },
                     "utils_nextflow_pipeline": {
                         "branch": "master",
                         "git_sha": "c2b22d85f30a706a3073387f30380704fcae013b",

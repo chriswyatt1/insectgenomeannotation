@@ -11,6 +11,7 @@ include { DUPLICATED_REGIONS     } from '../subworkflows/local/duplicated_region
 include { REPEATS                } from '../subworkflows/local/repeats'
 include { TE_PROTEINS            } from '../subworkflows/local/te_proteins'
 include { RNASEQ_INPUT           } from '../subworkflows/local/rnaseq_input'
+include { RNASEQ_EVIDENCE        } from '../subworkflows/local/rnaseq_evidence'
 include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -175,6 +176,31 @@ workflow INSECTGENOMEANNOTATION {
         min_mapped_reads,
         compat_mode
     )
+
+    //
+    // SUBWORKFLOW: Map the libraries, and choose which ones to use
+    //
+    RNASEQ_EVIDENCE (
+        PREPARE_GENOME.out.fasta,
+        RNASEQ_INPUT.out.fastq,
+        RNASEQ_INPUT.out.runs,
+        sra_runs,
+        min_mapped_reads,
+        compat_mode
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(RNASEQ_EVIDENCE.out.multiqc_files)
+
+    // List the libraries with their number of mapped reads, for the user and for the MultiQC report
+    def ch_rnaseq_libraries = RNASEQ_EVIDENCE.out.libraries
+        .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.used ? 'yes' : 'no' ].join('\t') }
+        .collectFile(
+            storeDir: "${outdir}/rnaseq",
+            name: 'rnaseq_libraries.tsv',
+            seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'used' ].join('\t'),
+            sort: true,
+            newLine: true
+        )
+    ch_multiqc_files = ch_multiqc_files.mix(ch_rnaseq_libraries)
 
     //
     // Collate and save software versions
