@@ -1,0 +1,47 @@
+lint:
+  files_exist:
+    - conf/igenomes.config
+    - conf/igenomes_ignored.config
+    - assets/email_template.html
+    - assets/sendmail_template.txt
+    - assets/email_template.txt
+    - CODE_OF_CONDUCT.md
+    - assets/nf-core-insectgenomeannotation_logo_light.png
+    - docs/images/nf-core-insectgenomeannotation_logo_light.png
+    - docs/images/nf-core-insectgenomeannotation_logo_dark.png
+    - .github/ISSUE_TEMPLATE/config.yml
+    - .github/workflows/awstest.yml
+    - .github/workflows/awsfulltest.yml
+  files_unchanged:
+    - .prettierignore
+    - .prettierignore
+    - CODE_OF_CONDUCT.md
+    - assets/nf-core-insectgenomeannotation_logo_light.png
+    - docs/images/nf-core-insectgenomeannotation_logo_light.png
+    - docs/images/nf-core-insectgenomeannotation_logo_dark.png
+    - .github/ISSUE_TEMPLATE/bug_report.yml
+    - .github/PULL_REQUEST_TEMPLATE.md
+    - assets/email_template.txt
+    - docs/README.md
+  multiqc_config:
+    - report_comment
+  nextflow_config:
+    - manifest.name
+    - manifest.homePage
+nf_core_version: 4.2.2
+repository_type: pipeline
+template:
+  author: Chris Wyatt
+  description: Annotation of insect genomes, from assembly quality control and repeat
+    masking to gene prediction and functional annotation
+  force: false
+  is_nfcore: false
+  name: insectgenomeannotation
+  org: chriswyatt1
+  outdir: .
+  skip_features:
+    - igenomes
+    - email
+    - gpu
+    - rocrate
+  version: 1.0.0dev
