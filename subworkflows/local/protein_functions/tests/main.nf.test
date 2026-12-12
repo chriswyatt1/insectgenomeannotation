@@ -1,0 +1,123 @@
+nextflow_workflow {
+
+    name "Test Subworkflow PROTEIN_FUNCTIONS"
+    script "../main.nf"
+    workflow "PROTEIN_FUNCTIONS"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "protein_functions"
+
+    setup {
+        run("GUNZIP") {
+            script "../../../../modules/nf-core/gunzip/main.nf"
+            process {
+                """
+                input[0] = channel.of(
+                    [ [ id:'gff' ], file("${projectDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ],
+                    [ [ id:'fasta' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ]
+                )
+                """
+            }
+        }
+    }
+
+    // Uses the sample databases of InterProScan. Only the coiled coils have real matches in these proteins.
+    // There are 46 proteins, so batches of 30 also check that the results are joined
+    test("Swiss-Prot and InterProScan") {
+
+        when {
+            params {
+                interproscan_applications = 'Coils'
+            }
+            workflow {
+                """
+                input[0] = GUNZIP.out.gunzip.filter { meta, _file -> meta.id == 'gff' }.map { _meta, gff -> [ [ id:'apis_mellifera' ], gff ] }
+                input[1] = GUNZIP.out.gunzip.filter { meta, _file -> meta.id == 'fasta' }.map { _meta, fasta -> [ [ id:'apis_mellifera' ], fasta ] }
+                input[2] = false
+                input[3] = file("${projectDir}/tests/testdata/swissprot.fasta", checkIfExists: true)
+                input[4] = false
+                input[5] = []
+                input[6] = 30
+                """
+            }
+        }
+
+        then {
+            def transcripts = path(workflow.out.gff[0][1]).readLines().findAll { line -> line.contains('\tmRNA\t') }
+            def how = transcripts.findAll { line -> line.contains('Parent=gene-LOC725878;') }
+            assert workflow.success
+            assertAll(
+                { assert workflow.trace.succeeded().count { task -> task.name.contains(':INTERPROSCAN ') } == 2 },
+                // Every transcript of this gene gets its function, not only the longest one
+                { assert how.size() > 1 && how.every { line -> line.contains('uniprot_id=O01367') } },
+                { assert transcripts.any { line -> line.contains('Coils:Coil') } },
+                // The date of the run is in the InterProScan table
+                { assert path(workflow.out.interproscan[0][1]).readLines().collect { line -> line.split('\t')[0] }.unique().size() > 1 },
+                { assert path(workflow.out.summary[0][1]).readLines()[1] == "apis_mellifera\t17\t8\t47.06\t0\t0.0\t0\t0.0\t9" },
+                { assert snapshot(workflow.out.gff, workflow.out.summary).match() }
+            )
+        }
+    }
+
+    test("only Swiss-Prot") {
+
+        when {
+            workflow {
+                """
+                input[0] = GUNZIP.out.gunzip.filter { meta, _file -> meta.id == 'gff' }.map { _meta, gff -> [ [ id:'apis_mellifera' ], gff ] }
+                input[1] = GUNZIP.out.gunzip.filter { meta, _file -> meta.id == 'fasta' }.map { _meta, fasta -> [ [ id:'apis_mellifera' ], fasta ] }
+                input[2] = false
+                input[3] = file("${projectDir}/tests/testdata/swissprot.fasta", checkIfExists: true)
+                input[4] = true
+                input[5] = []
+                input[6] = 1000
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.trace.succeeded().count { task -> task.name.contains('INTERPROSCAN') } == 0 },
+                { assert path(workflow.out.gff[0][1]).text.contains('uniprot_id=Q2V0C9') },
+                { assert path(workflow.out.summary[0][1]).readLines()[1] == "apis_mellifera\t17\t8\t47.06\t9" }
+            )
+        }
+    }
+
+    test("only InterProScan, with a download - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'one' ], file("${projectDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ],
+                    [ [ id:'two' ], file("${projectDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ]
+                )
+                input[1] = channel.of(
+                    [ [ id:'one' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ],
+                    [ [ id:'two' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ]
+                )
+                input[2] = true
+                input[3] = []
+                input[4] = false
+                input[5] = null
+                input[6] = 1000
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.trace.succeeded().count { task -> task.name.contains('INTERPROSCAN_DOWNLOAD') } == 1 },
+                { assert workflow.trace.succeeded().count { task -> task.name.contains('BLAST') } == 0 },
+                { assert workflow.out.gff.collect { meta, _gff -> meta.id }.sort() == [ 'one', 'two' ] },
+                { assert workflow.out.summary.size() == 2 }
+            )
+        }
+    }
+}

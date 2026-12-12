@@ -1,0 +1,27 @@
+{
+    "Swiss-Prot and InterProScan": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.annotation.functions.gff:md5,18b9d543d849b5439681cfe82c1af67a"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.protein_functions.tsv:md5,049ec5716cee75a5872b19a7644c3f3d"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-12T23:42:27.570859",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

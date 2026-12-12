@@ -22,6 +22,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [RNA-seq](#rna-seq) - RNA-seq libraries used for each genome, and their quality
 - [Gene prediction](#gene-prediction) - Genes predicted by BRAKER3
 - [Final annotation](#final-annotation) - The annotation to use, and checks on it
+- [Protein functions](#protein-functions) - Similar proteins, domains and GO terms
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -193,6 +194,7 @@ Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmoma
 
 - `annotation/`
   - `*.annotation.gff`: **The final annotation.**
+  - `*.annotation.functions.gff`: The final annotation with the [functions of the proteins](#protein-functions).
   - `*.predicted_proteins.fasta`: Protein of the longest transcript of each gene.
   - `*.longest.gff`: The annotation with only the longest transcript of each gene.
   - `*.stats.txt`: Number and length of genes, transcripts, exons and other features.
@@ -203,6 +205,26 @@ Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmoma
 If an assembly has [duplicated regions](#duplicated-regions), genes that are at least 90% inside the extra copy are removed, so that they are not counted twice.
 
 The final annotation gets the same checks as annotations that you supply: statistics from [AGAT](#agat), completeness from [BUSCO](#busco), and the number of single-exon and overlapping genes. The report shows them side by side. Turn these checks off with `--skip_annotation_qc`.
+
+### Protein functions
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `protein_functions/`
+  - `*.proteins.fasta`: Protein of every transcript in the final annotation.
+  - `*.swissprot.tsv`: Similar proteins in Swiss-Prot, as a [table from BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279684/) without column names.
+  - `*.interproscan.tsv`: Domains, families and GO terms, as a [table from InterProScan](https://interproscan-docs.readthedocs.io/en/latest/OutputFormats.html) without column names.
+- `annotation/`
+  - `*.annotation.functions.gff`: The final annotation with these functions.
+
+</details>
+
+Each transcript in the GFF file gets the gene name (`Name`), description (`product`) and accession (`uniprot_id`) of the best match in Swiss-Prot. Domains and families are in `Dbxref`, and GO terms in `Ontology_term`. Transcripts without a match in Swiss-Prot are called `hypothetical protein`.
+
+A similar protein often has a similar function, but not always. Treat these as predictions, especially for matches with a low identity. The species of the best match is in `os`.
+
+The report shows how many genes have a match. Turn this off with `--skip_swissprot` and `--skip_interproscan`.
 
 ### MultiQC
 

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "proteinfunctions"
+description: Count the genes that have a similar protein in Swiss-Prot, an InterPro domain or family, or GO terms
+keywords:
+  - annotation
+  - protein
+  - function
+tools:
+  - "protein_functions":
+      description: "Script that summarises the functions found for the proteins of an annotation"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - proteins:
+        type: file
+        description: Proteins of the annotation, with the gene of each one in its description, as written by AGAT
+        pattern: "*.{fa,faa,fasta}"
+        ontologies:
+          - edam: http://edamontology.org/format_1929
+    - blast:
+        type: file
+        description: Optional. Matches in Swiss-Prot, as a table from BLAST (-outfmt 6)
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+    - interproscan:
+        type: file
+        description: Optional. Table from InterProScan
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+output:
+  tsv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.protein_functions.tsv":
+          type: file
+          description: Number of genes with each kind of function
+          pattern: "*.protein_functions.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool

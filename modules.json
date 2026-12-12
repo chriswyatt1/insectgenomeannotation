@@ -40,6 +40,16 @@
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
+                    "blast/blastp": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "blast/makeblastdb": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
                     "braker3": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
@@ -95,6 +105,11 @@
                     "hisat2/build": {
                         "branch": "master",
                         "git_sha": "2d1a9bd65d96494ffb62f5b8a060dcb560e02f3b",
+                        "installed_by": ["modules"]
+                    },
+                    "interproscan": {
+                        "branch": "master",
+                        "git_sha": "c578dba977c0ce72256de346cde6731045714313",
                         "installed_by": ["modules"]
                     },
                     "minimap2/align": {

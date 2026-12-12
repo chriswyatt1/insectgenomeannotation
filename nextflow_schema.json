@@ -243,6 +243,56 @@
                 }
             }
         },
+        "protein_function_options": {
+            "title": "Protein function options",
+            "type": "object",
+            "fa_icon": "fas fa-tags",
+            "description": "Find the likely functions of the predicted proteins.",
+            "properties": {
+                "skip_swissprot": {
+                    "type": "boolean",
+                    "description": "Don't compare the proteins with Swiss-Prot.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "swissprot_db": {
+                    "type": "string",
+                    "format": "file-path",
+                    "default": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz",
+                    "pattern": "^\\S+\\.(fa|faa|fasta)(\\.gz)?$",
+                    "description": "FASTA file of proteins with known functions, with names in the UniProt format.",
+                    "help_text": "The default is the current release of Swiss-Prot, which is updated about every eight weeks. To use the same release for every run, download it once and give the path to your copy.",
+                    "fa_icon": "fas fa-database"
+                },
+                "skip_interproscan": {
+                    "type": "boolean",
+                    "description": "Don't look for protein domains and families with InterProScan.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "interproscan_db": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "The `data` folder of InterProScan 5.59-91.0.",
+                    "help_text": "Other versions of the data don't work with the version of InterProScan in this pipeline. If you don't set this, the pipeline downloads the data (6.5 GB). See the usage documentation.",
+                    "fa_icon": "fas fa-database"
+                },
+                "interproscan_applications": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*$",
+                    "description": "Databases that InterProScan searches, separated by commas, such as `Pfam,PANTHER`.",
+                    "help_text": "By default, InterProScan searches all of its databases. Fewer databases are faster.",
+                    "fa_icon": "fas fa-list"
+                },
+                "interproscan_batch_size": {
+                    "type": "integer",
+                    "default": 1000,
+                    "minimum": 1,
+                    "description": "Number of proteins in each InterProScan task.",
+                    "help_text": "InterProScan only uses one CPU, so the proteins are split into batches that run at the same time. Use a lower number if tasks run out of time.",
+                    "fa_icon": "fas fa-clone"
+                }
+            }
+        },
         "comparison_options": {
             "title": "Comparison with the original scripts",
             "type": "object",
@@ -411,6 +461,9 @@
         },
         {
             "$ref": "#/$defs/gene_prediction_options"
+        },
+        {
+            "$ref": "#/$defs/protein_function_options"
         },
         {
             "$ref": "#/$defs/comparison_options"

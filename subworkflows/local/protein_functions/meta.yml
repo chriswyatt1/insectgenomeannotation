@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "protein_functions"
+description: Find the likely functions of predicted proteins with Swiss-Prot and InterProScan, and add them to the annotation
+keywords:
+  - annotation
+  - protein
+  - function
+  - interproscan
+  - swiss-prot
+components:
+  - agat/spextractsequences
+  - blast/makeblastdb
+  - blast/blastp
+  - interproscan/download
+  - interproscan
+  - find/concatenate
+  - agat/spmanagefunctionalannotation
+  - proteinfunctions
+input:
+  - ch_gff:
+      type: file
+      description: |
+        Annotations
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.{gff,gff3}"
+  - ch_fasta:
+      type: file
+      description: |
+        Assemblies, with the same meta as ch_gff
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - val_skip_swissprot:
+      type: boolean
+      description: Don't compare the proteins with Swiss-Prot
+  - val_swissprot_db:
+      type: file
+      description: FASTA file of Swiss-Prot. Not used if val_skip_swissprot is true
+      pattern: "*.{fa,faa,fasta}{,.gz}"
+  - val_skip_interproscan:
+      type: boolean
+      description: Don't run InterProScan
+  - val_interproscan_db:
+      type: directory
+      description: The data folder of InterProScan, [] for the small sample that comes with it, or null to download it
+  - val_batch_size:
+      type: integer
+      description: Number of proteins in each InterProScan task
+output:
+  - gff:
+      type: file
+      description: |
+        Annotation with functions
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.gff"
+  - proteins:
+      type: file
+      description: |
+        Proteins of every transcript
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.fasta"
+  - blast:
+      type: file
+      description: |
+        Matches in Swiss-Prot. Empty list instead of a file if skipped
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - interproscan:
+      type: file
+      description: |
+        Domains, families and GO terms. Empty list instead of a file if skipped
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - summary:
+      type: file
+      description: |
+        Number of genes with each kind of function
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.protein_functions.tsv"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

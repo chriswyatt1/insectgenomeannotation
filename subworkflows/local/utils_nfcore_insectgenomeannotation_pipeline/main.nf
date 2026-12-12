@@ -163,6 +163,9 @@ def validateInputParameters() {
     if (!params.skip_gene_prediction && !params.protein_db) {
         error("Gene prediction needs a file of proteins from related species. Please set '--protein_db', or use '--skip_gene_prediction'. The usage documentation suggests where to get one.")
     }
+    if (!params.skip_gene_prediction && !params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/35.0").exists()) {
+        error("'--interproscan_db' must be the 'data' folder of InterProScan 5.59-91.0, but ${params.interproscan_db} doesn't have the databases of that version. If you don't set it, the pipeline downloads them.")
+    }
 }
 
 //

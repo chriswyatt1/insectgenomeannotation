@@ -1,0 +1,43 @@
+{
+    "Swiss-Prot and InterProScan": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.protein_functions.tsv:md5,d545214250888a87f25f411ecaa424be"
+                    ]
+                ],
+                "1": [
+                    [
+                        "PROTEINFUNCTIONS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.protein_functions.tsv:md5,d545214250888a87f25f411ecaa424be"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PROTEINFUNCTIONS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T23:40:27.355614",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

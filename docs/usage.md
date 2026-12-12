@@ -6,7 +6,7 @@
 
 The pipeline annotates one or more insect genome assemblies. You list the assemblies in a samplesheet, and each row is annotated separately.
 
-The pipeline is in early development. It currently checks the quality of the assemblies and of any annotations you supply, masks repeats, maps RNA-seq reads, predicts genes and checks them.
+The pipeline is in early development. It currently checks the quality of the assemblies and of any annotations you supply, masks repeats, maps RNA-seq reads, predicts genes, checks them and finds the functions of their proteins.
 
 ## Samplesheet input
 
@@ -147,6 +147,42 @@ BRAKER3 downloads this lineage while it runs. If your compute nodes have no inte
 
 > [!NOTE]
 > Because BRAKER3 uses these genes, BUSCO scores of the predicted genes will look better than they would otherwise. For an independent check, use `--skip_braker_busco`.
+
+## Protein functions
+
+The pipeline looks for the functions of the predicted proteins in two ways:
+
+- **Swiss-Prot** has proteins with known functions, checked by experts. [BLAST](https://blast.ncbi.nlm.nih.gov/doc/blast-help/) finds the most similar one for each protein. Turn this off with `--skip_swissprot`.
+- **[InterProScan](https://www.ebi.ac.uk/interpro/)** finds domains and families, and the GO terms that belong to them. Turn this off with `--skip_interproscan`.
+
+The results are added to the annotation, in a separate file. Every transcript is searched, not only the longest one of each gene.
+
+### Databases
+
+By default, the pipeline downloads the databases in every run. If you run it more than once, download them yourself.
+
+**Swiss-Prot** is small (90 MB), but changes about every eight weeks. Keep a copy to use the same release for every run:
+
+```bash
+wget https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz
+nextflow run chriswyatt1/insectgenomeannotation --swissprot_db uniprot_sprot.fasta.gz ...
+```
+
+You can use any other FASTA file with names in the UniProt format, such as the Swiss-Prot proteins of some species only.
+
+**InterProScan** needs about 6.5 GB of data, which takes up much more space after it has been unpacked. The data must be from version 5.59-91.0, the same as the version of InterProScan in this pipeline:
+
+```bash
+wget --continue https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.59-91.0/interproscan-5.59-91.0-64-bit.tar.gz
+tar -xzf interproscan-5.59-91.0-64-bit.tar.gz
+cd interproscan-5.59-91.0
+python3 setup.py interproscan.properties
+nextflow run chriswyatt1/insectgenomeannotation --interproscan_db interproscan-5.59-91.0/data ...
+```
+
+### Speed
+
+InterProScan is slow and only uses one CPU, so the pipeline runs it on batches of 1,000 proteins at the same time. Change the size with `--interproscan_batch_size`. To search fewer databases, list them with `--interproscan_applications`, such as `--interproscan_applications Pfam,PANTHER`.
 
 ## Two versions of some steps
 

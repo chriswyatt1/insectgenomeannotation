@@ -110,8 +110,50 @@ custom_data:
       within_gene_opposite_strand:
         title: "Inside another gene, opposite strand"
         format: "{:,.0f}"
+  protein_functions:
+    section_name: "Protein functions"
+    description: "Predicted genes with a similar protein in <a href='https://www.uniprot.org' target='_blank'>Swiss-Prot</a>, an <a href='https://www.ebi.ac.uk/interpro' target='_blank'>InterPro</a> domain or family, or GO terms from InterPro."
+    file_format: "tsv"
+    plot_type: "table"
+    pconfig:
+      id: "protein_functions_table"
+      title: "Protein functions"
+      col1_header: "Annotation"
+    headers:
+      genes:
+        title: "Protein-coding genes"
+        format: "{:,.0f}"
+      swissprot_genes:
+        title: "In Swiss-Prot"
+        format: "{:,.0f}"
+      swissprot_pct:
+        title: "% in Swiss-Prot"
+        max: 100
+        min: 0
+        format: "{:,.1f}"
+      interpro_genes:
+        title: "With InterPro"
+        format: "{:,.0f}"
+      interpro_pct:
+        title: "% with InterPro"
+        max: 100
+        min: 0
+        format: "{:,.1f}"
+      go_genes:
+        title: "With GO terms"
+        format: "{:,.0f}"
+      go_pct:
+        title: "% with GO terms"
+        max: 100
+        min: 0
+        format: "{:,.1f}"
+      no_function_genes:
+        title: "None of these"
+        format: "{:,.0f}"
 
 sp:
+  protein_functions:
+    fn: "protein_functions.tsv"
   gene_structure:
     fn: "gene_structure.tsv"
   rnaseq_libraries:

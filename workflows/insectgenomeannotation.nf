@@ -15,6 +15,7 @@ include { RNASEQ_INPUT                   } from '../subworkflows/local/rnaseq_in
 include { RNASEQ_EVIDENCE                } from '../subworkflows/local/rnaseq_evidence'
 include { GENE_PREDICTION                } from '../subworkflows/local/gene_prediction'
 include { FINAL_ANNOTATION               } from '../subworkflows/local/final_annotation'
+include { PROTEIN_FUNCTIONS              } from '../subworkflows/local/protein_functions'
 include { BUSCO_DOWNLOAD                 } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                        } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap               } from 'plugin/nf-schema'
@@ -55,6 +56,11 @@ workflow INSECTGENOMEANNOTATION {
     evidence
     protein_db
     skip_annotation_qc
+    skip_swissprot
+    swissprot_db
+    skip_interproscan
+    interproscan_db
+    interproscan_batch_size
     compat_mode
     multiqc_config
     multiqc_logo
@@ -250,6 +256,26 @@ workflow INSECTGENOMEANNOTATION {
             )
             ch_multiqc_files = ch_multiqc_files.mix(PREDICTION_QC.out.multiqc_files)
             ch_gene_structure = ch_gene_structure.mix(PREDICTION_QC.out.structure)
+        }
+
+        //
+        // SUBWORKFLOW: Find the likely functions of the predicted proteins, and add them to the annotation
+        //
+        if (!skip_swissprot || !skip_interproscan) {
+            PROTEIN_FUNCTIONS (
+                FINAL_ANNOTATION.out.gff,
+                PREPARE_GENOME.out.fasta,
+                skip_swissprot,
+                skip_swissprot ? [] : file(swissprot_db, checkIfExists: true),
+                skip_interproscan,
+                interproscan_db ? file(interproscan_db, checkIfExists: true) : null,
+                interproscan_batch_size
+            )
+            ch_multiqc_files = ch_multiqc_files.mix(
+                PROTEIN_FUNCTIONS.out.summary
+                    .map { _meta, tsv -> tsv }
+                    .collectFile(name: 'protein_functions.tsv', keepHeader: true, sort: { tsv -> tsv.name })
+            )
         }
     }
 
