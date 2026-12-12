@@ -3,6 +3,7 @@ busco/**/logs/*.log
 busco/**/*.tar.gz
 busco/**/short_summary*.{json,txt}
 busco/**/batch_summary.txt
+multiqc/multiqc_data/fastqc_top_overrepresented_sequences_table.txt
 multiqc/multiqc_data/multiqc.parquet
 multiqc/multiqc_data/multiqc.log
 multiqc/multiqc_data/multiqc_data.json
@@ -14,3 +15,4 @@ multiqc/multiqc_report.html
 pipeline_info/*.{html,json,txt,yml}
 quast/**/*.{html,pdf,log,tex}
 quast/**/{aux,basic_stats,icarus_viewers}/*
+rnaseq/fastqc/*_fastqc.{html,zip}

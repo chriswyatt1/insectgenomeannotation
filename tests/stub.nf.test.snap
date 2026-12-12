@@ -29,8 +29,14 @@
                 "BUSCO_PROTEINS": {
                     "busco": "6.1.0"
                 },
+                "CUSTOM_SRATOOLSNCBISETTINGS": {
+                    "sratools": "3.2.1"
+                },
                 "DUPLICATEDREGIONS": {
                     "python": "3.9.5"
+                },
+                "FASTQC": {
+                    "fastqc": "0.13.0"
                 },
                 "FCSGX_RUNGX": {
                     "fcsgx": "0.5.5"
@@ -47,6 +53,13 @@
                 "HIDE_DUPLICATES": {
                     "bedtools": "2.31.1"
                 },
+                "HISAT2_ALIGN": {
+                    "hisat2": "2.2.3",
+                    "samtools": 1.24
+                },
+                "HISAT2_BUILD": {
+                    "hisat2": "2.2.3"
+                },
                 "MINIMAP2_SELF": {
                     "minimap2": "2.30-r1287"
                 },
@@ -62,11 +75,34 @@
                 "SAMTOOLS_FAIDX": {
                     "samtools": 1.25
                 },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_IDXSTATS": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_INDEX": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
+                },
                 "SELECTRNASEQRUNS": {
                     "python": "3.9.5"
                 },
                 "SEQKIT_UNMASK": {
                     "seqkit": "2.13.0"
+                },
+                "SRATOOLS_FASTERQDUMP": {
+                    "pigz": 2.8,
+                    "sratools": "3.2.1"
+                },
+                "SRATOOLS_PREFETCH": {
+                    "curl": "8.14.1",
+                    "sratools": "3.2.1"
                 },
                 "TABLE_FCSGX": {
                     "python": "3.9.5"
@@ -76,6 +112,9 @@
                 },
                 "TEPROTEINS": {
                     "python": "3.9.5"
+                },
+                "TRIMMOMATIC": {
+                    "trimmomatic": 0.39
                 },
                 "Workflow": {
                     "chriswyatt1/insectgenomeannotation": "v1.0.0dev"
@@ -196,10 +235,38 @@
                 "repeats/repeats_summary.tsv",
                 "rnaseq",
                 "rnaseq/apis_mellifera.public_runs.tsv",
-                "rnaseq/bombus_terrestris.public_runs.tsv"
+                "rnaseq/bombus_terrestris.public_runs.tsv",
+                "rnaseq/fastqc",
+                "rnaseq/fastqc/apis_mellifera.SRR0000001.html",
+                "rnaseq/fastqc/apis_mellifera.SRR0000001.zip",
+                "rnaseq/fastqc/apis_mellifera.SRR0000002.html",
+                "rnaseq/fastqc/apis_mellifera.SRR0000002.zip",
+                "rnaseq/fastqc/apis_mellifera.apis_rnaseq.html",
+                "rnaseq/fastqc/apis_mellifera.apis_rnaseq.zip",
+                "rnaseq/fastqc/bombus_terrestris.SRR0000001.html",
+                "rnaseq/fastqc/bombus_terrestris.SRR0000001.zip",
+                "rnaseq/fastqc/bombus_terrestris.SRR0000002.html",
+                "rnaseq/fastqc/bombus_terrestris.SRR0000002.zip",
+                "rnaseq/hisat2",
+                "rnaseq/hisat2/apis_mellifera.SRR0000001.hisat2.summary.log",
+                "rnaseq/hisat2/apis_mellifera.SRR0000001.sorted.flagstat",
+                "rnaseq/hisat2/apis_mellifera.SRR0000001.sorted.stats",
+                "rnaseq/hisat2/apis_mellifera.SRR0000002.hisat2.summary.log",
+                "rnaseq/hisat2/apis_mellifera.SRR0000002.sorted.flagstat",
+                "rnaseq/hisat2/apis_mellifera.SRR0000002.sorted.stats",
+                "rnaseq/hisat2/apis_mellifera.apis_rnaseq.hisat2.summary.log",
+                "rnaseq/hisat2/apis_mellifera.apis_rnaseq.sorted.flagstat",
+                "rnaseq/hisat2/apis_mellifera.apis_rnaseq.sorted.stats",
+                "rnaseq/hisat2/bombus_terrestris.SRR0000001.hisat2.summary.log",
+                "rnaseq/hisat2/bombus_terrestris.SRR0000001.sorted.flagstat",
+                "rnaseq/hisat2/bombus_terrestris.SRR0000001.sorted.stats",
+                "rnaseq/hisat2/bombus_terrestris.SRR0000002.hisat2.summary.log",
+                "rnaseq/hisat2/bombus_terrestris.SRR0000002.sorted.flagstat",
+                "rnaseq/hisat2/bombus_terrestris.SRR0000002.sorted.stats",
+                "rnaseq/rnaseq_libraries.tsv"
             ]
         ],
-        "timestamp": "2026-12-12T15:06:08.523826",
+        "timestamp": "2026-12-12T15:39:07.600135",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

@@ -70,7 +70,7 @@ You can add repeats that are already known with `--te_library`, such as curated 
 
 ## RNA-seq reads
 
-RNA-seq reads show which parts of a genome are transcribed, which makes gene prediction more accurate. The pipeline can use your own reads, public reads, or both. These will be used when gene prediction is added to the pipeline.
+RNA-seq reads show which parts of a genome are transcribed, which makes gene prediction more accurate. The pipeline can use your own reads, public reads, or both. The pipeline maps them now, and will use them when gene prediction is added.
 
 ### Your own reads
 
@@ -108,16 +108,27 @@ It chooses Illumina and other short-read RNA-seq runs with at least 5 million re
 - To add public runs to your own reads, use `--add_public_rnaseq`.
 - To turn off the search, use `--skip_sra_search`.
 
+### Which libraries are used
+
+Reads are trimmed with Trimmomatic and mapped to their genome with HISAT2.
+
+- **Public runs** need at least 5 million mapped reads (`--min_mapped_reads`). If fewer than three runs (`--sra_runs`) have enough, the pipeline also downloads the reserve runs.
+- **Your own libraries** are always used, unless none of their reads map. Check the number of mapped reads in the report.
+
+A public run that can't be downloaded doesn't stop the pipeline.
+
 ## Two versions of some steps
 
 This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that were written for a manuscript. Some steps have two versions. To compare your results with the original scripts, use `--compat_mode original`.
 
-| Step                             | `standard` (default)                                                                                 | `original`                                                                                   |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Duplicated regions               | Keeps the copy on the longer sequence.                                                               | Takes every second alignment, and keeps the first region in it.                              |
-| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked. | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline. |
-| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                             | Removes sequences where about half of the letters or more are A, C, G or T.                  |
-| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                    | Uses any type of library, in the order that the scripts sort them.                           |
+| Step                             | `standard` (default)                                                                                 | `original`                                                                                                |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Duplicated regions               | Keeps the copy on the longer sequence.                                                               | Takes every second alignment, and keeps the first region in it.                                           |
+| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked. | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline.              |
+| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                             | Removes sequences where about half of the letters or more are A, C, G or T.                               |
+| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                    | Uses any type of library, in the order that the scripts sort them.                                        |
+| RNA-seq libraries with few reads | Public runs need `--min_mapped_reads` mapped reads. Reserve runs are used if too few have enough.    | Uses every library that was mapped. Reserve runs are used if there are fewer than `--sra_runs` libraries. |
+| Strand of the RNA-seq reads      | Treats libraries as unstranded.                                                                      | Treats libraries as stranded (`RF`).                                                                      |
 
 ## Running the pipeline
 

@@ -19,7 +19,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [FCS-GX](#fcs-gx) - Contamination in the assemblies
 - [Duplicated regions](#duplicated-regions) - Long regions that are present twice in an assembly
 - [Repeats](#repeats) - Transposable elements and other repeats, and masked assemblies
-- [RNA-seq](#rna-seq) - Public RNA-seq runs chosen for each genome
+- [RNA-seq](#rna-seq) - RNA-seq libraries used for each genome, and their quality
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -157,11 +157,14 @@ Turn the whole step off with `--skip_repeats`.
 <summary>Output files</summary>
 
 - `rnaseq/`
-  - `*.public_runs.tsv`: Public RNA-seq runs chosen for each genome, best first. `role` is `annotation` for runs that are used, or `reserve`.
+  - `*.public_runs.tsv`: Public RNA-seq runs chosen for each genome, best first. `role` is `annotation` for the first choices, or `reserve`.
+  - `rnaseq_libraries.tsv`: Number of mapped reads of each library, and whether it is used.
+  - `fastqc/`: Quality of the trimmed reads.
+  - `hisat2/`: Alignment summaries. The alignments themselves are not saved, as they are very large.
 
 </details>
 
-See the [usage documentation](usage.md#rna-seq-reads) for how the runs are chosen.
+Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic), checked with [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and mapped with [HISAT2](https://daehwankimlab.github.io/hisat2/). See the [usage documentation](usage.md#rna-seq-reads) for how libraries are chosen.
 
 ### MultiQC
 
