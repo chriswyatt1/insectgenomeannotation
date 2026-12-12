@@ -1,0 +1,61 @@
+{
+    "gzipped genome with annotation, and uncompressed genome without": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.fna:md5,27b72b8b7c5fb7aa4077784f5a52f0e0"
+                ],
+                [
+                    {
+                        "id": "bombus_terrestris"
+                    },
+                    "bombus_terrestris.fna:md5,b4b87829420c38c9a6faea0b3cdb4472"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.gff:md5,7f43e5bbade550b1c7d9b336dd0ae49a"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.fna.fai:md5,e36e51a1e99ce6418867ecd5ab02e3b6"
+                ],
+                [
+                    {
+                        "id": "bombus_terrestris"
+                    },
+                    "bombus_terrestris.fna.fai:md5,e358001c703776a4219047b913f55b96"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.fna.sizes:md5,c95bff5e6d594de24109408bd62acb49"
+                ],
+                [
+                    {
+                        "id": "bombus_terrestris"
+                    },
+                    "bombus_terrestris.fna.sizes:md5,bb2d0967cd847377ea71a4cdf0f30a66"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-12T11:21:28.550129",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

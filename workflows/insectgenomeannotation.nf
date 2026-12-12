@@ -3,7 +3,7 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { FASTQC                 } from '../modules/nf-core/fastqc/main'
+include { PREPARE_GENOME         } from '../subworkflows/local/prepare_genome'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -19,7 +19,7 @@ include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_inse
 workflow INSECTGENOMEANNOTATION {
 
     take:
-    ch_samplesheet // channel: samplesheet read in from --input
+    ch_samplesheet // channel: [ val(meta), path(fasta), path(gff) ]; gff is [] if not supplied
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -29,11 +29,14 @@ workflow INSECTGENOMEANNOTATION {
 
     def ch_versions = channel.empty()
     def ch_multiqc_files = channel.empty()
+
     //
-    // MODULE: Run FastQC
+    // SUBWORKFLOW: Uncompress and index the genomes
     //
-    FASTQC(ch_samplesheet)
-    ch_multiqc_files = ch_multiqc_files.mix(FASTQC.out.zip.map{ _meta, file -> file })
+    PREPARE_GENOME (
+        ch_samplesheet.map { meta, fasta, _gff -> [ meta, fasta ] },
+        ch_samplesheet.filter { _meta, _fasta, gff -> gff }.map { meta, _fasta, gff -> [ meta, gff ] }
+    )
 
     //
     // Collate and save software versions

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "prepare_genome"
+description: Uncompress and index genome assemblies, and uncompress their annotations if supplied
+keywords:
+  - genome
+  - fasta
+  - gff
+  - index
+components:
+  - gunzip
+  - samtools/faidx
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Genome assemblies, optionally gzipped
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta,fa.gz,fna.gz,fasta.gz}"
+  - ch_gff:
+      type: file
+      description: |
+        Existing annotations of the assemblies, optionally gzipped
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.{gff,gff3,gff.gz,gff3.gz}"
+output:
+  - fasta:
+      type: file
+      description: |
+        Uncompressed genome assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - gff:
+      type: file
+      description: |
+        Uncompressed annotations
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.{gff,gff3}"
+  - fai:
+      type: file
+      description: |
+        Index of each assembly
+        Structure: [ val(meta), path(fai) ]
+      pattern: "*.fai"
+  - sizes:
+      type: file
+      description: |
+        Length of each sequence in each assembly
+        Structure: [ val(meta), path(sizes) ]
+      pattern: "*.sizes"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

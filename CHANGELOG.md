@@ -9,6 +9,9 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 
 ### `Added`
 
+- Add nf-core template 4.2.2, without nf-core branding
+- Read genome assemblies from the samplesheet, uncompress and index them, and add small and full-size test sets
+
 ### `Fixed`
 
 ### `Dependencies`

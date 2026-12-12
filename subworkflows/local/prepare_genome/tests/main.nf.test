@@ -1,0 +1,42 @@
+nextflow_workflow {
+
+    name "Test Subworkflow PREPARE_GENOME"
+    script "../main.nf"
+    workflow "PREPARE_GENOME"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "prepare_genome"
+
+    test("gzipped genome with annotation, and uncompressed genome without") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ],
+                    [ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                )
+                input[1] = channel.of(
+                    [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.out.fasta.size() == 2 },
+                { assert workflow.out.gff.size() == 1 },
+                { assert workflow.out.sizes.collect { _meta, sizes -> path(sizes).text.trim() }.every { text -> text.endsWith('\t150000') } },
+                { assert snapshot(
+                    workflow.out.fasta.collect { meta, fasta -> [ meta, path(fasta) ] }.sort { entry -> entry[0].id },
+                    workflow.out.gff,
+                    workflow.out.fai.sort { entry -> entry[0].id },
+                    workflow.out.sizes.sort { entry -> entry[0].id }
+                ).match() }
+            )
+        }
+    }
+}

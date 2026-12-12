@@ -19,8 +19,8 @@
                     "schema": "assets/schema_input.json",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "description": "Path to a comma-separated file that lists the genomes to annotate.",
+                    "help_text": "The file needs a header row with the columns `sample` and `fasta`, and optionally `species`, `taxid` and `gff`. See the usage documentation for details.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "outdir": {

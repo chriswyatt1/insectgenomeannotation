@@ -9,25 +9,34 @@
         "properties": {
             "sample": {
                 "type": "string",
-                "pattern": "^\\S+$",
-                "errorMessage": "Sample name must be provided and cannot contain spaces",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                "errorMessage": "Sample name must be provided, start with a letter or number, and contain only letters, numbers, '_', '-' and '.'",
                 "meta": ["id"]
             },
-            "fastq_1": {
+            "fasta": {
                 "type": "string",
-                "format": "file-path",
-                "exists": true,
-                "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
-                "errorMessage": "FastQ file for reads 1 must be provided, cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
+                "pattern": "^\\S+\\.(fa|fna|fasta)(\\.gz)?$",
+                "errorMessage": "Genome FASTA file must be provided, cannot contain spaces and must have extension '.fa', '.fna' or '.fasta', optionally followed by '.gz'"
             },
-            "fastq_2": {
+            "species": {
                 "type": "string",
-                "format": "file-path",
-                "exists": true,
-                "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
-                "errorMessage": "FastQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
+                "pattern": "^[A-Z][a-z-]+ [a-z][a-z.-]*( .+)?$",
+                "errorMessage": "Species must be a scientific name, such as 'Apis mellifera'",
+                "meta": ["species"]
+            },
+            "taxid": {
+                "type": "integer",
+                "minimum": 1,
+                "errorMessage": "Taxid must be an NCBI taxonomy ID, such as 7460",
+                "meta": ["taxid"]
+            },
+            "gff": {
+                "type": "string",
+                "pattern": "^\\S+\\.(gff|gff3)(\\.gz)?$",
+                "errorMessage": "GFF file cannot contain spaces and must have extension '.gff' or '.gff3', optionally followed by '.gz'"
             }
         },
-        "required": ["sample", "fastq_1"]
-    }
+        "required": ["sample", "fasta"]
+    },
+    "uniqueEntries": ["sample"]
 }

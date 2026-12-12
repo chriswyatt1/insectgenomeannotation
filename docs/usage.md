@@ -4,49 +4,33 @@
 
 ## Introduction
 
-<!-- TODO nf-core: Add documentation about anything specific to running your pipeline. For general topics, please point to (and add to) the main nf-core website. -->
+The pipeline annotates one or more insect genome assemblies. You list the assemblies in a samplesheet, and each row is annotated separately.
+
+The pipeline is in early development. It currently uncompresses and indexes the assemblies.
 
 ## Samplesheet input
 
-You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row as shown in the examples below.
+You will need to create a samplesheet that lists the genome assemblies you would like to annotate. Use this parameter to specify its location. It has to be a comma-separated file with a header row, as shown below.
 
 ```bash
 --input '[path to samplesheet file]'
 ```
 
-### Multiple runs of the same sample
-
-The `sample` identifiers have to be the same when you have re-sequenced the same sample more than once e.g. to increase sequencing depth. The pipeline will concatenate the raw reads before performing any downstream analysis. Below is an example for the same sample sequenced across 3 lanes:
-
 ```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L003_R1_001.fastq.gz,AEG588A1_S1_L003_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz
+sample,fasta,species,taxid,gff
+apis_mellifera,/data/apis_mellifera.fna.gz,Apis mellifera,7460,/data/apis_mellifera.gff.gz
+bombus_terrestris,/data/bombus_terrestris.fna,Bombus terrestris,30195,
 ```
 
-### Full samplesheet
+| Column    | Required | Description                                                                                                                                       |
+| --------- | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`  |   Yes    | Name for the assembly, used in output file names. Each name can only be used once. Use only letters, numbers, `_`, `-` and `.`.                   |
+| `fasta`   |   Yes    | Genome assembly in FASTA format, with the extension `.fa`, `.fna` or `.fasta`. It can be gzipped (`.gz`).                                         |
+| `species` |    No    | Scientific name, such as `Apis mellifera`. It will be used to find public RNA-seq data.                                                           |
+| `taxid`   |    No    | [NCBI taxonomy ID](https://www.ncbi.nlm.nih.gov/taxonomy) of the species, such as `7460`. It will be used to check for contamination.             |
+| `gff`     |    No    | Existing annotation of the assembly, with the extension `.gff` or `.gff3`. It can be gzipped (`.gz`). Its quality will be checked for comparison. |
 
-The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
-
-A final samplesheet file consisting of both single- and paired-end data may look something like the one below. This is for 6 samples, where `TREATMENT_REP3` has been sequenced twice.
-
-```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP2,AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz
-CONTROL_REP3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
-TREATMENT_REP1,AEG588A4_S4_L003_R1_001.fastq.gz,
-TREATMENT_REP2,AEG588A5_S5_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L004_R1_001.fastq.gz,
-```
-
-| Column    | Description                                                                                                                                                                            |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`  | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Spaces in sample names are automatically converted to underscores (`_`). |
-| `fastq_1` | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
-| `fastq_2` | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
+Files can be full paths or URLs. Relative paths start from the folder that contains the samplesheet.
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 

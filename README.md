@@ -17,7 +17,7 @@
 **chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genome assemblies. It takes genome assemblies, and optionally RNA-seq reads, and will check assembly quality, annotate and mask repeats, predict genes with BRAKER3, and assign functions and GO terms to the predicted proteins.
 
 > [!IMPORTANT]
-> This pipeline is in early development and does not annotate genomes yet. It currently contains the nf-core template only, which runs FastQC and MultiQC on reads.
+> This pipeline is in early development and does not annotate genomes yet. It currently reads the samplesheet, and uncompresses and indexes the genomes.
 
 This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) template and uses nf-core modules and standards, but it is not part of the nf-core collection.
 
@@ -26,25 +26,19 @@ This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) temp
 > [!NOTE]
 > If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.
 
-<!-- TODO nf-core: Describe the minimum required steps to execute the pipeline, e.g. how to prepare samplesheets.
-     Explain what rows and columns represent. For instance (please edit as appropriate):
-
-First, prepare a samplesheet with your input data that looks as follows:
+First, prepare a samplesheet that lists your genome assemblies:
 
 `samplesheet.csv`:
 
 ```csv
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
+sample,fasta,species,taxid,gff
+apis_mellifera,apis_mellifera.fna.gz,Apis mellifera,7460,apis_mellifera.gff.gz
+bombus_terrestris,bombus_terrestris.fna.gz,Bombus terrestris,30195,
 ```
 
-Each row represents a fastq file (single-end) or a pair of fastq files (paired end).
-
--->
+Each row is one assembly. Only `sample` and `fasta` are required. See the [usage documentation](docs/usage.md#samplesheet-input) for details.
 
 Now, you can run the pipeline using:
-
-<!-- TODO nf-core: update the following command to include all required parameters for a minimal example -->
 
 ```bash
 nextflow run chriswyatt1/insectgenomeannotation \
