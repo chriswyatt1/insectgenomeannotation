@@ -11,7 +11,7 @@
                 "AGAT_SPSTATISTICS": {
                     "agat": "1.6.1"
                 },
-                "BEDTOOLS_MASKFASTA": {
+                "BEDTOOLS_NOT_TES": {
                     "bedtools": "2.31.1"
                 },
                 "BUSCO_DOWNLOAD": {
@@ -23,6 +23,9 @@
                 "BUSCO_GENOME": {
                     "busco": "6.1.0"
                 },
+                "BUSCO_NOT_TES": {
+                    "busco": "6.1.0"
+                },
                 "BUSCO_PROTEINS": {
                     "busco": "6.1.0"
                 },
@@ -32,11 +35,17 @@
                 "FCSGX_RUNGX": {
                     "fcsgx": "0.5.5"
                 },
+                "GAWK_TES": {
+                    "gawk": "5.3.1"
+                },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
                 },
                 "GUNZIP_GFF": {
                     "gunzip": 1.13
+                },
+                "HIDE_DUPLICATES": {
+                    "bedtools": "2.31.1"
                 },
                 "MINIMAP2_SELF": {
                     "minimap2": "2.30-r1287"
@@ -44,10 +53,22 @@
                 "QUAST": {
                     "quast": "5.3.0"
                 },
+                "REPEATMASKER_REPEATMASKER": {
+                    "repeatmasker": "4.1.5"
+                },
                 "SAMTOOLS_FAIDX": {
                     "samtools": 1.25
                 },
+                "SEQKIT_UNMASK": {
+                    "seqkit": "2.13.0"
+                },
                 "TABLE_FCSGX": {
+                    "python": "3.9.5"
+                },
+                "TABLE_TE": {
+                    "python": "3.9.5"
+                },
+                "TEPROTEINS": {
                     "python": "3.9.5"
                 },
                 "Workflow": {
@@ -79,6 +100,11 @@
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta",
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta/run_eukaryota_odb12",
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta/run_eukaryota_odb12/busco_sequences",
+                "busco/proteins_without_tes",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/busco_sequences",
                 "contamination",
                 "contamination/apis_mellifera.fcs_gx_report.txt",
                 "contamination/apis_mellifera.hits.tsv.gz",
@@ -102,6 +128,8 @@
                 "input_annotation",
                 "input_annotation/apis_mellifera.longest.gff",
                 "input_annotation/apis_mellifera.proteins.fasta",
+                "input_annotation/apis_mellifera.proteins_without_tes.fasta",
+                "input_annotation/apis_mellifera.proteins_without_tes.removed.tsv",
                 "input_annotation/apis_mellifera.stats.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
@@ -147,10 +175,22 @@
                 "quast/bombus_terrestris/report.tsv",
                 "quast/bombus_terrestris/report.txt",
                 "quast/bombus_terrestris/transposed_report.tex",
-                "quast/bombus_terrestris/transposed_report.txt"
+                "quast/bombus_terrestris/transposed_report.txt",
+                "repeats",
+                "repeats/apis_mellifera.gff",
+                "repeats/apis_mellifera.out",
+                "repeats/apis_mellifera.softmasked.fa",
+                "repeats/apis_mellifera.tbl",
+                "repeats/apis_mellifera.transposable_elements.gff",
+                "repeats/bombus_terrestris.gff",
+                "repeats/bombus_terrestris.out",
+                "repeats/bombus_terrestris.softmasked.fa",
+                "repeats/bombus_terrestris.tbl",
+                "repeats/bombus_terrestris.transposable_elements.gff",
+                "repeats/repeats_summary.tsv"
             ]
         ],
-        "timestamp": "2026-12-12T14:14:58.465711",
+        "timestamp": "2026-12-12T14:39:39.734876",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

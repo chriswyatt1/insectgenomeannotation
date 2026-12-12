@@ -25,6 +25,13 @@ The two samples are deliberately different. _Apis mellifera_ has gzipped files a
 | `contig_2` | B', 10 kb that is not copied |
 | `contig_3` | C'                           |
 
+## Repeat library
+
+`repeat_library.fa` has two made-up repeats, which are pieces of the test regions with 2% of their bases changed at random:
+
+- `test_repeat_1` is the _Apis mellifera_ transcript `rna-XM_026440069.1`. Its protein should be removed as if it came from a transposable element.
+- `test_repeat_2` is 1,500 bp of the _Bombus terrestris_ region, starting at position 100,001.
+
 ## Full-size test set
 
 `samplesheet_full.csv` is used by `-profile test_full`. It links to the complete assemblies and annotations at NCBI, and is meant for checks on an HPC before a release.

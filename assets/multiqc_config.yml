@@ -45,7 +45,20 @@ custom_data:
       genome_bp:
         title: "Assembly (bp)"
         format: "{:,.0f}"
+  repeats_summary:
+    section_name: "Repeats"
+    description: "Percentage of each assembly in each type of repeat."
+    file_format: "tsv"
+    plot_type: "bargraph"
+    pconfig:
+      id: "repeats_summary_plot"
+      title: "Repeats: percentage of each assembly"
+      ylab: "% of assembly"
+      cpswitch: false
+      stacking: "normal"
 
 sp:
+  repeats_summary:
+    fn: "repeats_summary.tsv"
   fcsgx_contamination:
     fn: "fcsgx_contamination.tsv"

@@ -1,5 +1,5 @@
 {
-    "-profile test, with every quality check skipped": {
+    "-profile test, with every optional step skipped": {
         "content": [
             {
                 "GUNZIP_FASTA": {
@@ -42,7 +42,7 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-12T14:14:13.936899",
+        "timestamp": "2026-12-12T14:41:27.404953",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

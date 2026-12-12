@@ -101,6 +101,48 @@
                 }
             }
         },
+        "repeat_options": {
+            "title": "Repeat options",
+            "type": "object",
+            "fa_icon": "fas fa-clone",
+            "description": "Find transposable elements and other repeats, and mask them before gene prediction.",
+            "properties": {
+                "skip_repeats": {
+                    "type": "boolean",
+                    "description": "Skip finding and masking repeats.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "te_tool": {
+                    "type": "string",
+                    "default": "hite",
+                    "enum": ["hite", "repeatmodeler", "repeatmasker"],
+                    "description": "How to find repeats.",
+                    "help_text": "`hite` and `repeatmodeler` look for new repeats in each assembly, and also use `te_library` if you set it. `repeatmasker` only looks for the repeats in `te_library`, which is much faster.",
+                    "fa_icon": "fas fa-tools"
+                },
+                "te_library": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fna|fasta)$",
+                    "description": "FASTA file of known repeats, such as curated families from Dfam.",
+                    "help_text": "Name each repeat in the RepeatMasker format, such as `>Mariner-1#DNA/TcMar-Mariner`.",
+                    "fa_icon": "fas fa-book"
+                },
+                "te_mask_min_length": {
+                    "type": "integer",
+                    "default": 1000,
+                    "minimum": 0,
+                    "description": "Only mask transposable elements longer than this, in bp. Only used with HiTE.",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                },
+                "skip_te_proteins": {
+                    "type": "boolean",
+                    "description": "Skip removing proteins that come from transposable elements from the annotations supplied in the samplesheet.",
+                    "fa_icon": "fas fa-forward"
+                }
+            }
+        },
         "comparison_options": {
             "title": "Comparison with the original scripts",
             "type": "object",
@@ -260,6 +302,9 @@
         },
         {
             "$ref": "#/$defs/genome_quality_options"
+        },
+        {
+            "$ref": "#/$defs/repeat_options"
         },
         {
             "$ref": "#/$defs/comparison_options"

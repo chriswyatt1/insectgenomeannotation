@@ -8,6 +8,8 @@ include { ASSEMBLY_QC            } from '../subworkflows/local/assembly_qc'
 include { ANNOTATION_QC          } from '../subworkflows/local/annotation_qc'
 include { CONTAMINATION          } from '../subworkflows/local/contamination'
 include { DUPLICATED_REGIONS     } from '../subworkflows/local/duplicated_regions'
+include { REPEATS                } from '../subworkflows/local/repeats'
+include { TE_PROTEINS            } from '../subworkflows/local/te_proteins'
 include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -34,6 +36,10 @@ workflow INSECTGENOMEANNOTATION {
     fcsgx_ramdisk
     skip_duplicates
     duplicate_min_length
+    skip_repeats
+    te_tool
+    te_library
+    skip_te_proteins
     compat_mode
     multiqc_config
     multiqc_logo
@@ -118,6 +124,35 @@ workflow INSECTGENOMEANNOTATION {
             skip_busco
         )
         ch_multiqc_files = ch_multiqc_files.mix(DUPLICATED_REGIONS.out.multiqc_files)
+    }
+
+    //
+    // SUBWORKFLOW: Find and soft-mask repeats in the assemblies
+    //
+    if (!skip_repeats) {
+        REPEATS (
+            PREPARE_GENOME.out.fasta,
+            te_tool,
+            te_library ? file(te_library, checkIfExists: true) : [],
+            compat_mode
+        )
+        ch_multiqc_files = ch_multiqc_files.mix(REPEATS.out.multiqc_files)
+
+        //
+        // SUBWORKFLOW: Remove proteins that come from transposable elements from the supplied annotations
+        //
+        if (!skip_input_gff_qc && !skip_te_proteins) {
+            TE_PROTEINS (
+                ANNOTATION_QC.out.longest_gff,
+                ANNOTATION_QC.out.proteins,
+                REPEATS.out.te_gff,
+                compat_mode,
+                ch_busco_db,
+                busco_lineage,
+                skip_busco
+            )
+            ch_multiqc_files = ch_multiqc_files.mix(TE_PROTEINS.out.multiqc_files)
+        }
     }
 
     //

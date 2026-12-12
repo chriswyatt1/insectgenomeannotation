@@ -26,6 +26,10 @@
 
 > Astashyn A, Tvedte ES, Sweeney D, Sapojnikov V, Bouk N, Joukov V, Mozes E, Strope PK, Sylla PM, Wagner L, Bidwell SL, Brown LC, Clark K, Davis EW, Smith-White B, Hlavina W, Pruitt KD, Schneider VA, Murphy TD. Rapid and sensitive detection of genome contamination at scale with FCS-GX. Genome Biol. 2024 Feb 26;25(1):60. doi: 10.1186/s13059-024-03198-7. PubMed PMID: 38409096; PubMed Central PMCID: PMC10898089.
 
+- [HiTE](https://pubmed.ncbi.nlm.nih.gov/38956036/)
+
+> Hu K, Ni P, Xu M, Zou Y, Chang J, Gao X, Li Y, Ruan J, Hu B, Wang J. HiTE: a fast and accurate dynamic boundary adjustment approach for full-length transposable element detection and annotation. Nat Commun. 2024 Jul 2;15(1):5573. doi: 10.1038/s41467-024-49912-8. PubMed PMID: 38956036; PubMed Central PMCID: PMC11219922.
+
 - [minimap2](https://pubmed.ncbi.nlm.nih.gov/29750242/)
 
 > Li H. Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics. 2018 Sep 15;34(18):3094-3100. doi: 10.1093/bioinformatics/bty191. PubMed PMID: 29750242; PubMed Central PMCID: PMC6137996.
@@ -38,9 +42,21 @@
 
 > Mikheenko A, Prjibelski A, Saveliev V, Antipov D, Gurevich A. Versatile genome assembly evaluation with QUAST-LG. Bioinformatics. 2018 Jul 1;34(13):i142-i150. doi: 10.1093/bioinformatics/bty266. PubMed PMID: 29949969; PubMed Central PMCID: PMC6022658.
 
+- [RepeatMasker](https://www.repeatmasker.org)
+
+> Smit AFA, Hubley R, Green P. RepeatMasker Open-4.0. 2013-2015 [Online].
+
+- [RepeatModeler](https://pubmed.ncbi.nlm.nih.gov/32300014/)
+
+> Flynn JM, Hubley R, Goubert C, Rosen J, Clark AG, Feschotte C, Smit AF. RepeatModeler2 for automated genomic discovery of transposable element families. Proc Natl Acad Sci U S A. 2020 Apr 28;117(17):9451-9457. doi: 10.1073/pnas.1921046117. PubMed PMID: 32300014; PubMed Central PMCID: PMC7196820.
+
 - [SAMtools](https://pubmed.ncbi.nlm.nih.gov/33590861/)
 
 > Danecek P, Bonfield JK, Liddle J, Marshall J, Ohan V, Pollard MO, Whitwham A, Keane T, McCarthy SA, Davies RM, Li H. Twelve years of SAMtools and BCFtools. Gigascience. 2021 Feb 16;10(2):giab008. doi: 10.1093/gigascience/giab008. PubMed PMID: 33590861; PubMed Central PMCID: PMC7931819.
+
+- [SeqKit](https://pubmed.ncbi.nlm.nih.gov/27706213/)
+
+> Shen W, Le S, Li Y, Hu F. SeqKit: A Cross-Platform and Ultrafast Toolkit for FASTA/Q File Manipulation. PLoS One. 2016 Oct 5;11(10):e0163962. doi: 10.1371/journal.pone.0163962. PubMed PMID: 27706213; PubMed Central PMCID: PMC5051824.
 
 ## Software packaging/containerisation tools
 

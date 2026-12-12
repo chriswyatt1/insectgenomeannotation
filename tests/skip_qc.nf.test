@@ -1,10 +1,10 @@
 nextflow_pipeline {
 
-    name "Test pipeline without genome quality checks"
+    name "Test pipeline without optional steps"
     script "../main.nf"
     tag "pipeline"
 
-    test("-profile test, with every quality check skipped") {
+    test("-profile test, with every optional step skipped") {
 
         when {
             params {
@@ -13,6 +13,7 @@ nextflow_pipeline {
                 skip_busco        = true
                 skip_input_gff_qc = true
                 skip_duplicates   = true
+                skip_repeats      = true
             }
         }
 

@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "repeats"
+description: Find repeats in genome assemblies, and soft-mask them
+keywords:
+  - genome
+  - repeats
+  - transposable elements
+  - masking
+components:
+  - seqkit/seq
+  - hite
+  - repeatmodeler/builddatabase
+  - repeatmodeler/repeatmodeler
+  - find/concatenate
+  - repeatmasker/repeatmasker
+  - gawk
+  - bedtools/maskfasta
+  - table/te
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Uncompressed genome assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - val_te_tool:
+      type: string
+      description: |
+        'hite', 'repeatmodeler' or 'repeatmasker'
+  - val_te_library:
+      type: file
+      description: |
+        FASTA file of known repeats, or []. Needed for 'repeatmasker'
+      pattern: "*.{fa,fasta}"
+  - val_compat_mode:
+      type: string
+      description: |
+        'standard', or 'original' to do the same as the original scripts
+output:
+  - masked:
+      type: file
+      description: |
+        Soft-masked assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fasta,masked}"
+  - te_gff:
+      type: file
+      description: |
+        Transposable elements
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.gff"
+  - library:
+      type: file
+      description: |
+        Repeat library used for each assembly
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.fa"
+  - table:
+      type: file
+      description: |
+        Percentage of each assembly in each type of repeat
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

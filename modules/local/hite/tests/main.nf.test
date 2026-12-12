@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test Process HITE"
+    script "../main.nf"
+    process "HITE"
+
+    tag "modules"
+    tag "modules_local"
+    tag "hite"
+
+    // HiTE gives slightly different results in each run, so this checks for a known repeat instead of using a snapshot
+    test("bombus_terrestris - finds a repeat from the library") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                input[1] = file("${projectDir}/tests/testdata/repeat_library.fa", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def repeats = path(process.out.gff[0][1]).readLines().findAll { line -> !line.startsWith('#') }.collect { line -> line.split('\t') }
+            assertAll(
+                { assert process.success },
+                { assert process.out.tbl.size() == 1 },
+                // test_repeat_2 is at 100001-101500
+                { assert repeats.any { repeat -> Math.abs((repeat[3] as int) - 100001) < 50 && Math.abs((repeat[4] as int) - 101500) < 50 } }
+            )
+        }
+    }
+}

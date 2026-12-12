@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "teproteins"
+description: Remove proteins that come from transposable elements, and DNA sequences that are in a protein file
+keywords:
+  - proteins
+  - annotation
+  - transposable elements
+tools:
+  - "filter_te_proteins":
+      description: "Script that keeps the proteins of the transcripts in a GFF file"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - gff:
+        type: file
+        description: Annotation without the transcripts that match a transposable element
+        pattern: "*.gff"
+        ontologies: []
+    - proteins:
+        type: file
+        description: Proteins, named by transcript ID
+        pattern: "*.{fa,faa,fasta}"
+        ontologies: []
+  - mode:
+      type: string
+      description: "'standard', or 'original' to do the same as the original script"
+output:
+  fasta:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.fasta":
+          type: file
+          description: Proteins that are kept
+          pattern: "*.fasta"
+          ontologies: []
+  removed:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.removed.tsv":
+          type: file
+          description: Proteins that are removed, with the reason
+          pattern: "*.removed.tsv"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+  - "@Alex-cdea"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool

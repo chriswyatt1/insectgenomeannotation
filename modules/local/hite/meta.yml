@@ -1,0 +1,113 @@
+name: "hite"
+description: Runs HiTE to detect and classify transposable elements in a genome
+  assembly
+keywords:
+  - transposable elements
+  - repeat annotation
+  - hite
+tools:
+  - "hite":
+      description: "HiTE is a fast and accurate dynamic boundary adjustment approach
+        for full-length Transposable Element (TE) detection and annotation in genome
+        assemblies."
+      homepage: "https://github.com/CSU-KangHu/HiTE"
+      documentation: "https://github.com/CSU-KangHu/HiTE"
+      tool_dev_url: "https://github.com/CSU-KangHu/HiTE"
+      doi: "10.1038/s41467-024-49912-8"
+      licence:
+        - "GPL v3"
+      identifier: biotools:hite
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test' ]
+    - fasta:
+        type: file
+        description: Genome assembly FASTA (gzipped or uncompressed)
+        pattern: "*.{fa,fasta,fna}{.gz,}"
+        ontologies: []
+  - curated_library:
+      type: file
+      description: FASTA file of known repeats, or []
+      pattern: "*.{fa,fasta}"
+      ontologies: []
+output:
+  gff:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.gff":
+          type: file
+          description: Repeats found by HiTE. Not made if there are none
+          pattern: "*.gff"
+          ontologies: []
+  tbl:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.tbl":
+          type: file
+          description: Summary of the repeats. Empty if there are none
+          pattern: "*.tbl"
+          ontologies: []
+  library:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.library.fa":
+          type: file
+          description: Library of the repeats found by HiTE. Not made if there are none
+          pattern: "*.library.fa"
+          ontologies: []
+  versions_hite:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - hite:
+          type: string
+          description: The name of the tool
+      - "3.3.3":
+          type: string
+          description: The expression to obtain the version of the tool
+  versions_repeatmasker:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - repeatmasker:
+          type: string
+          description: The name of the tool
+      - 'RepeatMasker | grep version | cut -f 3 -d " "':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - hite:
+          type: string
+          description: The name of the tool
+      - "3.3.3":
+          type: string
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - repeatmasker:
+          type: string
+          description: The name of the tool
+      - 'RepeatMasker | grep version | cut -f 3 -d " "':
+          type: eval
+          description: The expression to obtain the version of the tool

@@ -18,6 +18,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [AGAT](#agat) - Checks on the annotations supplied in the samplesheet
 - [FCS-GX](#fcs-gx) - Contamination in the assemblies
 - [Duplicated regions](#duplicated-regions) - Long regions that are present twice in an assembly
+- [Repeats](#repeats) - Transposable elements and other repeats, and masked assemblies
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -57,6 +58,7 @@ Turn this off with `--skip_quast`.
 - `busco/genome/`: Results for each assembly.
 - `busco/genome_without_duplicates/`: Results for each assembly after hiding one copy of its [duplicated regions](#duplicated-regions). Only for assemblies that have them.
 - `busco/proteins/`: Results for each annotation supplied in the samplesheet.
+- `busco/proteins_without_tes/`: The same, after removing [proteins that come from transposable elements](#repeats).
   - `short_summary.*.txt` and `short_summary.*.json`: Number of complete, fragmented and missing genes.
   - `<sample>-<lineage>-busco/*/run_*/full_table.tsv`: Result for each gene.
   - `<sample>-<lineage>-busco/*/run_*/busco_sequences.tar.gz`: Sequences of the genes that were found.
@@ -78,6 +80,8 @@ Choose the lineage with `--busco_lineage`, and turn BUSCO off with `--skip_busco
   - `*.stats.txt`: Number and length of genes, transcripts, exons and other features.
   - `*.longest.gff`: The annotation with only the longest transcript of each gene.
   - `*.proteins.fasta`: Protein sequences of those transcripts.
+  - `*.proteins_without_tes.fasta`: The same, without proteins that come from [transposable elements](#repeats).
+  - `*.proteins_without_tes.removed.tsv`: Proteins that were removed, with the reason.
 
 </details>
 
@@ -118,6 +122,33 @@ Some assemblies contain two copies of a region that is only present once in the 
 The pipeline doesn't change your assembly. To show the effect of the duplicates, it runs BUSCO again with the extra copies hidden. This should give fewer duplicated genes, and no more missing ones.
 
 Only regions longer than `--duplicate_min_length` are reported (300,000 bp by default). Turn this step off with `--skip_duplicates`.
+
+### Repeats
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `repeats/`
+  - `*.softmasked.fa`: Assembly with transposable elements in lower case. This is used for gene prediction.
+  - `*.transposable_elements.gff`: Position of each transposable element.
+  - `*.gff`: Position of every repeat that was found.
+  - `*.tbl`: Summary of the repeats in each assembly.
+  - `repeats_summary.tsv`: Percentage of each assembly in each type of repeat.
+  - `*.library.fa` or `*.repeatmodeler.fa`: Repeats that were found in the assembly, as a library for RepeatMasker. Not made with `--te_tool repeatmasker`.
+
+</details>
+
+Transposable elements contain genes of their own, so they are masked before gene prediction. `--te_tool` chooses how to find them:
+
+| `--te_tool`      | How it finds repeats                                                                                                   | What is masked                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `hite` (default) | [HiTE](https://github.com/CSU-KangHu/HiTE) looks for new repeats.                                                      | Transposable elements over 1,000 bp. Change this with `--te_mask_min_length`. |
+| `repeatmodeler`  | [RepeatModeler](https://www.repeatmasker.org/RepeatModeler/) looks for new repeats, and RepeatMasker finds every copy. | Every repeat, except simple repeats and low complexity regions.               |
+| `repeatmasker`   | [RepeatMasker](https://www.repeatmasker.org/) only looks for the repeats in `--te_library`.                            | Every repeat, except simple repeats and low complexity regions.               |
+
+If the samplesheet has an annotation for an assembly, the pipeline also removes proteins that come from transposable elements. A protein is removed if its transcript and a transposable element cover at least 85% of each other, on the same strand. BUSCO then checks that no conserved genes were lost. Turn this off with `--skip_te_proteins`.
+
+Turn the whole step off with `--skip_repeats`.
 
 ### MultiQC
 

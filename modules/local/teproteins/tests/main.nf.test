@@ -1,0 +1,67 @@
+nextflow_process {
+
+    name "Test Process TEPROTEINS"
+    script "../main.nf"
+    process "TEPROTEINS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "teproteins"
+
+    test("standard - removes the protein of a transposable element and a DNA sequence") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file("\${baseDir}/modules/local/teproteins/tests/without_tes.gff", checkIfExists: true),
+                    file("\${baseDir}/modules/local/teproteins/tests/proteins.fasta", checkIfExists: true)
+                ]
+                input[1] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.removed[0][1]).readLines() == [
+                    "protein\treason",
+                    "rna-dna\tDNA sequence",
+                    "rna-te\ttransposable element"
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("original - uses a lower threshold for DNA sequences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file("\${baseDir}/modules/local/teproteins/tests/without_tes.gff", checkIfExists: true),
+                    file("\${baseDir}/modules/local/teproteins/tests/proteins.fasta", checkIfExists: true)
+                ]
+                input[1] = 'original'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.removed[0][1]).readLines() == [
+                    "protein\treason",
+                    "rna-glycine_rich\tDNA sequence",
+                    "rna-dna\tDNA sequence",
+                    "rna-te\ttransposable element"
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

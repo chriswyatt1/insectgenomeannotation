@@ -62,13 +62,21 @@ The contamination check is off by default, because the FCS-GX database is about 
 
 Fill in `taxid` in the samplesheet so that FCS-GX knows which sequences belong to your species. Without it, the pipeline tells FCS-GX that the genome is from an insect.
 
+## Repeats
+
+By default, [HiTE](https://github.com/CSU-KangHu/HiTE) looks for new transposable elements in each assembly. This can take many hours for a large genome. HiTE doesn't support conda, so use Docker, Singularity or Apptainer, or choose another tool with `--te_tool`.
+
+You can add repeats that are already known with `--te_library`, such as curated families from [Dfam](https://www.dfam.org). This is a FASTA file with names in the RepeatMasker format, such as `>Mariner-1#DNA/TcMar-Mariner`. If you already have a good library for your species, `--te_tool repeatmasker` uses it without looking for new repeats, which is much faster.
+
 ## Two versions of some steps
 
 This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that were written for a manuscript. Some steps have two versions. To compare your results with the original scripts, use `--compat_mode original`.
 
-| Step               | `standard` (default)                   | `original`                                                      |
-| ------------------ | -------------------------------------- | --------------------------------------------------------------- |
-| Duplicated regions | Keeps the copy on the longer sequence. | Takes every second alignment, and keeps the first region in it. |
+| Step                             | `standard` (default)                                                                                 | `original`                                                                                   |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Duplicated regions               | Keeps the copy on the longer sequence.                                                               | Takes every second alignment, and keeps the first region in it.                              |
+| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked. | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline. |
+| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                             | Removes sequences where about half of the letters or more are A, C, G or T.                  |
 
 ## Running the pipeline
 

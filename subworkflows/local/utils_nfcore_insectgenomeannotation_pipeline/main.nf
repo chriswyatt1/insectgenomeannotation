@@ -82,6 +82,11 @@ workflow PIPELINE_INITIALISATION {
     )
 
     //
+    // Check parameters that depend on each other
+    //
+    validateInputParameters()
+
+    //
     // Create channel from input file provided through params.input
     //
 
@@ -129,6 +134,15 @@ workflow PIPELINE_COMPLETION {
     FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
+
+//
+// Check parameters that depend on each other, which the schema can't do
+//
+def validateInputParameters() {
+    if (!params.skip_repeats && params.te_tool == 'repeatmasker' && !params.te_library) {
+        error("'--te_tool repeatmasker' needs a file of known repeats. Please set '--te_library', or use 'hite' or 'repeatmodeler' to find new repeats.")
+    }
+}
 
 //
 // Get a file listed in the samplesheet. Relative paths start from the samplesheet's folder

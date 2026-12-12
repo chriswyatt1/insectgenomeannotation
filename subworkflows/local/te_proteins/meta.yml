@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "te_proteins"
+description: Remove proteins that come from transposable elements, and check the completeness of the rest
+keywords:
+  - proteins
+  - annotation
+  - transposable elements
+components:
+  - bedtools/intersect
+  - teproteins
+  - busco/busco
+input:
+  - ch_gff:
+      type: file
+      description: |
+        Annotation with one transcript per gene
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.gff"
+  - ch_proteins:
+      type: file
+      description: |
+        Proteins of the same transcripts, named by transcript ID
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.fasta"
+  - ch_te_gff:
+      type: file
+      description: |
+        Transposable elements
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.gff"
+  - val_compat_mode:
+      type: string
+      description: |
+        'standard', or 'original' to do the same as the original scripts
+  - ch_busco_db:
+      type: directory
+      description: |
+        Folder with downloaded BUSCO lineages
+        Structure: path(busco_db)
+  - val_busco_lineage:
+      type: string
+      description: |
+        BUSCO lineage, such as 'insecta_odb12'
+  - val_skip_busco:
+      type: boolean
+      description: |
+        Skip BUSCO
+output:
+  - proteins:
+      type: file
+      description: |
+        Proteins that don't come from transposable elements
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.fasta"
+  - removed:
+      type: file
+      description: |
+        Proteins that were removed, with the reason
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.removed.tsv"
+  - busco_summary:
+      type: file
+      description: |
+        BUSCO short summaries
+        Structure: [ val(meta), path(txt) ]
+      pattern: "short_summary.*.txt"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

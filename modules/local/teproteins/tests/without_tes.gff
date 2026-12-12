@@ -1,0 +1,8 @@
+##gff-version 3
+chr1	test	mRNA	1	900	.	+	.	ID=rna-normal;Parent=gene-normal
+chr1	test	CDS	1	900	.	+	0	ID=cds-normal;Parent=rna-normal
+chr1	test	mRNA	1001	1900	.	+	.	ID=rna-glycine_rich;Parent=gene-glycine_rich
+chr1	test	CDS	1001	1900	.	+	0	ID=cds-glycine_rich;Parent=rna-glycine_rich
+chr1	test	mRNA	2001	2900	.	+	.	ID=rna-dna;Parent=gene-dna
+chr1	test	CDS	2001	2900	.	+	0	ID=cds-dna;Parent=rna-dna
+chr1	test	CDS	4001	4900	.	+	0	ID=cds-te;Parent=rna-te

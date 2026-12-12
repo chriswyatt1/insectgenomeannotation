@@ -1,0 +1,87 @@
+nextflow_workflow {
+
+    name "Test Subworkflow REPEATS"
+    script "../main.nf"
+    workflow "REPEATS"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "repeats"
+
+    test("repeatmasker - only masks the repeats in the library") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of([ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ])
+                input[1] = 'repeatmasker'
+                input[2] = file("${projectDir}/tests/testdata/repeat_library.fa", checkIfExists: true)
+                input[3] = 'standard'
+                """
+            }
+        }
+
+        then {
+            def masked = path(workflow.out.masked[0][1]).readLines().findAll { line -> !line.startsWith('>') }.join('')
+            assert workflow.success
+            assertAll(
+                { assert masked.length() == 150000 },
+                { assert masked.findAll(/[acgt]/).size() == 1500 },
+                { assert masked.substring(100000, 101500) == masked.substring(100000, 101500).toLowerCase() },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("repeatmodeler with a library - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of([ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ])
+                input[1] = 'repeatmodeler'
+                input[2] = file("${projectDir}/tests/testdata/repeat_library.fa", checkIfExists: true)
+                input[3] = 'original'
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.out.masked.size() == 1 },
+                { assert workflow.out.library.size() == 1 },
+                { assert workflow.out.te_gff.size() == 1 },
+                { assert workflow.out.table.size() == 1 }
+            )
+        }
+    }
+
+    test("hite - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of([ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ])
+                input[1] = 'hite'
+                input[2] = []
+                input[3] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.out.masked.size() == 1 },
+                { assert workflow.out.library.size() == 1 },
+                { assert workflow.out.te_gff.size() == 1 },
+                { assert workflow.out.table.size() == 1 }
+            )
+        }
+    }
+}

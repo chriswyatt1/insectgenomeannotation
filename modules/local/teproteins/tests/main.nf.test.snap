@@ -1,0 +1,116 @@
+{
+    "standard - removes the protein of a transposable element and a DNA sequence": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.fasta:md5,7edb7677770dd28a0fd589920ea561b2"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.removed.tsv:md5,bc0ff0f53e90e8e7206707c05dd9a973"
+                    ]
+                ],
+                "2": [
+                    [
+                        "TEPROTEINS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.fasta:md5,7edb7677770dd28a0fd589920ea561b2"
+                    ]
+                ],
+                "removed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.removed.tsv:md5,bc0ff0f53e90e8e7206707c05dd9a973"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TEPROTEINS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:34:49.929101",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "original - uses a lower threshold for DNA sequences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.fasta:md5,765d4d16704105b6a0e1c43f2f62743e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.removed.tsv:md5,51e9dd8c6eff9a3846b48b0731b8c03e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "TEPROTEINS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.fasta:md5,765d4d16704105b6a0e1c43f2f62743e"
+                    ]
+                ],
+                "removed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.proteins_without_tes.removed.tsv:md5,51e9dd8c6eff9a3846b48b0731b8c03e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TEPROTEINS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:35:05.861038",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

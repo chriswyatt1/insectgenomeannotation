@@ -11,10 +11,16 @@
                 "AGAT_SPSTATISTICS": {
                     "agat": "1.6.1"
                 },
+                "BEDTOOLS_NOT_TES": {
+                    "bedtools": "2.31.1"
+                },
                 "BUSCO_DOWNLOAD": {
                     "busco": "6.1.0"
                 },
                 "BUSCO_GENOME": {
+                    "busco": "6.1.0"
+                },
+                "BUSCO_NOT_TES": {
                     "busco": "6.1.0"
                 },
                 "BUSCO_PROTEINS": {
@@ -22,6 +28,9 @@
                 },
                 "DUPLICATEDREGIONS": {
                     "python": "3.9.5"
+                },
+                "GAWK_TES": {
+                    "gawk": "5.3.1"
                 },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
@@ -35,8 +44,20 @@
                 "QUAST": {
                     "quast": "5.3.0"
                 },
+                "REPEATMASKER_REPEATMASKER": {
+                    "repeatmasker": "4.1.5"
+                },
                 "SAMTOOLS_FAIDX": {
                     "samtools": 1.25
+                },
+                "SEQKIT_UNMASK": {
+                    "seqkit": "2.13.0"
+                },
+                "TABLE_TE": {
+                    "python": "3.9.5"
+                },
+                "TEPROTEINS": {
+                    "python": "3.9.5"
                 },
                 "Workflow": {
                     "chriswyatt1/insectgenomeannotation": "v1.0.0dev"
@@ -115,6 +136,26 @@
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco/logs",
                 "busco/proteins/short_summary.specific.eukaryota_odb12.apis_mellifera.proteins.fasta.json",
                 "busco/proteins/short_summary.specific.eukaryota_odb12.apis_mellifera.proteins.fasta.txt",
+                "busco/proteins_without_tes",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/logs",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/logs/hmmsearch_err.log",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/logs/hmmsearch_out.log",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/busco_sequences",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/busco_sequences/fragmented_busco_sequences.tar.gz",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/busco_sequences/multi_copy_busco_sequences.tar.gz",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/busco_sequences/single_copy_busco_sequences.tar.gz",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/full_table.tsv",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/hmmer_output.tar.gz",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/missing_busco_list.tsv",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/short_summary.json",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins_without_tes.fasta/run_eukaryota_odb12/short_summary.txt",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/batch_summary.txt",
+                "busco/proteins_without_tes/apis_mellifera-eukaryota_odb12-busco/logs",
+                "busco/proteins_without_tes/short_summary.specific.eukaryota_odb12.apis_mellifera.proteins_without_tes.fasta.json",
+                "busco/proteins_without_tes/short_summary.specific.eukaryota_odb12.apis_mellifera.proteins_without_tes.fasta.txt",
                 "duplicated_regions",
                 "duplicated_regions/apis_mellifera.duplicated_regions.bed",
                 "duplicated_regions/apis_mellifera.duplicated_regions.tsv",
@@ -128,6 +169,8 @@
                 "input_annotation",
                 "input_annotation/apis_mellifera.longest.gff",
                 "input_annotation/apis_mellifera.proteins.fasta",
+                "input_annotation/apis_mellifera.proteins_without_tes.fasta",
+                "input_annotation/apis_mellifera.proteins_without_tes.removed.tsv",
                 "input_annotation/apis_mellifera.stats.txt",
                 "multiqc",
                 "multiqc/multiqc_data",
@@ -140,6 +183,7 @@
                 "multiqc/multiqc_data/multiqc_data.json",
                 "multiqc/multiqc_data/multiqc_general_stats.txt",
                 "multiqc/multiqc_data/multiqc_quast.txt",
+                "multiqc/multiqc_data/multiqc_repeats_summary_plot.txt",
                 "multiqc/multiqc_data/multiqc_software_versions.txt",
                 "multiqc/multiqc_data/multiqc_sources.txt",
                 "multiqc/multiqc_data/quast_num_contigs.txt",
@@ -151,18 +195,21 @@
                 "multiqc/multiqc_plots/pdf/quast_num_contigs-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/quast_num_contigs-pct.pdf",
                 "multiqc/multiqc_plots/pdf/quast_table.pdf",
+                "multiqc/multiqc_plots/pdf/repeats_summary_plot.pdf",
                 "multiqc/multiqc_plots/png",
                 "multiqc/multiqc_plots/png/busco_plot_eukaryota_odb12-cnt.png",
                 "multiqc/multiqc_plots/png/busco_plot_eukaryota_odb12-pct.png",
                 "multiqc/multiqc_plots/png/quast_num_contigs-cnt.png",
                 "multiqc/multiqc_plots/png/quast_num_contigs-pct.png",
                 "multiqc/multiqc_plots/png/quast_table.png",
+                "multiqc/multiqc_plots/png/repeats_summary_plot.png",
                 "multiqc/multiqc_plots/svg",
                 "multiqc/multiqc_plots/svg/busco_plot_eukaryota_odb12-cnt.svg",
                 "multiqc/multiqc_plots/svg/busco_plot_eukaryota_odb12-pct.svg",
                 "multiqc/multiqc_plots/svg/quast_num_contigs-cnt.svg",
                 "multiqc/multiqc_plots/svg/quast_num_contigs-pct.svg",
                 "multiqc/multiqc_plots/svg/quast_table.svg",
+                "multiqc/multiqc_plots/svg/repeats_summary_plot.svg",
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
                 "pipeline_info/insectgenomeannotation_software_mqc_versions.yml",
@@ -204,13 +251,27 @@
                 "quast/bombus_terrestris/report.txt",
                 "quast/bombus_terrestris/transposed_report.tex",
                 "quast/bombus_terrestris/transposed_report.tsv",
-                "quast/bombus_terrestris/transposed_report.txt"
+                "quast/bombus_terrestris/transposed_report.txt",
+                "repeats",
+                "repeats/apis_mellifera.gff",
+                "repeats/apis_mellifera.out",
+                "repeats/apis_mellifera.softmasked.fa",
+                "repeats/apis_mellifera.tbl",
+                "repeats/apis_mellifera.transposable_elements.gff",
+                "repeats/bombus_terrestris.gff",
+                "repeats/bombus_terrestris.out",
+                "repeats/bombus_terrestris.softmasked.fa",
+                "repeats/bombus_terrestris.tbl",
+                "repeats/bombus_terrestris.transposable_elements.gff",
+                "repeats/repeats_summary.tsv"
             ],
             [
                 "full_table.tsv:md5,d6eca2d670b2385d2e71d153a0df940c",
                 "missing_busco_list.tsv:md5,acdadc8c18badb235ecd16166583952f",
                 "full_table.tsv:md5,e801073264c33238fbf18a34ea01b945",
                 "missing_busco_list.tsv:md5,2323faaac5bc27925d50e79ee127248f",
+                "full_table.tsv:md5,51538f23d54e9e2fb59b25593ee66c01",
+                "missing_busco_list.tsv:md5,34a3749b22628a3164666257e1b13ea6",
                 "full_table.tsv:md5,51538f23d54e9e2fb59b25593ee66c01",
                 "missing_busco_list.tsv:md5,34a3749b22628a3164666257e1b13ea6",
                 "apis_mellifera.duplicated_regions.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -223,12 +284,15 @@
                 "bombus_terrestris.fna.sizes:md5,bb2d0967cd847377ea71a4cdf0f30a66",
                 "apis_mellifera.longest.gff:md5,466d1b9fbf3e97e9b68ac1a03d802d87",
                 "apis_mellifera.proteins.fasta:md5,efc52ab14b33580ba8d23e5afae4b22e",
+                "apis_mellifera.proteins_without_tes.fasta:md5,9f0b915f533842cd257d4e1f68894bae",
+                "apis_mellifera.proteins_without_tes.removed.tsv:md5,d2770da7a252afa083b09c5e4d35baa1",
                 "apis_mellifera.stats.txt:md5,d952d2ed15837361287330231e4ebdbc",
-                "busco_plot_eukaryota_odb12.txt:md5,a21f8fecc7bbcb40954cb340566d9511",
-                "multiqc_busco.txt:md5,72a48705db151c01f49643df189c7062",
+                "busco_plot_eukaryota_odb12.txt:md5,e74d116f65f2e1ea580ec4df7ba6eae1",
+                "multiqc_busco.txt:md5,a2c2213e2bc72f5ccd061bec632b73ea",
                 "multiqc_citations.txt:md5,77793c1410e720a7e89996d3b377a684",
-                "multiqc_general_stats.txt:md5,24122382844dff1007def1a667b30427",
+                "multiqc_general_stats.txt:md5,fad5835bc9a731af4f5d25068fcda05c",
                 "multiqc_quast.txt:md5,957011769ed4608937c6429826080e33",
+                "multiqc_repeats_summary_plot.txt:md5,2c48a25e7c6125fad51b9da78ca0c2b9",
                 "quast_num_contigs.txt:md5,698a7fdd7c0a2f632b662096e42859b7",
                 "quast_table.txt:md5,7af4b0613006c2bdf4bcddf95720620e",
                 "apis_mellifera.tsv:md5,128b995e047c1b56f4ec1198ae149a2c",
@@ -240,10 +304,21 @@
                 "report.tsv:md5,d8880d4c8be2d2ef75cb8de6521c1a75",
                 "report.txt:md5,268917ee30027518f5f0cccff3f6bb0a",
                 "transposed_report.tsv:md5,95b9254ab2b608d4a4b5ed8728f12480",
-                "transposed_report.txt:md5,30500564cdde71fedcd9fd940dde21b3"
+                "transposed_report.txt:md5,30500564cdde71fedcd9fd940dde21b3",
+                "apis_mellifera.gff:md5,9aa37a1451e46dbe2668610cf518157b",
+                "apis_mellifera.out:md5,ba96c28578cb42a1a6c1f7750d720def",
+                "apis_mellifera.softmasked.fa:md5,fcd4c76a385fde7d4655acbbdf5b81d8",
+                "apis_mellifera.tbl:md5,ce6bb2ac7cb99b2da4a00c0add96fa78",
+                "apis_mellifera.transposable_elements.gff:md5,29d86584065de824832b03c7d19ace3b",
+                "bombus_terrestris.gff:md5,2a6ffeb528e53fa157e21eccdac8df62",
+                "bombus_terrestris.out:md5,8c292d7ae1141d2c78444f97299b3efd",
+                "bombus_terrestris.softmasked.fa:md5,a2f2f5e08c1709d89d3f7c56dc342ba5",
+                "bombus_terrestris.tbl:md5,5d7474d5ec01eb991f68f5cdfdb56861",
+                "bombus_terrestris.transposable_elements.gff:md5,eb16774a7d05b611625d7e623c1a4d27",
+                "repeats_summary.tsv:md5,08dc7122088d7081cb21a9d9fd6a3908"
             ]
         ],
-        "timestamp": "2026-12-12T14:13:44.630416",
+        "timestamp": "2026-12-12T14:38:04.36162",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

@@ -1,0 +1,83 @@
+{
+    "repeatmasker - only masks the repeats in the library": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.masked:md5,a2f2f5e08c1709d89d3f7c56dc342ba5"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.transposable_elements.gff:md5,eb16774a7d05b611625d7e623c1a4d27"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "repeat_library.fa:md5,5b10b0dd3a233fcad0d4b8d5fa6d9fd0"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "repeats_summary"
+                        },
+                        "repeats_summary.tsv:md5,fea0d9974b7dfee495563bca9749c37e"
+                    ]
+                ],
+                "4": [
+                    "repeats_summary.tsv:md5,fea0d9974b7dfee495563bca9749c37e"
+                ],
+                "library": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "repeat_library.fa:md5,5b10b0dd3a233fcad0d4b8d5fa6d9fd0"
+                    ]
+                ],
+                "masked": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.masked:md5,a2f2f5e08c1709d89d3f7c56dc342ba5"
+                    ]
+                ],
+                "multiqc_files": [
+                    "repeats_summary.tsv:md5,fea0d9974b7dfee495563bca9749c37e"
+                ],
+                "table": [
+                    [
+                        {
+                            "id": "repeats_summary"
+                        },
+                        "repeats_summary.tsv:md5,fea0d9974b7dfee495563bca9749c37e"
+                    ]
+                ],
+                "te_gff": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.transposable_elements.gff:md5,eb16774a7d05b611625d7e623c1a4d27"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:43:39.388095",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
