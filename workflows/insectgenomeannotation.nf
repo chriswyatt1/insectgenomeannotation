@@ -12,6 +12,7 @@ include { REPEATS                } from '../subworkflows/local/repeats'
 include { TE_PROTEINS            } from '../subworkflows/local/te_proteins'
 include { RNASEQ_INPUT           } from '../subworkflows/local/rnaseq_input'
 include { RNASEQ_EVIDENCE        } from '../subworkflows/local/rnaseq_evidence'
+include { GENE_PREDICTION        } from '../subworkflows/local/gene_prediction'
 include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -48,6 +49,9 @@ workflow INSECTGENOMEANNOTATION {
     sra_runs
     sra_reserve_runs
     min_mapped_reads
+    skip_gene_prediction
+    evidence
+    protein_db
     compat_mode
     multiqc_config
     multiqc_logo
@@ -137,6 +141,7 @@ workflow INSECTGENOMEANNOTATION {
     //
     // SUBWORKFLOW: Find and soft-mask repeats in the assemblies
     //
+    def ch_genome_for_genes = PREPARE_GENOME.out.fasta
     if (!skip_repeats) {
         REPEATS (
             PREPARE_GENOME.out.fasta,
@@ -144,6 +149,7 @@ workflow INSECTGENOMEANNOTATION {
             te_library ? file(te_library, checkIfExists: true) : [],
             compat_mode
         )
+        ch_genome_for_genes = REPEATS.out.masked
         ch_multiqc_files = ch_multiqc_files.mix(REPEATS.out.multiqc_files)
 
         //
@@ -164,43 +170,61 @@ workflow INSECTGENOMEANNOTATION {
     }
 
     //
-    // SUBWORKFLOW: Choose the RNA-seq libraries for each genome
+    // RNA-seq reads, unless only proteins are used as evidence
     //
-    RNASEQ_INPUT (
-        ch_samplesheet.map { meta, _fasta, _gff -> meta },
-        ch_rnaseq,
-        skip_sra_search,
-        add_public_rnaseq,
-        sra_runs,
-        sra_reserve_runs,
-        min_mapped_reads,
-        compat_mode
-    )
-
-    //
-    // SUBWORKFLOW: Map the libraries, and choose which ones to use
-    //
-    RNASEQ_EVIDENCE (
-        PREPARE_GENOME.out.fasta,
-        RNASEQ_INPUT.out.fastq,
-        RNASEQ_INPUT.out.runs,
-        sra_runs,
-        min_mapped_reads,
-        compat_mode
-    )
-    ch_multiqc_files = ch_multiqc_files.mix(RNASEQ_EVIDENCE.out.multiqc_files)
-
-    // List the libraries with their number of mapped reads, for the user and for the MultiQC report
-    def ch_rnaseq_libraries = RNASEQ_EVIDENCE.out.libraries
-        .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.used ? 'yes' : 'no' ].join('\t') }
-        .collectFile(
-            storeDir: "${outdir}/rnaseq",
-            name: 'rnaseq_libraries.tsv',
-            seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'used' ].join('\t'),
-            sort: true,
-            newLine: true
+    def ch_rnaseq_bam = channel.empty()
+    if (evidence == 'rnaprot') {
+        //
+        // SUBWORKFLOW: Choose the RNA-seq libraries for each genome
+        //
+        RNASEQ_INPUT (
+            ch_samplesheet.map { meta, _fasta, _gff -> meta },
+            ch_rnaseq,
+            skip_sra_search,
+            add_public_rnaseq,
+            sra_runs,
+            sra_reserve_runs,
+            min_mapped_reads,
+            compat_mode
         )
-    ch_multiqc_files = ch_multiqc_files.mix(ch_rnaseq_libraries)
+
+        //
+        // SUBWORKFLOW: Map the libraries, and choose which ones to use
+        //
+        RNASEQ_EVIDENCE (
+            PREPARE_GENOME.out.fasta,
+            RNASEQ_INPUT.out.fastq,
+            RNASEQ_INPUT.out.runs,
+            sra_runs,
+            min_mapped_reads,
+            compat_mode
+        )
+        ch_multiqc_files = ch_multiqc_files.mix(RNASEQ_EVIDENCE.out.multiqc_files)
+
+        // List the libraries with their number of mapped reads, for the user and for the MultiQC report
+        def ch_rnaseq_libraries = RNASEQ_EVIDENCE.out.libraries
+            .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.used ? 'yes' : 'no' ].join('\t') }
+            .collectFile(
+                storeDir: "${outdir}/rnaseq",
+                name: 'rnaseq_libraries.tsv',
+                seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'used' ].join('\t'),
+                sort: true,
+                newLine: true
+            )
+        ch_multiqc_files = ch_multiqc_files.mix(ch_rnaseq_libraries)
+        ch_rnaseq_bam = RNASEQ_EVIDENCE.out.bam
+    }
+
+    //
+    // SUBWORKFLOW: Predict genes
+    //
+    if (!skip_gene_prediction) {
+        GENE_PREDICTION (
+            ch_genome_for_genes,
+            ch_rnaseq_bam,
+            file(protein_db, checkIfExists: true)
+        )
+    }
 
     //
     // Collate and save software versions

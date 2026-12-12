@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "gene_prediction"
+description: Predict genes with BRAKER3, using proteins and, if there are any, RNA-seq alignments
+keywords:
+  - annotation
+  - gene prediction
+  - braker3
+components:
+  - gunzip
+  - braker3
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Soft-masked genome assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta,masked}"
+  - ch_bam:
+      type: file
+      description: |
+        RNA-seq alignments. Genomes without RNA-seq are not in this channel
+        Structure: [ val(genome), [ path(bam) ] ]
+      pattern: "*.bam"
+  - val_protein_db:
+      type: file
+      description: |
+        Proteins of related species, optionally gzipped
+      pattern: "*.{fa,faa,fasta,fa.gz,faa.gz,fasta.gz}"
+output:
+  - gtf:
+      type: file
+      description: |
+        Predicted genes in GTF format
+        Structure: [ val(meta), path(gtf) ]
+      pattern: "*.gtf"
+  - gff3:
+      type: file
+      description: |
+        Predicted genes in GFF3 format
+        Structure: [ val(meta), path(gff3) ]
+      pattern: "*.gff3"
+  - proteins:
+      type: file
+      description: |
+        Proteins of the predicted genes
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.aa"
+  - cds:
+      type: file
+      description: |
+        Coding sequences of the predicted genes
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.codingseq"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

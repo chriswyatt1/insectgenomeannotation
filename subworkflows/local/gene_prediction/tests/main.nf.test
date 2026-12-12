@@ -1,0 +1,46 @@
+nextflow_workflow {
+
+    name "Test Subworkflow GENE_PREDICTION"
+    script "../main.nf"
+    workflow "GENE_PREDICTION"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "gene_prediction"
+
+    // BRAKER3 needs a whole genome, so CI only checks how it is connected. The BAM files are not read by the stub
+    test("one genome with RNA-seq and one without - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ],
+                    [ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                )
+                input[1] = channel.of([
+                    'apis_mellifera',
+                    [
+                        file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                        file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                    ]
+                ])
+                input[2] = file("${projectDir}/tests/testdata/proteins.fasta.gz", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def genomes = { out -> out.collect { meta, _file -> meta.id as String }.sort() }
+            assert workflow.success
+            assertAll(
+                { assert genomes(workflow.out.gtf) == [ 'apis_mellifera', 'bombus_terrestris' ] },
+                { assert genomes(workflow.out.gff3) == [ 'apis_mellifera', 'bombus_terrestris' ] },
+                { assert genomes(workflow.out.proteins) == [ 'apis_mellifera', 'bombus_terrestris' ] },
+                { assert genomes(workflow.out.cds) == [ 'apis_mellifera', 'bombus_terrestris' ] }
+            )
+        }
+    }
+}

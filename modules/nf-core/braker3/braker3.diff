@@ -1,0 +1,19 @@
+Changes in component 'nf-core/braker3'
+'modules/nf-core/braker3/meta.yml' is unchanged
+Changes in 'braker3/main.nf':
+--- modules/nf-core/braker3/main.nf
++++ modules/nf-core/braker3/main.nf
+@@ -39,7 +39,7 @@
+     prefix          = task.ext.prefix           ?: "${meta.id}"
+     def rna_ids     = rnaseq_sets_ids           ? "--rnaseq_sets_ids=$rnaseq_sets_ids"      : ''
+     def rna_dirs    = rnaseq_sets_dirs          ? "--rnaseq_sets_dirs=$rnaseq_sets_dirs"    : ''
+-    def bam_arg     = bam                       ? "--bam=$bam"                              : ''
++    def bam_arg     = bam                       ? "--bam=${bam.join(',')}"                  : ''
+     def prot_arg    = proteins                  ? "--prot_seq=$proteins"                    : ''
+     def hints       = hintsfile                 ? "--hints=$hintsfile"                      : ''
+     def new_species = args.contains('--species')? ''                                        : '--species new_species'
+
+'modules/nf-core/braker3/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/braker3/tests/nextflow.config' is unchanged
+'modules/nf-core/braker3/tests/main.nf.test' is unchanged
+************************************************************

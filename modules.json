@@ -30,6 +30,12 @@
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
+                    "braker3": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/braker3/braker3.diff"
+                    },
                     "busco/busco": {
                         "branch": "master",
                         "git_sha": "478bcbf82f300e891dc33c6303b42be70f88c3ca",

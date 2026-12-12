@@ -17,7 +17,7 @@
 **chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genome assemblies. It takes genome assemblies, and optionally RNA-seq reads, and will check assembly quality, annotate and mask repeats, predict genes with BRAKER3, and assign functions and GO terms to the predicted proteins.
 
 > [!IMPORTANT]
-> This pipeline is in early development and does not annotate genomes yet. It currently checks the quality of genome assemblies, and of any annotations supplied with them.
+> This pipeline is in early development. It can predict genes, but hasn't been tested on a full genome yet. Checks on the predicted genes, protein functions and GO terms will be added later.
 
 This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) template and uses nf-core modules and standards, but it is not part of the nf-core collection.
 
@@ -44,8 +44,11 @@ Now, you can run the pipeline using:
 nextflow run chriswyatt1/insectgenomeannotation \
    -profile <docker/singularity/.../institute> \
    --input samplesheet.csv \
+   --protein_db proteins.fasta.gz \
    --outdir <OUTDIR>
 ```
+
+`--protein_db` is a file of proteins from related species. See the [usage documentation](docs/usage.md#gene-prediction) for where to get one.
 
 > [!WARNING]
 > Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).
