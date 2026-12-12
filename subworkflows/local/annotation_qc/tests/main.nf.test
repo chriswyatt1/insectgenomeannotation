@@ -49,6 +49,8 @@ nextflow_workflow {
                 // One protein for each of the 17 protein-coding genes in the test region
                 { assert path(workflow.out.proteins[0][1]).readLines().count { line -> line.startsWith('>') } == 17 },
                 { assert workflow.out.busco_summary.size() == 0 },
+                // Columns: annotation, genes, coding, single-exon, % single-exon, overlapping, inside another on the same and the opposite strand
+                { assert path(workflow.out.structure[0][1]).readLines()[1].split('\t').drop(1) as List == ['18', '17', '1', '5.88', '3', '1', '0'] },
                 { assert snapshot(
                     workflow.out.stats,
                     workflow.out.longest_gff,

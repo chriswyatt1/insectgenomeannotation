@@ -60,6 +60,7 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
         params.skip_gene_prediction,
         params.evidence,
         params.protein_db,
+        params.skip_annotation_qc,
         params.compat_mode,
         params.multiqc_config,
         params.multiqc_logo,

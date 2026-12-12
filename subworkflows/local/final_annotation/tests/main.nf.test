@@ -1,0 +1,53 @@
+nextflow_workflow {
+
+    name "Test Subworkflow FINAL_ANNOTATION"
+    script "../main.nf"
+    workflow "FINAL_ANNOTATION"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "final_annotation"
+
+    // The RefSeq genes of the test region take the place of predicted genes.
+    // duplicates.bed covers three genes completely, and half of a fourth one that should be kept
+    test("removes genes in duplicated regions") {
+
+        setup {
+            run("GUNZIP") {
+                script "../../../../modules/nf-core/gunzip/main.nf"
+                process {
+                    """
+                    input[0] = channel.of([ id:'duplicates' ], [ id:'no_duplicates' ], [ id:'not_checked' ])
+                        .map { meta -> [ meta, file("${projectDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ] }
+                    """
+                }
+            }
+        }
+
+        when {
+            workflow {
+                """
+                input[0] = GUNZIP.out.gunzip
+                input[1] = channel.of(
+                    [ [ id:'duplicates' ], file("${projectDir}/subworkflows/local/final_annotation/tests/duplicates.bed", checkIfExists: true) ],
+                    [ [ id:'no_duplicates' ], file("${projectDir}/subworkflows/local/final_annotation/tests/none.bed", checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            def genes = [:]
+            workflow.out.gff.each { meta, gff ->
+                genes[meta.id as String] = path(gff).readLines().findAll { line -> line.contains('\tgene\t') }.size()
+            }
+            assert workflow.success
+            assertAll(
+                { assert genes == [ duplicates: 15, no_duplicates: 18, not_checked: 18 ] },
+                { assert workflow.out.removed.size() == 1 },
+                { assert path(workflow.out.removed[0][1]).readLines().sort() == [ 'gene-LOC102655796', 'gene-LOC107964350', 'gene-LOC113218716' ] },
+                { assert snapshot(workflow.out.gff.sort { entry -> entry[0].id }).match() }
+            )
+        }
+    }
+}

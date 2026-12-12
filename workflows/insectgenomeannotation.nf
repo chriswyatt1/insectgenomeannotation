@@ -3,22 +3,24 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { PREPARE_GENOME         } from '../subworkflows/local/prepare_genome'
-include { ASSEMBLY_QC            } from '../subworkflows/local/assembly_qc'
-include { ANNOTATION_QC          } from '../subworkflows/local/annotation_qc'
-include { CONTAMINATION          } from '../subworkflows/local/contamination'
-include { DUPLICATED_REGIONS     } from '../subworkflows/local/duplicated_regions'
-include { REPEATS                } from '../subworkflows/local/repeats'
-include { TE_PROTEINS            } from '../subworkflows/local/te_proteins'
-include { RNASEQ_INPUT           } from '../subworkflows/local/rnaseq_input'
-include { RNASEQ_EVIDENCE        } from '../subworkflows/local/rnaseq_evidence'
-include { GENE_PREDICTION        } from '../subworkflows/local/gene_prediction'
-include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
-include { MULTIQC                } from '../modules/nf-core/multiqc/main'
-include { paramsSummaryMap       } from 'plugin/nf-schema'
-include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
-include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
-include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline'
+include { PREPARE_GENOME                 } from '../subworkflows/local/prepare_genome'
+include { ASSEMBLY_QC                    } from '../subworkflows/local/assembly_qc'
+include { ANNOTATION_QC                  } from '../subworkflows/local/annotation_qc'
+include { ANNOTATION_QC as PREDICTION_QC } from '../subworkflows/local/annotation_qc'
+include { CONTAMINATION                  } from '../subworkflows/local/contamination'
+include { DUPLICATED_REGIONS             } from '../subworkflows/local/duplicated_regions'
+include { REPEATS                        } from '../subworkflows/local/repeats'
+include { TE_PROTEINS                    } from '../subworkflows/local/te_proteins'
+include { RNASEQ_INPUT                   } from '../subworkflows/local/rnaseq_input'
+include { RNASEQ_EVIDENCE                } from '../subworkflows/local/rnaseq_evidence'
+include { GENE_PREDICTION                } from '../subworkflows/local/gene_prediction'
+include { FINAL_ANNOTATION               } from '../subworkflows/local/final_annotation'
+include { BUSCO_DOWNLOAD                 } from '../modules/nf-core/busco/download/main'
+include { MULTIQC                        } from '../modules/nf-core/multiqc/main'
+include { paramsSummaryMap               } from 'plugin/nf-schema'
+include { paramsSummaryMultiqc           } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { softwareVersionsToYAML         } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { methodsDescriptionText         } from '../subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -52,6 +54,7 @@ workflow INSECTGENOMEANNOTATION {
     skip_gene_prediction
     evidence
     protein_db
+    skip_annotation_qc
     compat_mode
     multiqc_config
     multiqc_logo
@@ -62,6 +65,8 @@ workflow INSECTGENOMEANNOTATION {
 
     def ch_versions = channel.empty()
     def ch_multiqc_files = channel.empty()
+    def ch_gene_structure = channel.empty()
+    def ch_duplicates = channel.empty()
 
     //
     // SUBWORKFLOW: Uncompress and index the genomes
@@ -108,6 +113,7 @@ workflow INSECTGENOMEANNOTATION {
             skip_busco
         )
         ch_multiqc_files = ch_multiqc_files.mix(ANNOTATION_QC.out.multiqc_files)
+        ch_gene_structure = ch_gene_structure.mix(ANNOTATION_QC.out.structure)
     }
 
     //
@@ -136,6 +142,7 @@ workflow INSECTGENOMEANNOTATION {
             skip_busco
         )
         ch_multiqc_files = ch_multiqc_files.mix(DUPLICATED_REGIONS.out.multiqc_files)
+        ch_duplicates = DUPLICATED_REGIONS.out.bed
     }
 
     //
@@ -224,7 +231,34 @@ workflow INSECTGENOMEANNOTATION {
             ch_rnaseq_bam,
             file(protein_db, checkIfExists: true)
         )
+
+        //
+        // SUBWORKFLOW: Remove genes in the extra copies of duplicated regions
+        //
+        FINAL_ANNOTATION ( GENE_PREDICTION.out.gff3, ch_duplicates )
+
+        //
+        // SUBWORKFLOW: Check the final annotation in the same way as the supplied ones
+        //
+        if (!skip_annotation_qc) {
+            PREDICTION_QC (
+                FINAL_ANNOTATION.out.gff,
+                PREPARE_GENOME.out.fasta,
+                ch_busco_db,
+                busco_lineage,
+                skip_busco
+            )
+            ch_multiqc_files = ch_multiqc_files.mix(PREDICTION_QC.out.multiqc_files)
+            ch_gene_structure = ch_gene_structure.mix(PREDICTION_QC.out.structure)
+        }
     }
+
+    // Single-exon and overlapping genes of every annotation, for the MultiQC report
+    ch_multiqc_files = ch_multiqc_files.mix(
+        ch_gene_structure
+            .map { _meta, tsv -> tsv }
+            .collectFile(name: 'gene_structure.tsv', keepHeader: true, sort: { tsv -> tsv.name })
+    )
 
     //
     // Collate and save software versions

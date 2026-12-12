@@ -21,6 +21,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Repeats](#repeats) - Transposable elements and other repeats, and masked assemblies
 - [RNA-seq](#rna-seq) - RNA-seq libraries used for each genome, and their quality
 - [Gene prediction](#gene-prediction) - Genes predicted by BRAKER3
+- [Final annotation](#final-annotation) - The annotation to use, and checks on it
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -60,6 +61,7 @@ Turn this off with `--skip_quast`.
 - `busco/genome/`: Results for each assembly.
 - `busco/genome_without_duplicates/`: Results for each assembly after hiding one copy of its [duplicated regions](#duplicated-regions). Only for assemblies that have them.
 - `busco/proteins/`: Results for each annotation supplied in the samplesheet.
+- `busco/predicted_proteins/`: Results for each [final annotation](#final-annotation).
 - `busco/proteins_without_tes/`: The same, after removing [proteins that come from transposable elements](#repeats).
   - `short_summary.*.txt` and `short_summary.*.json`: Number of complete, fragmented and missing genes.
   - `<sample>-<lineage>-busco/*/run_*/full_table.tsv`: Result for each gene.
@@ -182,7 +184,25 @@ Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmoma
 
 </details>
 
-[BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts protein-coding genes. These are the direct results, before any genes are removed or checked.
+[BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts protein-coding genes. These are the direct results of BRAKER3. Use the [final annotation](#final-annotation) instead for most purposes.
+
+### Final annotation
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `annotation/`
+  - `*.annotation.gff`: **The final annotation.**
+  - `*.predicted_proteins.fasta`: Protein of the longest transcript of each gene.
+  - `*.longest.gff`: The annotation with only the longest transcript of each gene.
+  - `*.stats.txt`: Number and length of genes, transcripts, exons and other features.
+  - `*.removed_genes.txt`: Genes that were removed because they are in a duplicated region. Only made for assemblies with [duplicated regions](#duplicated-regions).
+
+</details>
+
+If an assembly has [duplicated regions](#duplicated-regions), genes that are at least 90% inside the extra copy are removed, so that they are not counted twice.
+
+The final annotation gets the same checks as annotations that you supply: statistics from [AGAT](#agat), completeness from [BUSCO](#busco), and the number of single-exon and overlapping genes. The report shows them side by side. Turn these checks off with `--skip_annotation_qc`.
 
 ### MultiQC
 

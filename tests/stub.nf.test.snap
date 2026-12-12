@@ -44,6 +44,13 @@
                 "GAWK_TES": {
                     "gawk": "5.3.1"
                 },
+                "GENEOVERLAPS": {
+                    "genomicranges": "1.54.1",
+                    "r_base": "4.3.3"
+                },
+                "GENESTRUCTURE": {
+                    "python": "3.9.5"
+                },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
                 },
@@ -266,7 +273,7 @@
                 "rnaseq/rnaseq_libraries.tsv"
             ]
         ],
-        "timestamp": "2026-12-12T16:02:58.396018",
+        "timestamp": "2026-12-12T16:29:20.08521",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
