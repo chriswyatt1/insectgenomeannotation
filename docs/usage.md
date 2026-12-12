@@ -68,6 +68,46 @@ By default, [HiTE](https://github.com/CSU-KangHu/HiTE) looks for new transposabl
 
 You can add repeats that are already known with `--te_library`, such as curated families from [Dfam](https://www.dfam.org). This is a FASTA file with names in the RepeatMasker format, such as `>Mariner-1#DNA/TcMar-Mariner`. If you already have a good library for your species, `--te_tool repeatmasker` uses it without looking for new repeats, which is much faster.
 
+## RNA-seq reads
+
+RNA-seq reads show which parts of a genome are transcribed, which makes gene prediction more accurate. The pipeline can use your own reads, public reads, or both. These will be used when gene prediction is added to the pipeline.
+
+### Your own reads
+
+List your reads in a second samplesheet:
+
+```bash
+--rnaseq_input '[path to samplesheet file]'
+```
+
+```csv title="samplesheet_rnaseq.csv"
+sample,fastq_1,fastq_2,accession
+apis_mellifera,/data/brain_1.fastq.gz,/data/brain_2.fastq.gz,
+apis_mellifera,/data/old_library.fastq.gz,,
+bombus_terrestris,,,SRR1234567
+```
+
+| Column      | Description                                                                                                            |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `sample`    | Name of the genome in the main samplesheet.                                                                            |
+| `fastq_1`   | FASTQ file of the reads, or of the first reads for paired-end libraries. Must be gzipped.                              |
+| `fastq_2`   | FASTQ file of the second reads. Leave empty for single-end libraries.                                                  |
+| `accession` | Accession of a public run, such as `SRR1234567`. Use this instead of `fastq_1` and `fastq_2` to choose a run yourself. |
+
+> [!IMPORTANT]
+> Only use short reads, such as Illumina. Long-read RNA-seq from PacBio or Oxford Nanopore is not supported yet. The pipeline stops if an `accession` is a long-read run, but it can't check this for FASTQ files.
+
+Each row is one library, and a genome can have any number of them. The pipeline looks up each `accession` at NCBI, and stops if it doesn't exist. Relative paths start from the folder that contains this samplesheet. An [example](../assets/samplesheet_rnaseq.csv) has been provided with the pipeline.
+
+### Public reads
+
+For genomes that are not in `--rnaseq_input`, the pipeline looks for public RNA-seq runs in the NCBI Sequence Read Archive. This needs the `species` column in the main samplesheet. If there are none for the species, it uses other species in the same genus.
+
+It chooses Illumina and other short-read RNA-seq runs with at least 5 million reads (`--min_mapped_reads`). Paired-end runs come first, then those with the longest reads. It uses the best three (`--sra_runs`), and keeps the next seven in reserve (`--sra_reserve_runs`).
+
+- To add public runs to your own reads, use `--add_public_rnaseq`.
+- To turn off the search, use `--skip_sra_search`.
+
 ## Two versions of some steps
 
 This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that were written for a manuscript. Some steps have two versions. To compare your results with the original scripts, use `--compat_mode original`.
@@ -77,6 +117,7 @@ This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation
 | Duplicated regions               | Keeps the copy on the longer sequence.                                                               | Takes every second alignment, and keeps the first region in it.                              |
 | Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked. | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline. |
 | DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                             | Removes sequences where about half of the letters or more are A, C, G or T.                  |
+| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                    | Uses any type of library, in the order that the scripts sort them.                           |
 
 ## Running the pipeline
 

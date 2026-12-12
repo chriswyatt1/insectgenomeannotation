@@ -29,6 +29,7 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
 
     take:
     samplesheet // channel: samplesheet read in from --input
+    rnaseq      // channel: samplesheet read in from --rnaseq_input
 
     main:
 
@@ -37,6 +38,7 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
     //
     INSECTGENOMEANNOTATION (
         samplesheet,
+        rnaseq,
         params.busco_lineage,
         params.busco_db,
         params.skip_quast,
@@ -50,6 +52,11 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
         params.te_tool,
         params.te_library,
         params.skip_te_proteins,
+        params.skip_sra_search,
+        params.add_public_rnaseq,
+        params.sra_runs,
+        params.sra_reserve_runs,
+        params.min_mapped_reads,
         params.compat_mode,
         params.multiqc_config,
         params.multiqc_logo,
@@ -78,6 +85,7 @@ workflow {
         args,
         params.outdir,
         params.input,
+        params.rnaseq_input,
         params.help,
         params.help_full,
         params.show_hidden
@@ -87,7 +95,8 @@ workflow {
     // WORKFLOW: Run main workflow
     //
     CHRISWYATT1_INSECTGENOMEANNOTATION (
-        PIPELINE_INITIALISATION.out.samplesheet
+        PIPELINE_INITIALISATION.out.samplesheet,
+        PIPELINE_INITIALISATION.out.rnaseq
     )
     //
     // SUBWORKFLOW: Run completion tasks

@@ -1,0 +1,32 @@
+nextflow_process {
+
+    name "Test Process ENTREZDIRECT_RUNINFO"
+    script "../main.nf"
+    process "ENTREZDIRECT_RUNINFO"
+
+    tag "modules"
+    tag "modules_local"
+    tag "entrezdirect"
+    tag "entrezdirect/runinfo"
+
+    // Only a stub, so that tests don't depend on NCBI being available
+    test("genus - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'Ampulex' ], 'Ampulex[Organism] AND biomol rna[Properties]' ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

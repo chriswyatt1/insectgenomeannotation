@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "entrezdirect_runinfo"
+description: Search the NCBI Sequence Read Archive and list the runs that match
+keywords:
+  - sra
+  - rna-seq
+  - ncbi
+  - search
+tools:
+  - "entrezdirect":
+      description: "Command line tools to search the NCBI databases"
+      homepage: "https://www.ncbi.nlm.nih.gov/books/NBK179288/"
+      documentation: "https://www.ncbi.nlm.nih.gov/books/NBK179288/"
+      licence:
+        - "PUBLIC DOMAIN"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - query:
+        type: string
+        description: Search in the NCBI format, such as 'Apis[Organism] AND biomol rna[Properties]'
+output:
+  csv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*.runinfo.csv":
+          type: file
+          description: SRA runinfo table. Empty if no runs match
+          pattern: "*.runinfo.csv"
+          ontologies: []
+  versions_entrezdirect:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - entrez-direct:
+          type: string
+          description: The name of the tool
+      - esearch -version:
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - entrez-direct:
+          type: string
+          description: The name of the tool
+      - esearch -version:
+          type: eval
+          description: The expression to obtain the version of the tool

@@ -19,6 +19,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [FCS-GX](#fcs-gx) - Contamination in the assemblies
 - [Duplicated regions](#duplicated-regions) - Long regions that are present twice in an assembly
 - [Repeats](#repeats) - Transposable elements and other repeats, and masked assemblies
+- [RNA-seq](#rna-seq) - Public RNA-seq runs chosen for each genome
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -149,6 +150,18 @@ Transposable elements contain genes of their own, so they are masked before gene
 If the samplesheet has an annotation for an assembly, the pipeline also removes proteins that come from transposable elements. A protein is removed if its transcript and a transposable element cover at least 85% of each other, on the same strand. BUSCO then checks that no conserved genes were lost. Turn this off with `--skip_te_proteins`.
 
 Turn the whole step off with `--skip_repeats`.
+
+### RNA-seq
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `rnaseq/`
+  - `*.public_runs.tsv`: Public RNA-seq runs chosen for each genome, best first. `role` is `annotation` for runs that are used, or `reserve`.
+
+</details>
+
+See the [usage documentation](usage.md#rna-seq-reads) for how the runs are chosen.
 
 ### MultiQC
 

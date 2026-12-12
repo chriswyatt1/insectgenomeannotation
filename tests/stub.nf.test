@@ -11,8 +11,11 @@ nextflow_pipeline {
 
         when {
             params {
-                outdir   = "$outputDir"
-                fcsgx_db = "${projectDir}/tests/testdata"
+                outdir            = "$outputDir"
+                fcsgx_db          = "${projectDir}/tests/testdata"
+                rnaseq_input      = "${projectDir}/tests/testdata/samplesheet_rnaseq.csv"
+                skip_sra_search   = false
+                add_public_rnaseq = true
             }
         }
 

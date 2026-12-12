@@ -1,0 +1,84 @@
+{
+    "original - same order as the original script": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.public_runs.tsv:md5,d0168a79a3493c70de9f42bbe2cc87e0"
+                    ]
+                ],
+                "1": [
+                    [
+                        "SELECTRNASEQRUNS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.public_runs.tsv:md5,d0168a79a3493c70de9f42bbe2cc87e0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SELECTRNASEQRUNS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:50:56.650156",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "standard - paired-end RNA-Seq first, then the longest reads": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.public_runs.tsv:md5,68985125b61f8d1a8b29ce35978f78ba"
+                    ]
+                ],
+                "1": [
+                    [
+                        "SELECTRNASEQRUNS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.public_runs.tsv:md5,68985125b61f8d1a8b29ce35978f78ba"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SELECTRNASEQRUNS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:50:41.038867",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

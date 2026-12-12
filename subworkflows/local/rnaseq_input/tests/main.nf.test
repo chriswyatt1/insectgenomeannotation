@@ -1,0 +1,183 @@
+nextflow_workflow {
+
+    name "Test Subworkflow RNASEQ_INPUT"
+    script "../main.nf"
+    workflow "RNASEQ_INPUT"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "rnaseq_input"
+
+    // Error messages are in stdout or stderr, depending on the version of Nextflow
+    // The stub of the public search finds SRR0000001 (paired-end) for annotation and SRR0000002 (single-end) in reserve
+
+    test("only looks for public runs for genomes without their own libraries - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def reads = [
+                    file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                    file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                ]
+                input[0] = channel.of(
+                    [ id:'own_reads', species:'Apis mellifera' ],
+                    [ id:'own_accession', species:'Apis cerana' ],
+                    [ id:'no_reads', species:'Bombus terrestris' ],
+                    [ id:'no_species' ]
+                )
+                input[1] = channel.of(
+                    [ 'own_reads', reads, '' ],
+                    [ 'own_reads', [ reads[1] ], '' ],
+                    [ 'own_accession', [], 'SRR0000001' ]
+                )
+                input[2] = false
+                input[3] = false
+                input[4] = 3
+                input[5] = 7
+                input[6] = 5000000
+                input[7] = 'standard'
+                """
+            }
+        }
+
+        then {
+            def runs = workflow.out.runs.collect { meta, accession -> [ meta.genome, accession, meta.role, meta.single_end ] }.sort { run -> run.join(' ') }
+            assert workflow.success
+            assertAll(
+                { assert workflow.out.fastq.collect { meta, _reads -> [ meta.id, meta.single_end ] }.sort { library -> library[0] } == [
+                    [ 'own_reads.apis_rnaseq', false ],
+                    [ 'own_reads.apis_rnaseq_2', true ]
+                ] },
+                { assert runs == [
+                    [ 'no_reads', 'SRR0000001', 'annotation', false ],
+                    [ 'no_reads', 'SRR0000002', 'reserve', true ],
+                    [ 'own_accession', 'SRR0000001', 'annotation', false ]
+                ] }
+            )
+        }
+    }
+
+    test("add public runs to the user's own libraries - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def reads = [
+                    file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                    file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                ]
+                input[0] = channel.of(
+                    [ id:'own_reads', species:'Apis mellifera' ],
+                    [ id:'own_accession', species:'Apis cerana' ],
+                    [ id:'no_reads', species:'Bombus terrestris' ],
+                    [ id:'no_species' ]
+                )
+                input[1] = channel.of(
+                    [ 'own_reads', reads, '' ],
+                    [ 'own_reads', [ reads[1] ], '' ],
+                    [ 'own_accession', [], 'SRR0000001' ]
+                )
+                input[2] = false
+                input[3] = true
+                input[4] = 3
+                input[5] = 7
+                input[6] = 5000000
+                input[7] = 'standard'
+                """
+            }
+        }
+
+        then {
+            def runs = workflow.out.runs.collect { meta, accession -> [ meta.genome, accession, meta.role, meta.single_end ] }.sort { run -> run.join(' ') }
+            assert workflow.success
+            assertAll(
+                // SRR0000001 is only used once for own_accession
+                { assert runs == [
+                    [ 'no_reads', 'SRR0000001', 'annotation', false ],
+                    [ 'no_reads', 'SRR0000002', 'reserve', true ],
+                    [ 'own_accession', 'SRR0000001', 'annotation', false ],
+                    [ 'own_accession', 'SRR0000002', 'reserve', true ],
+                    [ 'own_reads', 'SRR0000001', 'annotation', false ],
+                    [ 'own_reads', 'SRR0000002', 'reserve', true ]
+                ] }
+            )
+        }
+    }
+
+    test("no public search - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                def reads = [
+                    file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                    file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                ]
+                input[0] = channel.of(
+                    [ id:'own_reads', species:'Apis mellifera' ],
+                    [ id:'own_accession', species:'Apis cerana' ],
+                    [ id:'no_reads', species:'Bombus terrestris' ],
+                    [ id:'no_species' ]
+                )
+                input[1] = channel.of(
+                    [ 'own_reads', reads, '' ],
+                    [ 'own_reads', [ reads[1] ], '' ],
+                    [ 'own_accession', [], 'SRR0000001' ]
+                )
+                input[2] = true
+                input[3] = false
+                input[4] = 3
+                input[5] = 7
+                input[6] = 5000000
+                input[7] = 'standard'
+                """
+            }
+        }
+
+        then {
+            def runs = workflow.out.runs.collect { meta, accession -> [ meta.genome, accession, meta.role, meta.single_end ] }.sort { run -> run.join(' ') }
+            assert workflow.success
+            assertAll(
+                // Accessions chosen by the user are still used
+                { assert runs == [ [ 'own_accession', 'SRR0000001', 'annotation', false ] ] },
+                { assert workflow.out.selected.size() == 0 }
+            )
+        }
+    }
+
+    test("stop if an accession does not exist - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                // The stub only finds SRR0000001
+                input[0] = channel.of([ id:'own_accession', species:'Apis cerana' ])
+                input[1] = channel.of(
+                    [ 'own_accession', [], 'SRR0000001' ],
+                    [ 'own_accession', [], 'SRR0000009' ]
+                )
+                input[2] = true
+                input[3] = false
+                input[4] = 3
+                input[5] = 7
+                input[6] = 5000000
+                input[7] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert (workflow.stdout + workflow.stderr).toString().contains('Run SRR0000009 in --rnaseq_input was not found')
+        }
+    }
+}

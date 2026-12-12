@@ -143,6 +143,57 @@
                 }
             }
         },
+        "rnaseq_options": {
+            "title": "RNA-seq options",
+            "type": "object",
+            "fa_icon": "fas fa-dna",
+            "description": "RNA-seq reads that are used to predict genes.",
+            "properties": {
+                "rnaseq_input": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "schema": "assets/schema_rnaseq_input.json",
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "description": "Path to a comma-separated file that lists your own short-read RNA-seq libraries.",
+                    "help_text": "The file needs a header row with the columns `sample`, `fastq_1`, `fastq_2` and `accession`. Long reads from PacBio or Oxford Nanopore are not supported. See the usage documentation for details.",
+                    "fa_icon": "fas fa-file-csv"
+                },
+                "skip_sra_search": {
+                    "type": "boolean",
+                    "description": "Don't look for public RNA-seq runs in the NCBI Sequence Read Archive.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "add_public_rnaseq": {
+                    "type": "boolean",
+                    "description": "Also use public RNA-seq runs for genomes that are listed in `rnaseq_input`.",
+                    "help_text": "By default, public runs are only used for genomes that have no libraries in `rnaseq_input`.",
+                    "fa_icon": "fas fa-plus"
+                },
+                "sra_runs": {
+                    "type": "integer",
+                    "default": 3,
+                    "minimum": 1,
+                    "description": "Number of public RNA-seq runs to use for each genome.",
+                    "fa_icon": "fas fa-hashtag"
+                },
+                "sra_reserve_runs": {
+                    "type": "integer",
+                    "default": 7,
+                    "minimum": 0,
+                    "description": "Number of public RNA-seq runs to keep in reserve for each genome, in case too few of the first ones are good enough.",
+                    "fa_icon": "fas fa-hashtag"
+                },
+                "min_mapped_reads": {
+                    "type": "integer",
+                    "default": 5000000,
+                    "minimum": 0,
+                    "description": "Number of reads that an RNA-seq library needs. Public runs with fewer reads are not chosen.",
+                    "fa_icon": "fas fa-filter"
+                }
+            }
+        },
         "comparison_options": {
             "title": "Comparison with the original scripts",
             "type": "object",
@@ -305,6 +356,9 @@
         },
         {
             "$ref": "#/$defs/repeat_options"
+        },
+        {
+            "$ref": "#/$defs/rnaseq_options"
         },
         {
             "$ref": "#/$defs/comparison_options"

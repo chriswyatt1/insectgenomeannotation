@@ -56,8 +56,14 @@
                 "REPEATMASKER_REPEATMASKER": {
                     "repeatmasker": "4.1.5"
                 },
+                "RUNINFO_GENUS": {
+                    "entrez-direct": 26.0
+                },
                 "SAMTOOLS_FAIDX": {
                     "samtools": 1.25
+                },
+                "SELECTRNASEQRUNS": {
+                    "python": "3.9.5"
                 },
                 "SEQKIT_UNMASK": {
                     "seqkit": "2.13.0"
@@ -187,10 +193,13 @@
                 "repeats/bombus_terrestris.softmasked.fa",
                 "repeats/bombus_terrestris.tbl",
                 "repeats/bombus_terrestris.transposable_elements.gff",
-                "repeats/repeats_summary.tsv"
+                "repeats/repeats_summary.tsv",
+                "rnaseq",
+                "rnaseq/apis_mellifera.public_runs.tsv",
+                "rnaseq/bombus_terrestris.public_runs.tsv"
             ]
         ],
-        "timestamp": "2026-12-12T14:39:39.734876",
+        "timestamp": "2026-12-12T15:06:08.523826",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
