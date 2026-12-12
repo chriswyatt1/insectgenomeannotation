@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "genestructure"
+description: Count the genes in an annotation that have one exon, and those that overlap other genes
+keywords:
+  - annotation
+  - gff
+  - quality control
+tools:
+  - "gene_structure":
+      description: "Script that summarises the structure of genes in a GFF file"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - gff:
+        type: file
+        description: Annotation with one transcript for each gene
+        pattern: "*.gff"
+        ontologies: []
+    - overlap_counts:
+        type: file
+        description: Counts of overlapping genes, made by the GENEOVERLAPS module
+        pattern: "*.counts.tsv"
+        ontologies: []
+output:
+  tsv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.gene_structure.tsv":
+          type: file
+          description: Number of genes of each kind
+          pattern: "*.gene_structure.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+  - "@Alex-cdea"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool

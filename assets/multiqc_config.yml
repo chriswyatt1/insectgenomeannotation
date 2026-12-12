@@ -77,8 +77,43 @@ custom_data:
         format: "{:,.0f}"
       used:
         title: "Used"
+  gene_structure:
+    section_name: "Gene structure"
+    description: "Genes with one exon, and genes that overlap others. Many of these can be a sign of a poor annotation. Annotations supplied in the samplesheet are shown as 'supplied', and those made by the pipeline as 'predicted'."
+    file_format: "tsv"
+    plot_type: "table"
+    pconfig:
+      id: "gene_structure_table"
+      title: "Gene structure"
+      col1_header: "Annotation"
+    headers:
+      genes:
+        title: "Genes"
+        format: "{:,.0f}"
+      coding_genes:
+        title: "Protein-coding genes"
+        format: "{:,.0f}"
+      single_exon_genes:
+        title: "Single-exon genes"
+        format: "{:,.0f}"
+      single_exon_pct:
+        title: "% single-exon"
+        max: 100
+        min: 0
+        format: "{:,.1f}"
+      overlapping_genes:
+        title: "Overlapping genes"
+        format: "{:,.0f}"
+      within_gene_same_strand:
+        title: "Inside another gene, same strand"
+        format: "{:,.0f}"
+      within_gene_opposite_strand:
+        title: "Inside another gene, opposite strand"
+        format: "{:,.0f}"
 
 sp:
+  gene_structure:
+    fn: "gene_structure.tsv"
   rnaseq_libraries:
     fn: "rnaseq_libraries.tsv"
   repeats_summary:

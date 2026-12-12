@@ -5,6 +5,8 @@
 include { AGAT_SPSTATISTICS             } from '../../../modules/nf-core/agat/spstatistics/main'
 include { AGAT_SPKEEPLONGESTISOFORM     } from '../../../modules/nf-core/agat/spkeeplongestisoform/main'
 include { AGAT_SPEXTRACTSEQUENCES       } from '../../../modules/nf-core/agat/spextractsequences/main'
+include { GENEOVERLAPS                  } from '../../../modules/local/geneoverlaps/main'
+include { GENESTRUCTURE                 } from '../../../modules/local/genestructure/main'
 include { BUSCO_BUSCO as BUSCO_PROTEINS } from '../../../modules/nf-core/busco/busco/main'
 
 workflow ANNOTATION_QC {
@@ -31,6 +33,12 @@ workflow ANNOTATION_QC {
     AGAT_SPKEEPLONGESTISOFORM ( ch_gff, [] )
 
     //
+    // MODULE: Count genes that overlap, and genes with only one exon. Many of these can be a sign of a poor annotation
+    //
+    GENEOVERLAPS ( AGAT_SPKEEPLONGESTISOFORM.out.gff )
+    GENESTRUCTURE ( AGAT_SPKEEPLONGESTISOFORM.out.gff.join(GENEOVERLAPS.out.overlap_counts) )
+
+    //
     // MODULE: Translate the remaining transcripts
     //
     def ch_extract = AGAT_SPKEEPLONGESTISOFORM.out.gff
@@ -55,6 +63,7 @@ workflow ANNOTATION_QC {
     stats         = AGAT_SPSTATISTICS.out.stats_txt   // channel: [ val(meta), path(txt) ]
     longest_gff   = AGAT_SPKEEPLONGESTISOFORM.out.gff // channel: [ val(meta), path(gff) ]
     proteins      = AGAT_SPEXTRACTSEQUENCES.out.fasta // channel: [ val(meta), path(fasta) ]
+    structure     = GENESTRUCTURE.out.tsv             // channel: [ val(meta), path(tsv) ]
     busco_summary = ch_busco_summary                  // channel: [ val(meta), path(txt) ]
     multiqc_files = ch_multiqc_files                  // channel: path(file)
 }

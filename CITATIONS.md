@@ -40,6 +40,10 @@ BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists 
 
 > Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online].
 
+- [GenomicRanges](https://pubmed.ncbi.nlm.nih.gov/23950696/)
+
+> Lawrence M, Huber W, Pagès H, Aboyoun P, Carlson M, Gentleman R, Morgan MT, Carey VJ. Software for computing and annotating genomic ranges. PLoS Comput Biol. 2013;9(8):e1003118. doi: 10.1371/journal.pcbi.1003118. PubMed PMID: 23950696; PubMed Central PMCID: PMC3738458.
+
 - [HISAT2](https://pubmed.ncbi.nlm.nih.gov/31375807/)
 
 > Kim D, Paggi JM, Park C, Bennett C, Salzberg SL. Graph-based genome alignment and genotyping with HISAT2 and HISAT-genotype. Nat Biotechnol. 2019 Aug;37(8):907-915. doi: 10.1038/s41587-019-0201-4. PubMed PMID: 31375807; PubMed Central PMCID: PMC7605509.

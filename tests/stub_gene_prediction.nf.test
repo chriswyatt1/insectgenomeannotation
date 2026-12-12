@@ -1,0 +1,42 @@
+nextflow_pipeline {
+
+    name "Test pipeline with stubs of gene prediction"
+    script "../main.nf"
+    tag "pipeline"
+
+    // Checks that gene prediction and the steps after it are connected. It doesn't check their results.
+    // This is separate from stub.nf.test because the BRAKER3 container is very large
+    test("-profile test -stub, with gene prediction") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir               = "$outputDir"
+                skip_gene_prediction = false
+                protein_db           = "${projectDir}/tests/testdata/proteins.fasta.gz"
+                skip_quast           = true
+                skip_input_gff_qc    = true
+                skip_repeats         = true
+            }
+        }
+
+        then {
+            def annotation = getAllFilesFromDir(params.outdir, relative: true, includeDir: false).findAll { file -> file.startsWith('annotation/') }
+            assert workflow.success
+            assertAll(
+                { assert workflow.trace.failed().size() == 0 },
+                // Every step from gene prediction onwards has run. The versions themselves are not in a snapshot,
+                // because the BRAKER3 container is too large to update it on most computers
+                { assert removeNextflowVersion("$outputDir/pipeline_info/insectgenomeannotation_software_mqc_versions.yml").keySet().containsAll([
+                    'PROTHINT', 'BRAKER3', 'AGAT_CONVERTSPGXF2GXF', 'AGAT_SPFILTERFEATUREFROMKILLLIST', 'AGAT_SPSTATISTICS', 'GENESTRUCTURE', 'BUSCO_PROTEINS'
+                ]) },
+                { assert path("$outputDir/gene_prediction/apis_mellifera/braker.gff3").exists() },
+                { assert path("$outputDir/gene_prediction/bombus_terrestris/braker.gff3").exists() },
+                { assert annotation.any { file -> file == 'annotation/apis_mellifera.annotation.gff' } },
+                { assert annotation.any { file -> file == 'annotation/bombus_terrestris.annotation.gff' } },
+                { assert annotation.any { file -> file == 'annotation/apis_mellifera.predicted_proteins.fasta' } }
+            )
+        }
+    }
+}

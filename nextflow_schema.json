@@ -235,6 +235,11 @@
                     "description": "Don't use BUSCO genes to improve the gene prediction.",
                     "help_text": "BRAKER3 downloads the lineage while it runs. Use this if your compute nodes have no internet access, or if you want to use BUSCO as an independent check of the results.",
                     "fa_icon": "fas fa-forward"
+                },
+                "skip_annotation_qc": {
+                    "type": "boolean",
+                    "description": "Skip checks on the predicted genes.",
+                    "fa_icon": "fas fa-forward"
                 }
             }
         },

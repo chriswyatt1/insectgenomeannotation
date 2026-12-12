@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "final_annotation"
+description: Remove predicted genes that are in the extra copies of duplicated regions
+keywords:
+  - annotation
+  - gff
+  - duplication
+components:
+  - agat/convertspgxf2gxf
+  - gawk
+  - bedtools/intersect
+  - agat/spfilterfeaturefromkilllist
+input:
+  - ch_gff:
+      type: file
+      description: |
+        Predicted genes
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.{gff,gff3}"
+  - ch_duplicates:
+      type: file
+      description: |
+        Copies of duplicated regions to ignore. Files can be empty
+        Structure: [ val(meta), path(bed) ]
+      pattern: "*.bed"
+output:
+  - gff:
+      type: file
+      description: |
+        Final annotation
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.annotation.gff"
+  - removed:
+      type: file
+      description: |
+        IDs of the removed genes. Only assemblies with duplicated regions
+        Structure: [ val(meta), path(txt) ]
+      pattern: "*.removed_genes.txt"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

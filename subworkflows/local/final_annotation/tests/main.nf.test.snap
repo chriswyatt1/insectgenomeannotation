@@ -1,0 +1,31 @@
+{
+    "removes genes in duplicated regions": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "duplicates"
+                    },
+                    "duplicates.annotation.gff:md5,c70322420aa3c0948ed21c3ab7067aea"
+                ],
+                [
+                    {
+                        "id": "no_duplicates"
+                    },
+                    "no_duplicates.annotation.gff:md5,1aa4499965cd2bbf74ac750589fc1c1b"
+                ],
+                [
+                    {
+                        "id": "not_checked"
+                    },
+                    "not_checked.annotation.gff:md5,1aa4499965cd2bbf74ac750589fc1c1b"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-12T16:21:46.911197",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

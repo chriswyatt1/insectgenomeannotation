@@ -6,7 +6,7 @@
 
 The pipeline annotates one or more insect genome assemblies. You list the assemblies in a samplesheet, and each row is annotated separately.
 
-The pipeline is in early development. It currently checks the quality of the assemblies and of any annotations you supply, masks repeats, maps RNA-seq reads and predicts genes.
+The pipeline is in early development. It currently checks the quality of the assemblies and of any annotations you supply, masks repeats, maps RNA-seq reads, predicts genes and checks them.
 
 ## Samplesheet input
 

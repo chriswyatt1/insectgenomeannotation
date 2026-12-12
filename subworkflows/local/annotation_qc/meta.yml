@@ -11,6 +11,8 @@ components:
   - agat/spstatistics
   - agat/spkeeplongestisoform
   - agat/spextractsequences
+  - geneoverlaps
+  - genestructure
   - busco/busco
 input:
   - ch_gff:
@@ -57,6 +59,12 @@ output:
         Protein sequence of the longest transcript of each gene
         Structure: [ val(meta), path(fasta) ]
       pattern: "*.fasta"
+  - structure:
+      type: file
+      description: |
+        Number of single-exon genes and overlapping genes
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.gene_structure.tsv"
   - busco_summary:
       type: file
       description: |
