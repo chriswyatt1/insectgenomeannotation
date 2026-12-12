@@ -1,0 +1,89 @@
+nextflow_function {
+
+    name "Test Function getChosenRun"
+    script "../main.nf"
+    function "getChosenRun"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "rnaseq_input"
+
+    // Error messages are in stdout or stderr, depending on the version of Nextflow
+
+    test("find a short-read run") {
+
+        when {
+            function {
+                """
+                def csv = file("${outputDir}/runinfo.csv")
+                csv.text = 'Run,LibraryLayout,Platform\\nSRR0000001,SINGLE,PACBIO_SMRT\\nSRR0000002,PAIRED,ILLUMINA\\n'
+                input[0] = 'SRR0000002'
+                input[1] = csv
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.Run == 'SRR0000002'
+            assert function.result.LibraryLayout == 'PAIRED'
+        }
+    }
+
+    test("stop if the run has PacBio reads") {
+
+        when {
+            function {
+                """
+                def csv = file("${outputDir}/runinfo.csv")
+                csv.text = 'Run,LibraryLayout,Platform\\nSRR0000002,SINGLE,PACBIO_SMRT\\n'
+                input[0] = 'SRR0000002'
+                input[1] = csv
+                """
+            }
+        }
+
+        then {
+            assert function.failed
+            assert (function.stdout + function.stderr).toString().contains('Run SRR0000002 in --rnaseq_input has PacBio long reads')
+        }
+    }
+
+    test("stop if the run has Oxford Nanopore reads") {
+
+        when {
+            function {
+                """
+                def csv = file("${outputDir}/runinfo.csv")
+                csv.text = 'Run,LibraryLayout,Platform\\nSRR0000002,SINGLE,OXFORD_NANOPORE\\n'
+                input[0] = 'SRR0000002'
+                input[1] = csv
+                """
+            }
+        }
+
+        then {
+            assert function.failed
+            assert (function.stdout + function.stderr).toString().contains('Run SRR0000002 in --rnaseq_input has Oxford Nanopore long reads')
+        }
+    }
+
+    test("stop if the run does not exist") {
+
+        when {
+            function {
+                """
+                def csv = file("${outputDir}/runinfo.csv")
+                csv.text = ''
+                input[0] = 'SRR0000002'
+                input[1] = csv
+                """
+            }
+        }
+
+        then {
+            assert function.failed
+            assert (function.stdout + function.stderr).toString().contains('Run SRR0000002 in --rnaseq_input was not found')
+        }
+    }
+}

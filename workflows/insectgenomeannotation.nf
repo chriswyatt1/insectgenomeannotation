@@ -10,6 +10,7 @@ include { CONTAMINATION          } from '../subworkflows/local/contamination'
 include { DUPLICATED_REGIONS     } from '../subworkflows/local/duplicated_regions'
 include { REPEATS                } from '../subworkflows/local/repeats'
 include { TE_PROTEINS            } from '../subworkflows/local/te_proteins'
+include { RNASEQ_INPUT           } from '../subworkflows/local/rnaseq_input'
 include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -27,6 +28,7 @@ workflow INSECTGENOMEANNOTATION {
 
     take:
     ch_samplesheet // channel: [ val(meta), path(fasta), path(gff) ]; gff is [] if not supplied
+    ch_rnaseq      // channel: [ val(genome), [ path(reads) ], val(accession) ]; the user's own RNA-seq libraries
     busco_lineage
     busco_db
     skip_quast
@@ -40,6 +42,11 @@ workflow INSECTGENOMEANNOTATION {
     te_tool
     te_library
     skip_te_proteins
+    skip_sra_search
+    add_public_rnaseq
+    sra_runs
+    sra_reserve_runs
+    min_mapped_reads
     compat_mode
     multiqc_config
     multiqc_logo
@@ -154,6 +161,20 @@ workflow INSECTGENOMEANNOTATION {
             ch_multiqc_files = ch_multiqc_files.mix(TE_PROTEINS.out.multiqc_files)
         }
     }
+
+    //
+    // SUBWORKFLOW: Choose the RNA-seq libraries for each genome
+    //
+    RNASEQ_INPUT (
+        ch_samplesheet.map { meta, _fasta, _gff -> meta },
+        ch_rnaseq,
+        skip_sra_search,
+        add_public_rnaseq,
+        sra_runs,
+        sra_reserve_runs,
+        min_mapped_reads,
+        compat_mode
+    )
 
     //
     // Collate and save software versions

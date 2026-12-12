@@ -1,0 +1,43 @@
+{
+    "genus - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "Ampulex"
+                        },
+                        "Ampulex.runinfo.csv:md5,2564023cfeeb1a7107a35a29e37ca610"
+                    ]
+                ],
+                "1": [
+                    [
+                        "ENTREZDIRECT_RUNINFO",
+                        "entrez-direct",
+                        "26.0"
+                    ]
+                ],
+                "csv": [
+                    [
+                        {
+                            "id": "Ampulex"
+                        },
+                        "Ampulex.runinfo.csv:md5,2564023cfeeb1a7107a35a29e37ca610"
+                    ]
+                ],
+                "versions_entrezdirect": [
+                    [
+                        "ENTREZDIRECT_RUNINFO",
+                        "entrez-direct",
+                        "26.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:50:24.552781",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

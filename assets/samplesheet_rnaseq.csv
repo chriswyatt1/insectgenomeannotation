@@ -1,0 +1,4 @@
+sample,fastq_1,fastq_2,accession
+apis_mellifera,/path/to/brain_1.fastq.gz,/path/to/brain_2.fastq.gz,
+apis_mellifera,/path/to/old_library.fastq.gz,,
+bombus_terrestris,,,SRR1234567

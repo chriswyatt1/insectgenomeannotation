@@ -31,6 +31,7 @@ workflow PIPELINE_INITIALISATION {
     nextflow_cli_args //   array: List of positional nextflow CLI args
     outdir            //  string: The output directory where the results will be saved
     input             //  string: Path to input samplesheet
+    rnaseq_input      //  string: Path to samplesheet of RNA-seq libraries, or null
     help              // boolean: Display help message and exit
     help_full         // boolean: Show the full help message
     show_hidden       // boolean: Show hidden parameters in the help message
@@ -97,8 +98,25 @@ workflow PIPELINE_INITIALISATION {
         }
         .set { ch_samplesheet }
 
+    //
+    // Create channel from the user's own RNA-seq libraries provided through params.rnaseq_input
+    //
+    def ch_rnaseq = channel.empty()
+    if (rnaseq_input) {
+        def genomes = samplesheetToList(input, "${projectDir}/assets/schema_input.json").collect { row -> row[0].id }
+        def libraries = samplesheetToList(rnaseq_input, "${projectDir}/assets/schema_rnaseq_input.json")
+        validateRnaseqSamplesheet(libraries, genomes)
+        ch_rnaseq = channel
+            .fromList(libraries)
+            .map { meta, fastq_1, fastq_2, accession ->
+                def reads = [ fastq_1, fastq_2 ].findAll { path -> path }.collect { path -> getSamplesheetFile(path, rnaseq_input) }
+                [ meta.genome, reads, accession ?: '' ]
+            }
+    }
+
     emit:
     samplesheet = ch_samplesheet
+    rnaseq      = ch_rnaseq
     versions    = ch_versions
 }
 
@@ -141,6 +159,21 @@ workflow PIPELINE_COMPLETION {
 def validateInputParameters() {
     if (!params.skip_repeats && params.te_tool == 'repeatmasker' && !params.te_library) {
         error("'--te_tool repeatmasker' needs a file of known repeats. Please set '--te_library', or use 'hite' or 'repeatmodeler' to find new repeats.")
+    }
+}
+
+//
+// Check that each RNA-seq library belongs to a genome, and that its name is only used once for that genome
+//
+def validateRnaseqSamplesheet(libraries, genomes) {
+    def unknown = libraries.collect { library -> library[0].genome }.unique().findAll { genome -> !(genome in genomes) }
+    if (unknown) {
+        error("Please check the RNA-seq samplesheet: ${unknown.join(', ')} not found in the main samplesheet")
+    }
+    def names = libraries.findAll { library -> library[1] }.collect { library -> "${library[0].genome}: ${library[1].tokenize('/')[-1]}" }
+    def repeated = names.countBy { name -> name }.findAll { _name, count -> count > 1 }.keySet()
+    if (repeated) {
+        error("Please check the RNA-seq samplesheet: file names must be different for each library of a genome. Found more than once for ${repeated.join(', ')}")
     }
 }
 

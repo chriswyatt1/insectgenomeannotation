@@ -32,6 +32,10 @@ The two samples are deliberately different. _Apis mellifera_ has gzipped files a
 - `test_repeat_1` is the _Apis mellifera_ transcript `rna-XM_026440069.1`. Its protein should be removed as if it came from a transposable element.
 - `test_repeat_2` is 1,500 bp of the _Bombus terrestris_ region, starting at position 100,001.
 
+## RNA-seq reads
+
+`apis_rnaseq_1.fastq.gz` and `apis_rnaseq_2.fastq.gz` are 4,000 simulated read pairs of 2 x 100 bp, from the _Apis mellifera_ transcripts in `apis_mellifera.gff.gz`. They are stranded, with the first read on the opposite strand to the gene. `samplesheet_rnaseq.csv` links them to the genome.
+
 ## Full-size test set
 
 `samplesheet_full.csv` is used by `-profile test_full`. It links to the complete assemblies and annotations at NCBI, and is meant for checks on an HPC before a release.
