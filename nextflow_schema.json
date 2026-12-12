@@ -72,6 +72,20 @@
                     "type": "boolean",
                     "description": "Skip checks on the annotations supplied in the samplesheet.",
                     "fa_icon": "fas fa-forward"
+                },
+                "fcsgx_db": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder with the FCS-GX database. The contamination check only runs if you set this.",
+                    "help_text": "The database is about 500 GB, so the pipeline doesn't download it for you. See the usage documentation.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "fcsgx_ramdisk": {
+                    "type": "string",
+                    "description": "Folder in memory that the FCS-GX database is copied to, such as `/dev/shm/gxdb`.",
+                    "help_text": "FCS-GX is very slow unless the database is in memory. The folder must not exist yet, and is deleted when the task ends. If you don't set this, the database is read from disk.",
+                    "fa_icon": "fas fa-memory"
                 }
             }
         },

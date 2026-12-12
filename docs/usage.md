@@ -52,6 +52,16 @@ busco --download hymenoptera_odb12
 nextflow run chriswyatt1/insectgenomeannotation --busco_lineage hymenoptera_odb12 --busco_db busco_downloads ...
 ```
 
+### Contamination
+
+The contamination check is off by default, because the FCS-GX database is about 500 GB and needs to be in memory to run at a reasonable speed. To turn it on:
+
+1. Download the database once, following the [FCS-GX instructions](https://github.com/ncbi/fcs/wiki/FCS-GX-quickstart).
+2. Run the pipeline with `--fcsgx_db /path/to/gxdb`.
+3. If your compute nodes have more than 512 GB of memory, add `--fcsgx_ramdisk /dev/shm/gxdb` to copy the database into memory first.
+
+Fill in `taxid` in the samplesheet so that FCS-GX knows which sequences belong to your species. Without it, the pipeline tells FCS-GX that the genome is from an insect.
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

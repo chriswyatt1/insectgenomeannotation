@@ -1,0 +1,42 @@
+nextflow_workflow {
+
+    name "Test Subworkflow CONTAMINATION"
+    script "../main.nf"
+    workflow "CONTAMINATION"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "contamination"
+
+    // FCS-GX needs a database that is too large for CI. The table has its own test with real reports
+    test("one genome with a taxid and one without - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'bombus_terrestris', taxid:30195 ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ],
+                    [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ]
+                )
+                input[1] = channel.value(file("${projectDir}/tests/testdata", checkIfExists: true))
+                input[2] = 50557
+                input[3] = []
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.out.report.size() == 2 },
+                { assert workflow.out.table.size() == 1 },
+                { assert snapshot(
+                    workflow.out.report.sort { entry -> entry[0].id },
+                    workflow.out.table
+                ).match() }
+            )
+        }
+    }
+}

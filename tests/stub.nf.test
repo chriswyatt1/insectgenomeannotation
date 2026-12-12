@@ -1,0 +1,30 @@
+nextflow_pipeline {
+
+    name "Test pipeline with stubs"
+    script "../main.nf"
+    tag "pipeline"
+
+    // Checks that every step is connected, including those that are too large to run in CI. It doesn't check their results
+    test("-profile test -stub, with every step turned on") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir   = "$outputDir"
+                fcsgx_db = "${projectDir}/tests/testdata"
+            }
+        }
+
+        then {
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    removeNextflowVersion("$outputDir/pipeline_info/insectgenomeannotation_software_mqc_versions.yml"),
+                    stable_path
+                ).match() }
+            )
+        }
+    }
+}

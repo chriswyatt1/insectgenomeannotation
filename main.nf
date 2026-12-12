@@ -42,6 +42,8 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
         params.skip_quast,
         params.skip_busco,
         params.skip_input_gff_qc,
+        params.fcsgx_db,
+        params.fcsgx_ramdisk,
         params.multiqc_config,
         params.multiqc_logo,
         params.multiqc_methods_description,

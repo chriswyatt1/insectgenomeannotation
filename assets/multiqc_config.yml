@@ -19,3 +19,33 @@ extra_fn_clean_exts:
     pattern: '\.(fa|fna|fasta)(\.txt)?$'
 
 disable_version_detection: true
+
+custom_data:
+  fcsgx_contamination:
+    section_name: "Contamination"
+    description: "Percentage of each assembly that <a href='https://github.com/ncbi/fcs' target='_blank'>FCS-GX</a> recommends removing because it comes from another organism. The pipeline reports these sequences but doesn't remove them."
+    file_format: "tsv"
+    plot_type: "table"
+    pconfig:
+      id: "fcsgx_contamination_table"
+      title: "FCS-GX: contamination"
+    headers:
+      contaminant_pct:
+        title: "% contamination"
+        max: 100
+        min: 0
+        scale: "Reds"
+        format: "{:,.2f}"
+      non_contaminant_pct:
+        title: "% other"
+        hidden: true
+      contaminant_bp:
+        title: "Contamination (bp)"
+        format: "{:,.0f}"
+      genome_bp:
+        title: "Assembly (bp)"
+        format: "{:,.0f}"
+
+sp:
+  fcsgx_contamination:
+    fn: "fcsgx_contamination.tsv"

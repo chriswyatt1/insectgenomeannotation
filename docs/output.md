@@ -16,6 +16,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [QUAST](#quast) - Assembly statistics
 - [BUSCO](#busco) - Completeness of assemblies and annotations
 - [AGAT](#agat) - Checks on the annotations supplied in the samplesheet
+- [FCS-GX](#fcs-gx) - Contamination in the assemblies
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -81,6 +82,23 @@ Choose the lineage with `--busco_lineage`, and turn BUSCO off with `--skip_busco
 [AGAT](https://github.com/NBISweden/AGAT) describes each annotation that is supplied in the samplesheet. This lets you compare it with the annotation made by the pipeline.
 
 Turn this off with `--skip_input_gff_qc`.
+
+### FCS-GX
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `contamination/`
+  - `fcsgx_contamination.tsv`: Percentage of each assembly that is contamination.
+  - `*.fcs_gx_report.txt`: Sequences and regions that FCS-GX recommends removing, with the likely source.
+  - `*.taxonomy.rpt`: Closest organisms for every sequence.
+  - `*.summary.txt`: Summary of the run.
+
+</details>
+
+[FCS-GX](https://github.com/ncbi/fcs) finds sequences that come from other organisms, such as bacteria, by comparing the assembly with a large database of genomes. The pipeline only reports them. It doesn't remove anything from the assembly.
+
+This step only runs if you set `--fcsgx_db`.
 
 ### MultiQC
 

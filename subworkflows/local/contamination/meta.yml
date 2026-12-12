@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "contamination"
+description: Report sequences in genome assemblies that come from other organisms
+keywords:
+  - genome
+  - contamination
+  - fcs-gx
+components:
+  - fcsgx/rungx
+  - table/fcsgx
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Uncompressed genome assemblies. meta.taxid is the NCBI taxonomy ID of the species, and is optional
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - ch_fcsgx_db:
+      type: directory
+      description: |
+        Folder with the FCS-GX database
+        Structure: path(fcsgx_db)
+  - val_default_taxid:
+      type: integer
+      description: |
+        NCBI taxonomy ID for genomes without meta.taxid
+  - val_ramdisk:
+      type: string
+      description: |
+        Folder in memory to copy the database to, or [] to read it from disk
+output:
+  - report:
+      type: file
+      description: |
+        Sequences and regions that FCS-GX recommends removing
+        Structure: [ val(meta), path(txt) ]
+      pattern: "*.fcs_gx_report.txt"
+  - taxonomy:
+      type: file
+      description: |
+        Closest organisms for each sequence
+        Structure: [ val(meta), path(rpt) ]
+      pattern: "*.taxonomy.rpt"
+  - table:
+      type: file
+      description: |
+        Percentage of each assembly that is contamination
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(tsv)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

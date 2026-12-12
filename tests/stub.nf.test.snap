@@ -1,0 +1,133 @@
+{
+    "-profile test -stub, with every step turned on": {
+        "content": [
+            {
+                "AGAT_SPEXTRACTSEQUENCES": {
+                    "agat": "1.6.1"
+                },
+                "AGAT_SPKEEPLONGESTISOFORM": {
+                    "agat": "1.6.1"
+                },
+                "AGAT_SPSTATISTICS": {
+                    "agat": "1.6.1"
+                },
+                "BUSCO_DOWNLOAD": {
+                    "busco": "6.1.0"
+                },
+                "BUSCO_GENOME": {
+                    "busco": "6.1.0"
+                },
+                "BUSCO_PROTEINS": {
+                    "busco": "6.1.0"
+                },
+                "FCSGX_RUNGX": {
+                    "fcsgx": "0.5.5"
+                },
+                "GUNZIP_FASTA": {
+                    "gunzip": 1.13
+                },
+                "GUNZIP_GFF": {
+                    "gunzip": 1.13
+                },
+                "QUAST": {
+                    "quast": "5.3.0"
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": 1.25
+                },
+                "TABLE_FCSGX": {
+                    "python": "3.9.5"
+                },
+                "Workflow": {
+                    "chriswyatt1/insectgenomeannotation": "v1.0.0dev"
+                }
+            },
+            [
+                "busco",
+                "busco/genome",
+                "busco/genome/apis_mellifera-eukaryota_odb12-busco",
+                "busco/genome/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.fna",
+                "busco/genome/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.fna/run_eukaryota_odb12",
+                "busco/genome/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.fna/run_eukaryota_odb12/busco_sequences",
+                "busco/genome/bombus_terrestris-eukaryota_odb12-busco",
+                "busco/genome/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.fna",
+                "busco/genome/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.fna/run_eukaryota_odb12",
+                "busco/genome/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.fna/run_eukaryota_odb12/busco_sequences",
+                "busco/proteins",
+                "busco/proteins/apis_mellifera-eukaryota_odb12-busco",
+                "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta",
+                "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta/run_eukaryota_odb12",
+                "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta/run_eukaryota_odb12/busco_sequences",
+                "contamination",
+                "contamination/apis_mellifera.fcs_gx_report.txt",
+                "contamination/apis_mellifera.hits.tsv.gz",
+                "contamination/apis_mellifera.summary.txt",
+                "contamination/apis_mellifera.taxonomy.rpt",
+                "contamination/bombus_terrestris.fcs_gx_report.txt",
+                "contamination/bombus_terrestris.hits.tsv.gz",
+                "contamination/bombus_terrestris.summary.txt",
+                "contamination/bombus_terrestris.taxonomy.rpt",
+                "contamination/fcsgx_contamination.tsv",
+                "genome",
+                "genome/apis_mellifera.fna.fai",
+                "genome/apis_mellifera.fna.sizes",
+                "genome/bombus_terrestris.fna.fai",
+                "genome/bombus_terrestris.fna.sizes",
+                "input_annotation",
+                "input_annotation/apis_mellifera.longest.gff",
+                "input_annotation/apis_mellifera.proteins.fasta",
+                "input_annotation/apis_mellifera.stats.txt",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/.stub",
+                "multiqc/multiqc_plots",
+                "multiqc/multiqc_plots/.stub",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/insectgenomeannotation_software_mqc_versions.yml",
+                "quast",
+                "quast/apis_mellifera",
+                "quast/apis_mellifera.tsv",
+                "quast/apis_mellifera/basic_stats",
+                "quast/apis_mellifera/basic_stats/GC_content_plot.pdf",
+                "quast/apis_mellifera/basic_stats/Nx_plot.pdf",
+                "quast/apis_mellifera/basic_stats/cumulative_plot.pdf",
+                "quast/apis_mellifera/basic_stats/genome_GC_content_plot.pdf",
+                "quast/apis_mellifera/icarus.html",
+                "quast/apis_mellifera/icarus_viewers",
+                "quast/apis_mellifera/icarus_viewers/contig_size_viewer.html",
+                "quast/apis_mellifera/quast.log",
+                "quast/apis_mellifera/report.html",
+                "quast/apis_mellifera/report.pdf",
+                "quast/apis_mellifera/report.tex",
+                "quast/apis_mellifera/report.tsv",
+                "quast/apis_mellifera/report.txt",
+                "quast/apis_mellifera/transposed_report.tex",
+                "quast/apis_mellifera/transposed_report.txt",
+                "quast/bombus_terrestris",
+                "quast/bombus_terrestris.tsv",
+                "quast/bombus_terrestris/basic_stats",
+                "quast/bombus_terrestris/basic_stats/GC_content_plot.pdf",
+                "quast/bombus_terrestris/basic_stats/Nx_plot.pdf",
+                "quast/bombus_terrestris/basic_stats/cumulative_plot.pdf",
+                "quast/bombus_terrestris/basic_stats/genome_GC_content_plot.pdf",
+                "quast/bombus_terrestris/icarus.html",
+                "quast/bombus_terrestris/icarus_viewers",
+                "quast/bombus_terrestris/icarus_viewers/contig_size_viewer.html",
+                "quast/bombus_terrestris/quast.log",
+                "quast/bombus_terrestris/report.html",
+                "quast/bombus_terrestris/report.pdf",
+                "quast/bombus_terrestris/report.tex",
+                "quast/bombus_terrestris/report.tsv",
+                "quast/bombus_terrestris/report.txt",
+                "quast/bombus_terrestris/transposed_report.tex",
+                "quast/bombus_terrestris/transposed_report.txt"
+            ]
+        ],
+        "timestamp": "2026-12-12T13:37:58.191193",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -6,6 +6,7 @@
 include { PREPARE_GENOME         } from '../subworkflows/local/prepare_genome'
 include { ASSEMBLY_QC            } from '../subworkflows/local/assembly_qc'
 include { ANNOTATION_QC          } from '../subworkflows/local/annotation_qc'
+include { CONTAMINATION          } from '../subworkflows/local/contamination'
 include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -28,6 +29,8 @@ workflow INSECTGENOMEANNOTATION {
     skip_quast
     skip_busco
     skip_input_gff_qc
+    fcsgx_db
+    fcsgx_ramdisk
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -83,6 +86,19 @@ workflow INSECTGENOMEANNOTATION {
             skip_busco
         )
         ch_multiqc_files = ch_multiqc_files.mix(ANNOTATION_QC.out.multiqc_files)
+    }
+
+    //
+    // SUBWORKFLOW: Report contamination in the assemblies, if there is a database to compare them with
+    //
+    if (fcsgx_db) {
+        CONTAMINATION (
+            PREPARE_GENOME.out.fasta,
+            channel.value(file(fcsgx_db, checkIfExists: true)),
+            50557, // Insecta
+            fcsgx_ramdisk ?: []
+        )
+        ch_multiqc_files = ch_multiqc_files.mix(CONTAMINATION.out.multiqc_files)
     }
 
     //

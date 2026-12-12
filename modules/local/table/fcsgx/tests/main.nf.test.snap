@@ -1,0 +1,84 @@
+{
+    "table_fcsgx - three reports, one clean": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,2d6f21caf612dd56c473bc5736b4d587"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TABLE_FCSGX",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "table": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,2d6f21caf612dd56c473bc5736b4d587"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TABLE_FCSGX",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-05T10:48:58.214503",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "table_fcsgx - three reports, one clean - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TABLE_FCSGX",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "table": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TABLE_FCSGX",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-05T10:49:14.136029",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
