@@ -123,6 +123,9 @@ A public run that can't be downloaded doesn't stop the pipeline.
 
 This step can take days for a large genome. BRAKER3 doesn't support conda, so use Docker, Singularity or Apptainer. Turn it off with `--skip_gene_prediction`.
 
+> [!WARNING]
+> BRAKER3 uses ProtHint and other GeneMark software, which have [their own licence](https://github.com/gatech-genemark/ProtHint/blob/master/LICENSE). ProtHint can only be used for non-commercial research by non-profit institutions. Check that you are allowed to use it. The MIT licence of this pipeline doesn't cover the tools that it runs.
+
 ### Proteins
 
 You need to provide proteins from related species with `--protein_db`. BRAKER3 works best with a large set that has many species for each gene family. A good choice is the set of arthropod proteins from OrthoDB, [prepared by the BRAKER authors](https://bioinf.uni-greifswald.de/bioinf/partitioned_odb12/) (4.7 GB):
@@ -133,6 +136,8 @@ nextflow run chriswyatt1/insectgenomeannotation --protein_db Arthropoda.fa.gz ..
 ```
 
 The original scripts compare two sets of proteins: one from the same order as the species, and one from all other insects. To do the same, run the pipeline once with each set.
+
+For genomes without RNA-seq reads, the pipeline first aligns the proteins with [ProtHint](https://github.com/gatech-genemark/ProtHint). It uses more sensitive settings than BRAKER3 does by itself, because the proteins are the only evidence.
 
 ### Conserved genes
 

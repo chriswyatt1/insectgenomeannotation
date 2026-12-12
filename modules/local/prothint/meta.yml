@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "prothint"
+description: Align proteins from related species to a genome, to make hints for gene prediction
+keywords:
+  - annotation
+  - gene prediction
+  - proteins
+  - hints
+tools:
+  - "prothint":
+      description: "ProtHint predicts introns, starts and stops of genes by aligning proteins to a genome"
+      homepage: "https://github.com/gatech-genemark/ProtHint"
+      documentation: "https://github.com/gatech-genemark/ProtHint"
+      doi: "10.1093/nargab/lqaa026"
+      licence:
+        - "GeneMark family software license: non-commercial research only"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - fasta:
+        type: file
+        description: Soft-masked genome assembly
+        pattern: "*.{fa,fna,fasta,masked}"
+        ontologies: []
+  - proteins:
+      type: file
+      description: Proteins of related species
+      pattern: "*.{fa,faa,fasta}"
+      ontologies: []
+output:
+  hints:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.prothint_augustus.gff":
+          type: file
+          description: Hints in the format that BRAKER3 and AUGUSTUS use
+          pattern: "*.prothint_augustus.gff"
+          ontologies: []
+  versions_prothint:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - prothint:
+          type: string
+          description: The name of the tool
+      - "prothint.py --version |& sed 's/prothint.py //1'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - prothint:
+          type: string
+          description: The name of the tool
+      - "prothint.py --version |& sed 's/prothint.py //1'":
+          type: eval
+          description: The expression to obtain the version of the tool

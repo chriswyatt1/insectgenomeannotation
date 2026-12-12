@@ -7,6 +7,7 @@ keywords:
   - braker3
 components:
   - gunzip
+  - prothint
   - braker3
 input:
   - ch_fasta:
