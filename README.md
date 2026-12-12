@@ -2,7 +2,7 @@
 
 [![Open in GitHub Codespaces](https://img.shields.io/badge/Open_In_GitHub_Codespaces-black?labelColor=grey&logo=github)](https://github.com/codespaces/new/chriswyatt1/insectgenomeannotation)
 [![GitHub Actions CI Status](https://github.com/chriswyatt1/insectgenomeannotation/actions/workflows/nf-test.yml/badge.svg)](https://github.com/chriswyatt1/insectgenomeannotation/actions/workflows/nf-test.yml)
-[![GitHub Actions Linting Status](https://github.com/chriswyatt1/insectgenomeannotation/actions/workflows/linting.yml/badge.svg)](https://github.com/chriswyatt1/insectgenomeannotation/actions/workflows/linting.yml)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![GitHub Actions Linting Status](https://github.com/chriswyatt1/insectgenomeannotation/actions/workflows/linting.yml/badge.svg)](https://github.com/chriswyatt1/insectgenomeannotation/actions/workflows/linting.yml)
 [![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)
 
 [![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)
@@ -14,17 +14,12 @@
 
 ## Introduction
 
-**chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that ...
+**chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genome assemblies. It takes genome assemblies, and optionally RNA-seq reads, and will check assembly quality, annotate and mask repeats, predict genes with BRAKER3, and assign functions and GO terms to the predicted proteins.
 
-<!-- TODO nf-core:
-   Complete this sentence with a 2-3 sentence summary of what types of data the pipeline ingests, a brief overview of the
-   major pipeline sections and the types of output it produces. You're giving an overview to someone new
-   to nf-core here, in 15-20 seconds. For an example, see https://github.com/nf-core/rnaseq/blob/master/README.md#introduction
--->
+> [!IMPORTANT]
+> This pipeline is in early development and does not annotate genomes yet. It currently contains the nf-core template only, which runs FastQC and MultiQC on reads.
 
-<!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
-     workflows use the "tube map" design for that. See https://nf-co.re/docs/community/brand/workflow-schematics#examples for examples.   -->
-<!-- TODO nf-core: Fill in short bullet-pointed list of the default steps in the pipeline -->1. Read QC ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))2. Present QC for raw reads ([`MultiQC`](http://multiqc.info/))
+This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) template and uses nf-core modules and standards, but it is not part of the nf-core collection.
 
 ## Usage
 
@@ -63,11 +58,9 @@ nextflow run chriswyatt1/insectgenomeannotation \
 
 ## Credits
 
-chriswyatt1/insectgenomeannotation was originally written by Chris Wyatt.
+chriswyatt1/insectgenomeannotation was written by [Chris Wyatt](https://github.com/chriswyatt1) and [Alex-cdea](https://github.com/Alex-cdea).
 
-We thank the following people for their extensive assistance in the development of this pipeline:
-
-<!-- TODO nf-core: If applicable, make list of people who have also contributed -->
+The annotation method is based on the scripts that Alex-cdea wrote for the manuscript [_Gene annotation source drives artefacts in comparative genomics_](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics).
 
 ## Contributions and Support
 
@@ -77,8 +70,6 @@ If you would like to contribute to this pipeline, please see the [contributing g
 
 <!-- TODO nf-core: Add citation for pipeline after first release. Uncomment lines below and update Zenodo doi and badge at the top of this file. -->
 <!-- If you use chriswyatt1/insectgenomeannotation for your analysis, please cite it using the following doi: [10.5281/zenodo.XXXXXX](https://doi.org/10.5281/zenodo.XXXXXX) -->
-
-<!-- TODO nf-core: Add bibliography of tools and data used in your pipeline -->
 
 An extensive list of references for the tools used by the pipeline can be found in the [`CITATIONS.md`](CITATIONS.md) file.
 

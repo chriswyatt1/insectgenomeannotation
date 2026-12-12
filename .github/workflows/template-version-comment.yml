@@ -5,7 +5,9 @@ name: nf-core template version comment
 on:
   pull_request:
 
-permissions: {}
+# Needed to check out the code
+permissions:
+  contents: read
 
 jobs:
   check_template_version:

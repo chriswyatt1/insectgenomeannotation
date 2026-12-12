@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
-    "name": "nfcore",
+    "name": "insectgenomeannotation",
     "image": "nfcore/devcontainer:latest",
 
     "remoteUser": "root",
