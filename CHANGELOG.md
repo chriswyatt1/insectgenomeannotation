@@ -18,6 +18,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#5](https://github.com/chriswyatt1/insectgenomeannotation/pull/5) Read RNA-seq libraries from a second samplesheet, and choose public RNA-seq runs for other genomes
 - [#1](https://github.com/chriswyatt1/insectgenomeannotation/pull/1) Download, trim and map RNA-seq reads, and choose which libraries to use
 - [#2](https://github.com/chriswyatt1/insectgenomeannotation/pull/2) Predict genes with BRAKER3
+- [#3](https://github.com/chriswyatt1/insectgenomeannotation/pull/3) Use ProtHint for genomes without RNA-seq reads
 
 ### `Fixed`
 

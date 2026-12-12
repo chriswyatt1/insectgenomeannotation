@@ -3,6 +3,7 @@
 //
 
 include { GUNZIP as GUNZIP_PROTEINS } from '../../../modules/nf-core/gunzip/main'
+include { PROTHINT                  } from '../../../modules/local/prothint/main'
 include { BRAKER3                   } from '../../../modules/nf-core/braker3/main'
 
 workflow GENE_PREDICTION {
@@ -24,14 +25,39 @@ workflow GENE_PREDICTION {
     }
 
     //
-    // MODULE: Predict genes. Genomes without RNA-seq only use proteins
+    // Genomes with RNA-seq use the alignments and the proteins. The others only use the proteins
     //
-    def ch_braker = ch_fasta
+    def ch_genomes = ch_fasta
         .map { meta, fasta -> [ meta.id, meta, fasta ] }
         .join(ch_bam, remainder: true)
-        .multiMap { _genome, meta, fasta, bams ->
+        .branch { _genome, meta, fasta, bams ->
+            rnaseq: bams
+                return [ meta, fasta, bams ]
+            proteins_only: true
+                return [ meta, fasta ]
+        }
+
+    //
+    // MODULE: Align the proteins to genomes without RNA-seq. This uses more sensitive settings than BRAKER3 does by itself
+    //
+    PROTHINT ( ch_genomes.proteins_only, ch_proteins )
+
+    //
+    // MODULE: Predict genes
+    //
+    def ch_braker = ch_genomes.rnaseq
+        .combine(ch_proteins)
+        .map { meta, fasta, bams, proteins -> [ meta, fasta, bams, proteins, [] ] }
+        .mix(
+            ch_genomes.proteins_only
+                .join(PROTHINT.out.hints)
+                .map { meta, fasta, hints -> [ meta, fasta, [], [], hints ] }
+        )
+        .multiMap { meta, fasta, bams, proteins, hints ->
             fasta: [ meta, fasta ]
-            bam: bams ?: []
+            bam: bams
+            proteins: proteins
+            hints: hints
         }
 
     BRAKER3 (
@@ -39,8 +65,8 @@ workflow GENE_PREDICTION {
         ch_braker.bam,
         [],
         [],
-        ch_proteins,
-        []
+        ch_braker.proteins,
+        ch_braker.hints
     )
 
     emit:

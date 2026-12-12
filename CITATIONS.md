@@ -56,6 +56,10 @@ BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists 
 
 > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
 
+- [ProtHint](https://pubmed.ncbi.nlm.nih.gov/32440658/)
+
+> Brůna T, Lomsadze A, Borodovsky M. GeneMark-EP+: eukaryotic gene prediction with self-training in the space of genes and proteins. NAR Genom Bioinform. 2020 Jun;2(2):lqaa026. doi: 10.1093/nargab/lqaa026. PubMed PMID: 32440658; PubMed Central PMCID: PMC7222226.
+
 - [QUAST](https://pubmed.ncbi.nlm.nih.gov/29949969/)
 
 > Mikheenko A, Prjibelski A, Saveliev V, Antipov D, Gurevich A. Versatile genome assembly evaluation with QUAST-LG. Bioinformatics. 2018 Jul 1;34(13):i142-i150. doi: 10.1093/bioinformatics/bty266. PubMed PMID: 29949969; PubMed Central PMCID: PMC6022658.
