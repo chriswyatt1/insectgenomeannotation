@@ -11,7 +11,13 @@
                 "AGAT_SPSTATISTICS": {
                     "agat": "1.6.1"
                 },
+                "BEDTOOLS_MASKFASTA": {
+                    "bedtools": "2.31.1"
+                },
                 "BUSCO_DOWNLOAD": {
+                    "busco": "6.1.0"
+                },
+                "BUSCO_DUPLICATES": {
                     "busco": "6.1.0"
                 },
                 "BUSCO_GENOME": {
@@ -19,6 +25,9 @@
                 },
                 "BUSCO_PROTEINS": {
                     "busco": "6.1.0"
+                },
+                "DUPLICATEDREGIONS": {
+                    "python": "3.9.5"
                 },
                 "FCSGX_RUNGX": {
                     "fcsgx": "0.5.5"
@@ -28,6 +37,9 @@
                 },
                 "GUNZIP_GFF": {
                     "gunzip": 1.13
+                },
+                "MINIMAP2_SELF": {
+                    "minimap2": "2.30-r1287"
                 },
                 "QUAST": {
                     "quast": "5.3.0"
@@ -53,6 +65,15 @@
                 "busco/genome/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.fna",
                 "busco/genome/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.fna/run_eukaryota_odb12",
                 "busco/genome/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.fna/run_eukaryota_odb12/busco_sequences",
+                "busco/genome_without_duplicates",
+                "busco/genome_without_duplicates/apis_mellifera-eukaryota_odb12-busco",
+                "busco/genome_without_duplicates/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.without_duplicates.fa",
+                "busco/genome_without_duplicates/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.without_duplicates.fa/run_eukaryota_odb12",
+                "busco/genome_without_duplicates/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.without_duplicates.fa/run_eukaryota_odb12/busco_sequences",
+                "busco/genome_without_duplicates/bombus_terrestris-eukaryota_odb12-busco",
+                "busco/genome_without_duplicates/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.without_duplicates.fa",
+                "busco/genome_without_duplicates/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.without_duplicates.fa/run_eukaryota_odb12",
+                "busco/genome_without_duplicates/bombus_terrestris-eukaryota_odb12-busco/bombus_terrestris.without_duplicates.fa/run_eukaryota_odb12/busco_sequences",
                 "busco/proteins",
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco",
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco/apis_mellifera.proteins.fasta",
@@ -68,6 +89,11 @@
                 "contamination/bombus_terrestris.summary.txt",
                 "contamination/bombus_terrestris.taxonomy.rpt",
                 "contamination/fcsgx_contamination.tsv",
+                "duplicated_regions",
+                "duplicated_regions/apis_mellifera.duplicated_regions.bed",
+                "duplicated_regions/apis_mellifera.duplicated_regions.tsv",
+                "duplicated_regions/bombus_terrestris.duplicated_regions.bed",
+                "duplicated_regions/bombus_terrestris.duplicated_regions.tsv",
                 "genome",
                 "genome/apis_mellifera.fna.fai",
                 "genome/apis_mellifera.fna.sizes",
@@ -124,7 +150,7 @@
                 "quast/bombus_terrestris/transposed_report.txt"
             ]
         ],
-        "timestamp": "2026-12-12T13:37:58.191193",
+        "timestamp": "2026-12-12T14:14:58.465711",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

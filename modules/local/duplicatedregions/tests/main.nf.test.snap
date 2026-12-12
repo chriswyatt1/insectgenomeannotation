@@ -1,0 +1,116 @@
+{
+    "standard - marks one copy of each of three duplicates": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.bed:md5,1313e1cc0f73dfe0cc5d1ba09937030d"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.tsv:md5,962e42053e539ff3fe985e1aa1056e00"
+                    ]
+                ],
+                "2": [
+                    [
+                        "DUPLICATEDREGIONS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.bed:md5,1313e1cc0f73dfe0cc5d1ba09937030d"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.tsv:md5,962e42053e539ff3fe985e1aa1056e00"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "DUPLICATEDREGIONS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:09:22.358842",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "original - uses every second alignment": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.bed:md5,60992db1bf4590d89ba9c1033bb6c5a6"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.tsv:md5,f46c8905f0977dd9949b8c1223d221b0"
+                    ]
+                ],
+                "2": [
+                    [
+                        "DUPLICATEDREGIONS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.bed:md5,60992db1bf4590d89ba9c1033bb6c5a6"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.duplicated_regions.tsv:md5,f46c8905f0977dd9949b8c1223d221b0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "DUPLICATEDREGIONS",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:09:55.827473",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

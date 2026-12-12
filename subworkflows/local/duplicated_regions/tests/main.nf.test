@@ -1,0 +1,49 @@
+nextflow_workflow {
+
+    name "Test Subworkflow DUPLICATED_REGIONS"
+    script "../main.nf"
+    workflow "DUPLICATED_REGIONS"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "duplicated_regions"
+
+    // BUSCO is covered by the pipeline tests
+    test("one genome with three 30 kb duplicates and one without duplicates") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'duplicated' ], file("${projectDir}/tests/testdata/duplicated_regions.fna.gz", checkIfExists: true) ],
+                    [ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                )
+                input[1] = 20000
+                input[2] = 'standard'
+                input[3] = channel.value([])
+                input[4] = 'eukaryota_odb12'
+                input[5] = true
+                """
+            }
+        }
+
+        then {
+            // Regions in the BED file as [ sequence, start, end ]
+            def regions = path(workflow.out.bed.find { entry -> entry[0].id == 'duplicated' }[1]).readLines().collect { line ->
+                def fields = line.split('\t')
+                [ fields[0], fields[1] as int, fields[2] as int ]
+            }
+            assert workflow.success
+            assertAll(
+                // One copy of each duplicate: the second copy of A on contig_1, and the copies of B and C on the shorter contigs
+                { assert regions.collect { region -> region[0] } == [ 'contig_1', 'contig_2', 'contig_3' ] },
+                { assert regions.every { region -> Math.abs(region[2] - region[1] - 30000) < 500 } },
+                { assert Math.abs(regions[0][1] - 90000) < 500 },
+                // The genome without duplicates isn't masked
+                { assert workflow.out.bed.size() == 2 },
+                { assert workflow.out.masked.collect { entry -> entry[0].id } == [ 'duplicated' ] },
+                { assert workflow.out.busco_summary.size() == 0 }
+            )
+        }
+    }
+}

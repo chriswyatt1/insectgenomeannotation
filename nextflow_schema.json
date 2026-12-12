@@ -86,6 +86,34 @@
                     "description": "Folder in memory that the FCS-GX database is copied to, such as `/dev/shm/gxdb`.",
                     "help_text": "FCS-GX is very slow unless the database is in memory. The folder must not exist yet, and is deleted when the task ends. If you don't set this, the database is read from disk.",
                     "fa_icon": "fas fa-memory"
+                },
+                "skip_duplicates": {
+                    "type": "boolean",
+                    "description": "Skip the search for long regions that are present twice in an assembly.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "duplicate_min_length": {
+                    "type": "integer",
+                    "default": 300000,
+                    "minimum": 1,
+                    "description": "Only report duplicated regions where both copies are longer than this, in bp.",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                }
+            }
+        },
+        "comparison_options": {
+            "title": "Comparison with the original scripts",
+            "type": "object",
+            "fa_icon": "fas fa-not-equal",
+            "description": "Choose which version of some steps to run.",
+            "properties": {
+                "compat_mode": {
+                    "type": "string",
+                    "default": "standard",
+                    "enum": ["standard", "original"],
+                    "description": "Use `standard` for this pipeline's version of each step, or `original` to do the same as the original scripts.",
+                    "help_text": "This is for comparing results with the original scripts. The usage documentation lists the steps that it changes.",
+                    "fa_icon": "fas fa-code-branch"
                 }
             }
         },
@@ -232,6 +260,9 @@
         },
         {
             "$ref": "#/$defs/genome_quality_options"
+        },
+        {
+            "$ref": "#/$defs/comparison_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

@@ -20,11 +20,17 @@
                 "BUSCO_PROTEINS": {
                     "busco": "6.1.0"
                 },
+                "DUPLICATEDREGIONS": {
+                    "python": "3.9.5"
+                },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
                 },
                 "GUNZIP_GFF": {
                     "gunzip": 1.13
+                },
+                "MINIMAP2_SELF": {
+                    "minimap2": "2.30-r1287"
                 },
                 "QUAST": {
                     "quast": "5.3.0"
@@ -109,6 +115,11 @@
                 "busco/proteins/apis_mellifera-eukaryota_odb12-busco/logs",
                 "busco/proteins/short_summary.specific.eukaryota_odb12.apis_mellifera.proteins.fasta.json",
                 "busco/proteins/short_summary.specific.eukaryota_odb12.apis_mellifera.proteins.fasta.txt",
+                "duplicated_regions",
+                "duplicated_regions/apis_mellifera.duplicated_regions.bed",
+                "duplicated_regions/apis_mellifera.duplicated_regions.tsv",
+                "duplicated_regions/bombus_terrestris.duplicated_regions.bed",
+                "duplicated_regions/bombus_terrestris.duplicated_regions.tsv",
                 "genome",
                 "genome/apis_mellifera.fna.fai",
                 "genome/apis_mellifera.fna.sizes",
@@ -202,6 +213,10 @@
                 "missing_busco_list.tsv:md5,2323faaac5bc27925d50e79ee127248f",
                 "full_table.tsv:md5,51538f23d54e9e2fb59b25593ee66c01",
                 "missing_busco_list.tsv:md5,34a3749b22628a3164666257e1b13ea6",
+                "apis_mellifera.duplicated_regions.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "apis_mellifera.duplicated_regions.tsv:md5,2c93ed88547ba1a989f57b7d53f956a6",
+                "bombus_terrestris.duplicated_regions.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "bombus_terrestris.duplicated_regions.tsv:md5,2c93ed88547ba1a989f57b7d53f956a6",
                 "apis_mellifera.fna.fai:md5,e36e51a1e99ce6418867ecd5ab02e3b6",
                 "apis_mellifera.fna.sizes:md5,c95bff5e6d594de24109408bd62acb49",
                 "bombus_terrestris.fna.fai:md5,e358001c703776a4219047b913f55b96",
@@ -228,7 +243,7 @@
                 "transposed_report.txt:md5,30500564cdde71fedcd9fd940dde21b3"
             ]
         ],
-        "timestamp": "2026-12-12T12:03:22.728832",
+        "timestamp": "2026-12-12T14:13:44.630416",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

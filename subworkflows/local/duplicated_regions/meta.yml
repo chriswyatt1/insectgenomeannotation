@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "duplicated_regions"
+description: Find long regions that are present twice in genome assemblies, and check that little is lost without them
+keywords:
+  - genome
+  - assembly
+  - duplication
+  - haplotig
+components:
+  - minimap2/align
+  - duplicatedregions
+  - bedtools/maskfasta
+  - busco/busco
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Genome assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - val_min_length:
+      type: integer
+      description: |
+        Only report duplicates where both copies are longer than this
+  - val_compat_mode:
+      type: string
+      description: |
+        'standard', or 'original' to do the same as the original script
+  - ch_busco_db:
+      type: directory
+      description: |
+        Folder with downloaded BUSCO lineages
+        Structure: path(busco_db)
+  - val_busco_lineage:
+      type: string
+      description: |
+        BUSCO lineage, such as 'insecta_odb12'
+  - val_skip_busco:
+      type: boolean
+      description: |
+        Skip BUSCO
+output:
+  - bed:
+      type: file
+      description: |
+        Copies to ignore. The file is empty if there are no duplicates
+        Structure: [ val(meta), path(bed) ]
+      pattern: "*.bed"
+  - tsv:
+      type: file
+      description: |
+        Each copy to ignore, with the copy that is kept
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.tsv"
+  - masked:
+      type: file
+      description: |
+        Assemblies with those copies replaced by Ns. Only assemblies with duplicates
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.fa"
+  - busco_summary:
+      type: file
+      description: |
+        BUSCO short summaries
+        Structure: [ val(meta), path(txt) ]
+      pattern: "short_summary.*.txt"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

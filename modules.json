@@ -20,6 +20,11 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
+                    "bedtools/maskfasta": {
+                        "branch": "master",
+                        "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
+                        "installed_by": ["modules"]
+                    },
                     "busco/busco": {
                         "branch": "master",
                         "git_sha": "478bcbf82f300e891dc33c6303b42be70f88c3ca",
@@ -37,6 +42,11 @@
                         "installed_by": ["modules"]
                     },
                     "gunzip": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "minimap2/align": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]

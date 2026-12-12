@@ -13,6 +13,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - Read genome assemblies from the samplesheet, uncompress and index them, and add small and full-size test sets
 - Check assemblies with QUAST and BUSCO, and supplied annotations with AGAT and BUSCO
 - Report contamination with FCS-GX
+- Find duplicated regions in assemblies, and add `compat_mode` to choose between two versions of some steps
 
 ### `Fixed`
 

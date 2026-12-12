@@ -7,6 +7,7 @@ include { PREPARE_GENOME         } from '../subworkflows/local/prepare_genome'
 include { ASSEMBLY_QC            } from '../subworkflows/local/assembly_qc'
 include { ANNOTATION_QC          } from '../subworkflows/local/annotation_qc'
 include { CONTAMINATION          } from '../subworkflows/local/contamination'
+include { DUPLICATED_REGIONS     } from '../subworkflows/local/duplicated_regions'
 include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -31,6 +32,9 @@ workflow INSECTGENOMEANNOTATION {
     skip_input_gff_qc
     fcsgx_db
     fcsgx_ramdisk
+    skip_duplicates
+    duplicate_min_length
+    compat_mode
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -99,6 +103,21 @@ workflow INSECTGENOMEANNOTATION {
             fcsgx_ramdisk ?: []
         )
         ch_multiqc_files = ch_multiqc_files.mix(CONTAMINATION.out.multiqc_files)
+    }
+
+    //
+    // SUBWORKFLOW: Find long regions that are present twice in the assemblies
+    //
+    if (!skip_duplicates) {
+        DUPLICATED_REGIONS (
+            PREPARE_GENOME.out.fasta,
+            duplicate_min_length,
+            compat_mode,
+            ch_busco_db,
+            busco_lineage,
+            skip_busco
+        )
+        ch_multiqc_files = ch_multiqc_files.mix(DUPLICATED_REGIONS.out.multiqc_files)
     }
 
     //

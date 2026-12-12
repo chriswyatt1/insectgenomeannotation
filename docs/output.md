@@ -17,6 +17,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [BUSCO](#busco) - Completeness of assemblies and annotations
 - [AGAT](#agat) - Checks on the annotations supplied in the samplesheet
 - [FCS-GX](#fcs-gx) - Contamination in the assemblies
+- [Duplicated regions](#duplicated-regions) - Long regions that are present twice in an assembly
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -54,6 +55,7 @@ Turn this off with `--skip_quast`.
 <summary>Output files</summary>
 
 - `busco/genome/`: Results for each assembly.
+- `busco/genome_without_duplicates/`: Results for each assembly after hiding one copy of its [duplicated regions](#duplicated-regions). Only for assemblies that have them.
 - `busco/proteins/`: Results for each annotation supplied in the samplesheet.
   - `short_summary.*.txt` and `short_summary.*.json`: Number of complete, fragmented and missing genes.
   - `<sample>-<lineage>-busco/*/run_*/full_table.tsv`: Result for each gene.
@@ -99,6 +101,23 @@ Turn this off with `--skip_input_gff_qc`.
 [FCS-GX](https://github.com/ncbi/fcs) finds sequences that come from other organisms, such as bacteria, by comparing the assembly with a large database of genomes. The pipeline only reports them. It doesn't remove anything from the assembly.
 
 This step only runs if you set `--fcsgx_db`.
+
+### Duplicated regions
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `duplicated_regions/`
+  - `*.duplicated_regions.tsv`: Each duplicated region, with the copy that is kept.
+  - `*.duplicated_regions.bed`: The copies that are not kept. This file is empty if there are none.
+
+</details>
+
+Some assemblies contain two copies of a region that is only present once in the genome, often because the two parental chromosomes were assembled separately. The pipeline finds these by aligning each assembly with itself using [minimap2](https://github.com/lh3/minimap2), and keeps the copy on the longer sequence. Real gene duplications are usually much shorter than these regions.
+
+The pipeline doesn't change your assembly. To show the effect of the duplicates, it runs BUSCO again with the extra copies hidden. This should give fewer duplicated genes, and no more missing ones.
+
+Only regions longer than `--duplicate_min_length` are reported (300,000 bp by default). Turn this step off with `--skip_duplicates`.
 
 ### MultiQC
 

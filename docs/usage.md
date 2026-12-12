@@ -62,6 +62,14 @@ The contamination check is off by default, because the FCS-GX database is about 
 
 Fill in `taxid` in the samplesheet so that FCS-GX knows which sequences belong to your species. Without it, the pipeline tells FCS-GX that the genome is from an insect.
 
+## Two versions of some steps
+
+This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that were written for a manuscript. Some steps have two versions. To compare your results with the original scripts, use `--compat_mode original`.
+
+| Step               | `standard` (default)                   | `original`                                                      |
+| ------------------ | -------------------------------------- | --------------------------------------------------------------- |
+| Duplicated regions | Keeps the copy on the longer sequence. | Takes every second alignment, and keeps the first region in it. |
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

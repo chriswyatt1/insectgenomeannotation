@@ -1,0 +1,107 @@
+nextflow_process {
+
+    name "Test Process DUPLICATEDREGIONS"
+    script "../main.nf"
+    process "DUPLICATEDREGIONS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "duplicatedregions"
+
+    // Both files were made with 'minimap2 -P -D -k 19 -w 19 -m 200' from small genomes with known duplicates:
+    //   three_duplicates.paf is from tests/testdata/duplicated_regions.fna.gz, described in tests/testdata/README.md
+    //   two_duplicates.paf is from the same genome, with the second copy of A removed and the copy of C cut to 25 kb
+
+    test("standard - marks one copy of each of three duplicates") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/duplicatedregions/tests/three_duplicates.paf", checkIfExists: true) ]
+                input[1] = 20000
+                input[2] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.bed[0][1]).readLines() == [
+                    "contig_1\t90033\t119979",
+                    "contig_2\t18\t29991",
+                    "contig_3\t18\t29985"
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("standard - marks one copy of each of two duplicates") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/duplicatedregions/tests/two_duplicates.paf", checkIfExists: true) ]
+                input[1] = 20000
+                input[2] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.bed[0][1]).readLines() == [
+                    "contig_2\t18\t29991",
+                    "contig_3\t18\t24958"
+                ] }
+            )
+        }
+    }
+
+    test("original - uses every second alignment") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/duplicatedregions/tests/two_duplicates.paf", checkIfExists: true) ]
+                input[1] = 20000
+                input[2] = 'original'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                // Same result as the awk commands in 3_find_duplicates.sh
+                { assert path(process.out.bed[0][1]).readLines() == [
+                    "contig_1\t60018\t84958",
+                    "contig_3\t18\t24958"
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("standard - no duplicates longer than the minimum") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/duplicatedregions/tests/three_duplicates.paf", checkIfExists: true) ]
+                input[1] = 300000
+                input[2] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.bed[0][1]).readLines() == [] }
+            )
+        }
+    }
+}

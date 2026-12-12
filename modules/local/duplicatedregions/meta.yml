@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "duplicatedregions"
+description: Find long regions that are present twice in a genome assembly, from an alignment of the assembly with itself
+keywords:
+  - genome
+  - assembly
+  - duplication
+  - haplotig
+tools:
+  - "duplicated_regions":
+      description: "Script that reads an alignment of an assembly with itself and lists the copy of each duplicated region to ignore"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - paf:
+        type: file
+        description: Alignment of the assembly with itself, made with 'minimap2 -P -D'
+        pattern: "*.paf"
+        ontologies: []
+  - min_length:
+      type: integer
+      description: Only report duplicates where both copies are longer than this
+  - mode:
+      type: string
+      description: "'standard', or 'original' to do the same as the original script"
+output:
+  bed:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*.bed":
+          type: file
+          description: Copies to ignore
+          pattern: "*.bed"
+          ontologies: []
+  tsv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*.tsv":
+          type: file
+          description: Each copy to ignore, with the copy that is kept
+          pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+  - "@Alex-cdea"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
