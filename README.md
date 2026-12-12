@@ -17,7 +17,7 @@
 **chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genome assemblies. It takes genome assemblies, and optionally RNA-seq reads, and will check assembly quality, annotate and mask repeats, predict genes with BRAKER3, and assign functions and GO terms to the predicted proteins.
 
 > [!IMPORTANT]
-> This pipeline is in early development and does not annotate genomes yet. It currently reads the samplesheet, and uncompresses and indexes the genomes.
+> This pipeline is in early development and does not annotate genomes yet. It currently checks the quality of genome assemblies, and of any annotations supplied with them.
 
 This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) template and uses nf-core modules and standards, but it is not part of the nf-core collection.
 

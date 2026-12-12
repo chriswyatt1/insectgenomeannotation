@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "annotation_qc"
+description: Check the gene models and completeness of genome annotations
+keywords:
+  - genome
+  - annotation
+  - gff
+  - quality control
+  - completeness
+components:
+  - agat/spstatistics
+  - agat/spkeeplongestisoform
+  - agat/spextractsequences
+  - busco/busco
+input:
+  - ch_gff:
+      type: file
+      description: |
+        Uncompressed genome annotations
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.{gff,gff3}"
+  - ch_fasta:
+      type: file
+      description: |
+        Uncompressed genome assemblies, with the same meta as ch_gff
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - ch_busco_db:
+      type: directory
+      description: |
+        Folder with downloaded BUSCO lineages
+        Structure: path(busco_db)
+  - val_busco_lineage:
+      type: string
+      description: |
+        BUSCO lineage, such as 'insecta_odb12'
+  - val_skip_busco:
+      type: boolean
+      description: |
+        Skip BUSCO
+output:
+  - stats:
+      type: file
+      description: |
+        Statistics for each type of feature
+        Structure: [ val(meta), path(txt) ]
+      pattern: "*.stats.txt"
+  - longest_gff:
+      type: file
+      description: |
+        Annotation with only the longest transcript of each gene
+        Structure: [ val(meta), path(gff) ]
+      pattern: "*.longest.gff"
+  - proteins:
+      type: file
+      description: |
+        Protein sequence of the longest transcript of each gene
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.fasta"
+  - busco_summary:
+      type: file
+      description: |
+        BUSCO short summaries
+        Structure: [ val(meta), path(txt) ]
+      pattern: "short_summary.*.txt"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

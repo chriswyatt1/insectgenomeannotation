@@ -37,6 +37,11 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
     //
     INSECTGENOMEANNOTATION (
         samplesheet,
+        params.busco_lineage,
+        params.busco_db,
+        params.skip_quast,
+        params.skip_busco,
+        params.skip_input_gff_qc,
         params.multiqc_config,
         params.multiqc_logo,
         params.multiqc_methods_description,

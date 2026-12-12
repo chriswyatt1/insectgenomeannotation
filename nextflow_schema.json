@@ -36,6 +36,45 @@
                 }
             }
         },
+        "genome_quality_options": {
+            "title": "Genome quality options",
+            "type": "object",
+            "fa_icon": "fas fa-check-circle",
+            "description": "Checks on the assemblies, and on any annotations supplied with them.",
+            "properties": {
+                "busco_lineage": {
+                    "type": "string",
+                    "default": "insecta_odb12",
+                    "pattern": "^\\S+_odb\\d+(\\.\\d+)?$",
+                    "description": "BUSCO lineage used to check completeness.",
+                    "help_text": "Choose the lineage that is closest to your species, such as `hymenoptera_odb12` for ants, bees and wasps. All assemblies in a run use the same lineage. See the [list of lineages](https://busco-data.ezlab.org/v5/data/lineages/).",
+                    "fa_icon": "fas fa-sitemap"
+                },
+                "busco_db": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder with BUSCO lineages that you have already downloaded.",
+                    "help_text": "The folder must contain `lineages/<busco_lineage>`. It is the `busco_downloads` folder made by `busco --download`. If you don't set this, the pipeline downloads the lineage.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "skip_quast": {
+                    "type": "boolean",
+                    "description": "Skip assembly statistics with QUAST.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "skip_busco": {
+                    "type": "boolean",
+                    "description": "Skip completeness checks with BUSCO, for both assemblies and annotations.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "skip_input_gff_qc": {
+                    "type": "boolean",
+                    "description": "Skip checks on the annotations supplied in the samplesheet.",
+                    "fa_icon": "fas fa-forward"
+                }
+            }
+        },
         "institutional_config_options": {
             "title": "Institutional config options",
             "type": "object",
@@ -176,6 +215,9 @@
     "allOf": [
         {
             "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/genome_quality_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

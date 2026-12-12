@@ -11,4 +11,11 @@ report_section_order:
 
 export_plots: true
 
+# Use the sample name from the samplesheet for every tool. Proteins are shown as '<sample>.proteins'
+extra_fn_clean_exts:
+  - type: regex
+    pattern: '^short_summary\.specific\..+_odb\d+(\.\d+)?\.'
+  - type: regex
+    pattern: '\.(fa|fna|fasta)(\.txt)?$'
+
 disable_version_detection: true

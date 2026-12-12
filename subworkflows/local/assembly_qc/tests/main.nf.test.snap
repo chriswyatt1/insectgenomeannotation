@@ -1,0 +1,25 @@
+{
+    "two genomes, without BUSCO": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "bombus_copy"
+                    },
+                    "report.tsv:md5,d8880d4c8be2d2ef75cb8de6521c1a75"
+                ],
+                [
+                    {
+                        "id": "bombus_terrestris"
+                    },
+                    "report.tsv:md5,d8880d4c8be2d2ef75cb8de6521c1a75"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-12T12:00:46.442464",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

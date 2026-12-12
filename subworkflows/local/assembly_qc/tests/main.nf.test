@@ -1,0 +1,43 @@
+nextflow_workflow {
+
+    name "Test Subworkflow ASSEMBLY_QC"
+    script "../main.nf"
+    workflow "ASSEMBLY_QC"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "assembly_qc"
+
+    // BUSCO is covered by the pipeline test
+    test("two genomes, without BUSCO") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ],
+                    [ [ id:'bombus_copy' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                )
+                input[1] = channel.value([])
+                input[2] = 'eukaryota_odb12'
+                input[3] = false
+                input[4] = true
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.out.quast_results.size() == 2 },
+                { assert workflow.out.multiqc_files.size() == 2 },
+                { assert workflow.out.busco_summary.size() == 0 },
+                { assert snapshot(
+                    workflow.out.quast_results
+                        .sort { entry -> entry[0].id }
+                        .collect { meta, results -> [ meta, path("${results}/report.tsv") ] }
+                ).match() }
+            )
+        }
+    }
+}

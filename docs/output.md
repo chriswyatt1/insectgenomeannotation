@@ -13,6 +13,9 @@ The directories listed below will be created in the results directory after the 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
 - [Genome files](#genome-files) - Index and sequence lengths of each assembly
+- [QUAST](#quast) - Assembly statistics
+- [BUSCO](#busco) - Completeness of assemblies and annotations
+- [AGAT](#agat) - Checks on the annotations supplied in the samplesheet
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -28,6 +31,56 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 </details>
 
 [SAMtools](http://www.htslib.org/) indexes each assembly after it has been uncompressed.
+
+### QUAST
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `quast/`
+  - `<sample>/report.html`: Interactive report.
+  - `<sample>/report.tsv`: The same statistics as a table. `<sample>.tsv` is a link to this file.
+
+</details>
+
+[QUAST](https://quast.sourceforge.net/) reports the size, N50, GC content and number of sequences of each assembly. It is run with `--large`, so it only counts sequences of at least 3,000 bp in most statistics.
+
+Turn this off with `--skip_quast`.
+
+### BUSCO
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `busco/genome/`: Results for each assembly.
+- `busco/proteins/`: Results for each annotation supplied in the samplesheet.
+  - `short_summary.*.txt` and `short_summary.*.json`: Number of complete, fragmented and missing genes.
+  - `<sample>-<lineage>-busco/*/run_*/full_table.tsv`: Result for each gene.
+  - `<sample>-<lineage>-busco/*/run_*/busco_sequences.tar.gz`: Sequences of the genes that were found.
+
+</details>
+
+[BUSCO](https://busco.ezlab.org/) looks for genes that are expected to be present once in almost every species of the chosen lineage. Many missing genes mean that the assembly or annotation is incomplete. Many duplicated genes in an assembly can mean that it contains two copies of some regions.
+
+Assemblies are searched with MetaEuk. For annotations, only the longest transcript of each gene is used, so that alternative transcripts don't count as duplicated genes.
+
+Choose the lineage with `--busco_lineage`, and turn BUSCO off with `--skip_busco`.
+
+### AGAT
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `input_annotation/`
+  - `*.stats.txt`: Number and length of genes, transcripts, exons and other features.
+  - `*.longest.gff`: The annotation with only the longest transcript of each gene.
+  - `*.proteins.fasta`: Protein sequences of those transcripts.
+
+</details>
+
+[AGAT](https://github.com/NBISweden/AGAT) describes each annotation that is supplied in the samplesheet. This lets you compare it with the annotation made by the pipeline.
+
+Turn this off with `--skip_input_gff_qc`.
 
 ### MultiQC
 

@@ -1,0 +1,31 @@
+nextflow_pipeline {
+
+    name "Test pipeline without genome quality checks"
+    script "../main.nf"
+    tag "pipeline"
+
+    test("-profile test --skip_quast --skip_busco --skip_input_gff_qc") {
+
+        when {
+            params {
+                outdir            = "$outputDir"
+                skip_quast        = true
+                skip_busco        = true
+                skip_input_gff_qc = true
+            }
+        }
+
+        then {
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    removeNextflowVersion("$outputDir/pipeline_info/insectgenomeannotation_software_mqc_versions.yml"),
+                    stable_path,
+                    stable_content
+                ).match() }
+            )
+        }
+    }
+}

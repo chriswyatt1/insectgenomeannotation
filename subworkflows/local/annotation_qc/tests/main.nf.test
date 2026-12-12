@@ -1,0 +1,60 @@
+nextflow_workflow {
+
+    name "Test Subworkflow ANNOTATION_QC"
+    script "../main.nf"
+    workflow "ANNOTATION_QC"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "annotation_qc"
+
+    // BUSCO is covered by the pipeline test
+    test("one annotation and two genomes, without BUSCO") {
+
+        setup {
+            run("GUNZIP") {
+                script "../../../../modules/nf-core/gunzip/main.nf"
+                process {
+                    """
+                    input[0] = channel.of(
+                        [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.fna.gz", checkIfExists: true) ],
+                        [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ]
+                    )
+                    """
+                }
+            }
+        }
+
+        when {
+            workflow {
+                """
+                def ch_files = GUNZIP.out.gunzip.branch { _meta, file ->
+                    gff: file.name.endsWith('.gff')
+                    fasta: true
+                }
+                input[0] = ch_files.gff
+                input[1] = ch_files.fasta.mix(
+                    channel.of([ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ])
+                )
+                input[2] = channel.value([])
+                input[3] = 'eukaryota_odb12'
+                input[4] = true
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                // One protein for each of the 17 protein-coding genes in the test region
+                { assert path(workflow.out.proteins[0][1]).readLines().count { line -> line.startsWith('>') } == 17 },
+                { assert workflow.out.busco_summary.size() == 0 },
+                { assert snapshot(
+                    workflow.out.stats,
+                    workflow.out.longest_gff,
+                    workflow.out.proteins
+                ).match() }
+            )
+        }
+    }
+}

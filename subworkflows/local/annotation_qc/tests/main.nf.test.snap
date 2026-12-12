@@ -1,0 +1,35 @@
+{
+    "one annotation and two genomes, without BUSCO": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.stats.txt:md5,d952d2ed15837361287330231e4ebdbc"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.longest.gff:md5,466d1b9fbf3e97e9b68ac1a03d802d87"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.proteins.fasta:md5,efc52ab14b33580ba8d23e5afae4b22e"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-12T12:00:20.249903",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

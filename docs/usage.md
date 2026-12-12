@@ -6,7 +6,7 @@
 
 The pipeline annotates one or more insect genome assemblies. You list the assemblies in a samplesheet, and each row is annotated separately.
 
-The pipeline is in early development. It currently uncompresses and indexes the assemblies.
+The pipeline is in early development. It currently checks the quality of the assemblies, and of any annotations you supply.
 
 ## Samplesheet input
 
@@ -33,6 +33,24 @@ bombus_terrestris,/data/bombus_terrestris.fna,Bombus terrestris,30195,
 Files can be full paths or URLs. Relative paths start from the folder that contains the samplesheet.
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+
+## Genome quality checks
+
+BUSCO needs a lineage, which is a set of genes expected in your species. The default is `insecta_odb12`. Choose a closer one if you can, as it will have more genes and give a more precise result, for example:
+
+| Species               | `--busco_lineage`   |
+| --------------------- | ------------------- |
+| Ants, bees and wasps  | `hymenoptera_odb12` |
+| Flies and mosquitoes  | `diptera_odb12`     |
+| Butterflies and moths | `lepidoptera_odb12` |
+| Beetles               | `coleoptera_odb12`  |
+
+All assemblies in a run use the same lineage. The pipeline downloads it once. If your compute nodes have no internet access, download it first and give its folder to the pipeline:
+
+```bash
+busco --download hymenoptera_odb12
+nextflow run chriswyatt1/insectgenomeannotation --busco_lineage hymenoptera_odb12 --busco_db busco_downloads ...
+```
 
 ## Running the pipeline
 

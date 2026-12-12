@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "assembly_qc"
+description: Check the contiguity and completeness of genome assemblies
+keywords:
+  - genome
+  - assembly
+  - quality control
+  - completeness
+components:
+  - quast
+  - busco/busco
+input:
+  - ch_fasta:
+      type: file
+      description: |
+        Uncompressed genome assemblies
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,fna,fasta}"
+  - ch_busco_db:
+      type: directory
+      description: |
+        Folder with downloaded BUSCO lineages
+        Structure: path(busco_db)
+  - val_busco_lineage:
+      type: string
+      description: |
+        BUSCO lineage, such as 'insecta_odb12'
+  - val_skip_quast:
+      type: boolean
+      description: |
+        Skip QUAST
+  - val_skip_busco:
+      type: boolean
+      description: |
+        Skip BUSCO
+output:
+  - quast_results:
+      type: directory
+      description: |
+        QUAST results
+        Structure: [ val(meta), path(results) ]
+  - busco_summary:
+      type: file
+      description: |
+        BUSCO short summaries
+        Structure: [ val(meta), path(txt) ]
+      pattern: "short_summary.*.txt"
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

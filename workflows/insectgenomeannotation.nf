@@ -4,6 +4,9 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 include { PREPARE_GENOME         } from '../subworkflows/local/prepare_genome'
+include { ASSEMBLY_QC            } from '../subworkflows/local/assembly_qc'
+include { ANNOTATION_QC          } from '../subworkflows/local/annotation_qc'
+include { BUSCO_DOWNLOAD         } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -20,6 +23,11 @@ workflow INSECTGENOMEANNOTATION {
 
     take:
     ch_samplesheet // channel: [ val(meta), path(fasta), path(gff) ]; gff is [] if not supplied
+    busco_lineage
+    busco_db
+    skip_quast
+    skip_busco
+    skip_input_gff_qc
     multiqc_config
     multiqc_logo
     multiqc_methods_description
@@ -37,6 +45,45 @@ workflow INSECTGENOMEANNOTATION {
         ch_samplesheet.map { meta, fasta, _gff -> [ meta, fasta ] },
         ch_samplesheet.filter { _meta, _fasta, gff -> gff }.map { meta, _fasta, gff -> [ meta, gff ] }
     )
+
+    //
+    // MODULE: Download the BUSCO lineage once, so that each BUSCO task doesn't have to
+    //
+    def ch_busco_db = channel.value([])
+    if (!skip_busco) {
+        if (busco_db) {
+            ch_busco_db = channel.value(file(busco_db, checkIfExists: true))
+        } else {
+            BUSCO_DOWNLOAD ( busco_lineage )
+            ch_busco_db = BUSCO_DOWNLOAD.out.download_dir.first()
+        }
+    }
+
+    //
+    // SUBWORKFLOW: Check the assemblies
+    //
+    ASSEMBLY_QC (
+        PREPARE_GENOME.out.fasta,
+        ch_busco_db,
+        busco_lineage,
+        skip_quast,
+        skip_busco
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(ASSEMBLY_QC.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: Check the annotations supplied with the assemblies
+    //
+    if (!skip_input_gff_qc) {
+        ANNOTATION_QC (
+            PREPARE_GENOME.out.gff,
+            PREPARE_GENOME.out.fasta,
+            ch_busco_db,
+            busco_lineage,
+            skip_busco
+        )
+        ch_multiqc_files = ch_multiqc_files.mix(ANNOTATION_QC.out.multiqc_files)
+    }
 
     //
     // Collate and save software versions

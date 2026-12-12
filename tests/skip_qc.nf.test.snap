@@ -1,0 +1,51 @@
+{
+    "-profile test --skip_quast --skip_busco --skip_input_gff_qc": {
+        "content": [
+            {
+                "GUNZIP_FASTA": {
+                    "gunzip": 1.13
+                },
+                "GUNZIP_GFF": {
+                    "gunzip": 1.13
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "chriswyatt1/insectgenomeannotation": "v1.0.0dev"
+                }
+            },
+            [
+                "genome",
+                "genome/apis_mellifera.fna.fai",
+                "genome/apis_mellifera.fna.sizes",
+                "genome/bombus_terrestris.fna.fai",
+                "genome/bombus_terrestris.fna.sizes",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/llms-full.txt",
+                "multiqc/multiqc_data/multiqc.log",
+                "multiqc/multiqc_data/multiqc.parquet",
+                "multiqc/multiqc_data/multiqc_citations.txt",
+                "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_software_versions.txt",
+                "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/insectgenomeannotation_software_mqc_versions.yml"
+            ],
+            [
+                "apis_mellifera.fna.fai:md5,e36e51a1e99ce6418867ecd5ab02e3b6",
+                "apis_mellifera.fna.sizes:md5,c95bff5e6d594de24109408bd62acb49",
+                "bombus_terrestris.fna.fai:md5,e358001c703776a4219047b913f55b96",
+                "bombus_terrestris.fna.sizes:md5,bb2d0967cd847377ea71a4cdf0f30a66",
+                "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
+            ]
+        ],
+        "timestamp": "2026-12-12T12:03:53.224198",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

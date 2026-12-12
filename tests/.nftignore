@@ -1,4 +1,8 @@
 .DS_Store
+busco/**/logs/*.log
+busco/**/*.tar.gz
+busco/**/short_summary*.{json,txt}
+busco/**/batch_summary.txt
 multiqc/multiqc_data/multiqc.parquet
 multiqc/multiqc_data/multiqc.log
 multiqc/multiqc_data/multiqc_data.json
@@ -8,3 +12,5 @@ multiqc/multiqc_data/llms-full.txt
 multiqc/multiqc_plots/{svg,pdf,png}/*.{svg,pdf,png}
 multiqc/multiqc_report.html
 pipeline_info/*.{html,json,txt,yml}
+quast/**/*.{html,pdf,log,tex}
+quast/**/{aux,basic_stats,icarus_viewers}/*
