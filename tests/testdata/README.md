@@ -36,6 +36,10 @@ The two samples are deliberately different. _Apis mellifera_ has gzipped files a
 
 `apis_rnaseq_1.fastq.gz` and `apis_rnaseq_2.fastq.gz` are 4,000 simulated read pairs of 2 x 100 bp, from the _Apis mellifera_ transcripts in `apis_mellifera.gff.gz`. They are stranded, with the first read on the opposite strand to the gene. `samplesheet_rnaseq.csv` links them to the genome.
 
+## Proteins
+
+`proteins.fasta.gz` has the proteins of the 17 protein-coding genes in `apis_mellifera.gff.gz`. It is only used to check that gene prediction is connected, and is much too small for BRAKER3.
+
 ## Full-size test set
 
 `samplesheet_full.csv` is used by `-profile test_full`. It links to the complete assemblies and annotations at NCBI, and is meant for checks on an HPC before a release.

@@ -20,6 +20,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Duplicated regions](#duplicated-regions) - Long regions that are present twice in an assembly
 - [Repeats](#repeats) - Transposable elements and other repeats, and masked assemblies
 - [RNA-seq](#rna-seq) - RNA-seq libraries used for each genome, and their quality
+- [Gene prediction](#gene-prediction) - Genes predicted by BRAKER3
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -165,6 +166,23 @@ Turn the whole step off with `--skip_repeats`.
 </details>
 
 Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic), checked with [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and mapped with [HISAT2](https://daehwankimlab.github.io/hisat2/). See the [usage documentation](usage.md#rna-seq-reads) for how libraries are chosen.
+
+### Gene prediction
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `gene_prediction/<sample>/`
+  - `braker.gff3` and `braker.gtf`: Predicted genes.
+  - `braker.aa`: Proteins of the predicted genes.
+  - `braker.codingseq`: Coding sequences of the predicted genes.
+  - `hintsfile.gff`: Evidence from RNA-seq reads and proteins.
+  - `braker.log`: Log of the run.
+  - `what-to-cite.txt`: Papers to cite for the tools that BRAKER3 used.
+
+</details>
+
+[BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts protein-coding genes. These are the direct results, before any genes are removed or checked.
 
 ### MultiQC
 

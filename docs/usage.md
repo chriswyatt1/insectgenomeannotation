@@ -6,7 +6,7 @@
 
 The pipeline annotates one or more insect genome assemblies. You list the assemblies in a samplesheet, and each row is annotated separately.
 
-The pipeline is in early development. It currently checks the quality of the assemblies, and of any annotations you supply.
+The pipeline is in early development. It currently checks the quality of the assemblies and of any annotations you supply, masks repeats, maps RNA-seq reads and predicts genes.
 
 ## Samplesheet input
 
@@ -70,7 +70,7 @@ You can add repeats that are already known with `--te_library`, such as curated 
 
 ## RNA-seq reads
 
-RNA-seq reads show which parts of a genome are transcribed, which makes gene prediction more accurate. The pipeline can use your own reads, public reads, or both. The pipeline maps them now, and will use them when gene prediction is added.
+RNA-seq reads show which parts of a genome are transcribed, which makes gene prediction more accurate. The pipeline can use your own reads, public reads, or both.
 
 ### Your own reads
 
@@ -116,6 +116,32 @@ Reads are trimmed with Trimmomatic and mapped to their genome with HISAT2.
 - **Your own libraries** are always used, unless none of their reads map. Check the number of mapped reads in the report.
 
 A public run that can't be downloaded doesn't stop the pipeline.
+
+## Gene prediction
+
+[BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts genes from the soft-masked genome, RNA-seq alignments and proteins. Genomes without RNA-seq reads only use proteins. To ignore RNA-seq reads for every genome, use `--evidence prot`.
+
+This step can take days for a large genome. BRAKER3 doesn't support conda, so use Docker, Singularity or Apptainer. Turn it off with `--skip_gene_prediction`.
+
+### Proteins
+
+You need to provide proteins from related species with `--protein_db`. BRAKER3 works best with a large set that has many species for each gene family. A good choice is the set of arthropod proteins from OrthoDB, [prepared by the BRAKER authors](https://bioinf.uni-greifswald.de/bioinf/partitioned_odb12/) (4.7 GB):
+
+```bash
+wget https://bioinf.uni-greifswald.de/bioinf/partitioned_odb12/Arthropoda.fa.gz
+nextflow run chriswyatt1/insectgenomeannotation --protein_db Arthropoda.fa.gz ...
+```
+
+The original scripts compare two sets of proteins: one from the same order as the species, and one from all other insects. To do the same, run the pipeline once with each set.
+
+### Conserved genes
+
+BRAKER3 uses BUSCO genes to find more conserved genes, and to choose the best of its gene sets. Choose the lineage with `--braker_busco_lineage`. This version of BRAKER3 only works with `odb10` lineages, so it is separate from `--busco_lineage`. The default is `insecta_odb10`.
+
+BRAKER3 downloads this lineage while it runs. If your compute nodes have no internet access, use `--skip_braker_busco`.
+
+> [!NOTE]
+> Because BRAKER3 uses these genes, BUSCO scores of the predicted genes will look better than they would otherwise. For an independent check, use `--skip_braker_busco`.
 
 ## Two versions of some steps
 

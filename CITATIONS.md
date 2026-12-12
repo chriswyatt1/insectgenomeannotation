@@ -18,6 +18,12 @@
 
 > Quinlan AR, Hall IM. BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics. 2010 Mar 15;26(6):841-2. doi: 10.1093/bioinformatics/btq033. PubMed PMID: 20110278; PubMed Central PMCID: PMC2832824.
 
+- [BRAKER3](https://pubmed.ncbi.nlm.nih.gov/38866550/)
+
+> Gabriel L, Brůna T, Hoff KJ, Ebel M, Lomsadze A, Borodovsky M, Stanke M. BRAKER3: Fully automated genome annotation using RNA-seq and protein evidence with GeneMark-ETP, AUGUSTUS, and TSEBRA. Genome Res. 2024 Jun 25;34(5):769-777. doi: 10.1101/gr.278090.123. PubMed PMID: 38866550; PubMed Central PMCID: PMC11216308.
+
+BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists the papers to cite.
+
 - [BUSCO](https://pubmed.ncbi.nlm.nih.gov/34320186/)
 
 > Manni M, Berkeley MR, Seppey M, Simão FA, Zdobnov EM. BUSCO Update: Novel and Streamlined Workflows along with Broader and Deeper Phylogenetic Coverage for Scoring of Eukaryotic, Prokaryotic, and Viral Genomes. Mol Biol Evol. 2021 Sep 27;38(10):4647-4654. doi: 10.1093/molbev/msab199. PubMed PMID: 34320186; PubMed Central PMCID: PMC8476166.

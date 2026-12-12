@@ -4,8 +4,9 @@ nextflow_pipeline {
     script "../main.nf"
     tag "pipeline"
 
-    // Checks that every step is connected, including those that are too large to run in CI. It doesn't check their results
-    test("-profile test -stub, with every step turned on") {
+    // Checks that steps are connected, including those that are too large to run in CI. It doesn't check their results.
+    // HiTE and BRAKER3 are not included because of the size of their containers. They have their own tests
+    test("-profile test -stub, with optional steps turned on") {
 
         options "-stub"
 

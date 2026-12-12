@@ -160,6 +160,9 @@ def validateInputParameters() {
     if (!params.skip_repeats && params.te_tool == 'repeatmasker' && !params.te_library) {
         error("'--te_tool repeatmasker' needs a file of known repeats. Please set '--te_library', or use 'hite' or 'repeatmodeler' to find new repeats.")
     }
+    if (!params.skip_gene_prediction && !params.protein_db) {
+        error("Gene prediction needs a file of proteins from related species. Please set '--protein_db', or use '--skip_gene_prediction'. The usage documentation suggests where to get one.")
+    }
 }
 
 //

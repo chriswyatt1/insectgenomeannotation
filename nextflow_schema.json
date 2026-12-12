@@ -194,6 +194,50 @@
                 }
             }
         },
+        "gene_prediction_options": {
+            "title": "Gene prediction options",
+            "type": "object",
+            "fa_icon": "fas fa-project-diagram",
+            "description": "Predict genes with BRAKER3.",
+            "properties": {
+                "skip_gene_prediction": {
+                    "type": "boolean",
+                    "description": "Skip gene prediction.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "evidence": {
+                    "type": "string",
+                    "default": "rnaprot",
+                    "enum": ["rnaprot", "prot"],
+                    "description": "Use RNA-seq reads and proteins (`rnaprot`), or only proteins (`prot`).",
+                    "help_text": "With `rnaprot`, genomes that have no RNA-seq reads only use proteins. With `prot`, no RNA-seq reads are downloaded or mapped.",
+                    "fa_icon": "fas fa-layer-group"
+                },
+                "protein_db": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|faa|fasta)(\\.gz)?$",
+                    "description": "FASTA file of proteins from related species. Needed unless you skip gene prediction.",
+                    "help_text": "BRAKER3 needs many proteins for each gene family, so use a large set, such as the arthropod proteins from OrthoDB. See the usage documentation.",
+                    "fa_icon": "fas fa-database"
+                },
+                "braker_busco_lineage": {
+                    "type": "string",
+                    "default": "insecta_odb10",
+                    "pattern": "^\\S+_odb10$",
+                    "description": "BUSCO lineage that BRAKER3 uses to find more conserved genes.",
+                    "help_text": "This version of BRAKER3 only works with `odb10` lineages, so it can't use `busco_lineage`. Choose the closest one to your species, such as `hymenoptera_odb10`.",
+                    "fa_icon": "fas fa-sitemap"
+                },
+                "skip_braker_busco": {
+                    "type": "boolean",
+                    "description": "Don't use BUSCO genes to improve the gene prediction.",
+                    "help_text": "BRAKER3 downloads the lineage while it runs. Use this if your compute nodes have no internet access, or if you want to use BUSCO as an independent check of the results.",
+                    "fa_icon": "fas fa-forward"
+                }
+            }
+        },
         "comparison_options": {
             "title": "Comparison with the original scripts",
             "type": "object",
@@ -359,6 +403,9 @@
         },
         {
             "$ref": "#/$defs/rnaseq_options"
+        },
+        {
+            "$ref": "#/$defs/gene_prediction_options"
         },
         {
             "$ref": "#/$defs/comparison_options"
