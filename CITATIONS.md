@@ -1,5 +1,11 @@
 # chriswyatt1/insectgenomeannotation: Citations
 
+## [Annotation method and original scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics)
+
+> Alex-cdea. Gene annotation source drives artefacts in comparative genomics. Scripts for the manuscript, on GitHub: https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics
+
+This pipeline is an adaptation of these scripts to Nextflow. Please credit them if you use it.
+
 ## [nf-core](https://pubmed.ncbi.nlm.nih.gov/32055031/)
 
 > Ewels PA, Peltzer A, Fillinger S, Patel H, Alneberg J, Wilm A, Garcia MU, Di Tommaso P, Nahnsen S. The nf-core framework for community-curated bioinformatics pipelines. Nat Biotechnol. 2020 Mar;38(3):276-278. doi: 10.1038/s41587-020-0439-x. PubMed PMID: 32055031.

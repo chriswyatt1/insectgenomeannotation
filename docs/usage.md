@@ -4,6 +4,8 @@
 
 ## Introduction
 
+This pipeline is an adaptation to Nextflow of the annotation method and [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) of [Alex-cdea](https://github.com/Alex-cdea).
+
 The pipeline annotates one or more insect genome assemblies. You list the assemblies in a samplesheet, and each row is annotated separately.
 
 The pipeline is in early development. It currently checks the quality of the assemblies and of any annotations you supply, masks repeats, maps RNA-seq reads, predicts genes and checks them.

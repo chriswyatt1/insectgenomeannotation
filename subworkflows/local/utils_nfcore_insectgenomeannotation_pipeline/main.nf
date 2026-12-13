@@ -54,7 +54,11 @@ workflow PIPELINE_INITIALISATION {
     // Validate parameters and generate parameter summary to stdout
     //
 
-    def before_text = ""
+    def before_text = """\
+        This pipeline is in development, and its results have not been checked on full genomes.
+        It is an adaptation to Nextflow of the annotation method and scripts of Alex-cdea:
+        https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics
+        """.stripIndent()
     def after_text = ""
     if (monochrome_logs) {
         before_text = before_text.replaceAll(/\033\[[0-9;]*m/, '')
