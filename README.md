@@ -12,6 +12,11 @@
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
 [![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/chriswyatt1/insectgenomeannotation)
 
+> [!WARNING]
+> **In development.** There is no release yet. The results have not been checked on full genomes, and anything can still change. Please don't rely on this pipeline for research yet.
+
+**The annotation method is the work of [Alex-cdea](https://github.com/Alex-cdea).** This pipeline adapts part of the [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that Alex wrote for the manuscript _Gene annotation source drives artefacts in comparative genomics_. [Chris Wyatt](https://github.com/chriswyatt1) did the adaptation to Nextflow. See [Credits](#credits).
+
 ## Introduction
 
 **chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genome assemblies. It takes genome assemblies, and optionally RNA-seq reads, and will check assembly quality, annotate and mask repeats, predict genes with BRAKER3, and assign functions and GO terms to the predicted proteins.
@@ -55,9 +60,10 @@ nextflow run chriswyatt1/insectgenomeannotation \
 
 ## Credits
 
-chriswyatt1/insectgenomeannotation was written by [Chris Wyatt](https://github.com/chriswyatt1) and [Alex-cdea](https://github.com/Alex-cdea).
+- **Annotation method and original scripts:** [Alex-cdea](https://github.com/Alex-cdea), for the manuscript [_Gene annotation source drives artefacts in comparative genomics_](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics).
+- **Adaptation to Nextflow:** [Chris Wyatt](https://github.com/chriswyatt1).
 
-The annotation method is based on the scripts that Alex-cdea wrote for the manuscript [_Gene annotation source drives artefacts in comparative genomics_](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics).
+If you use this pipeline, please credit Alex's work as well as the pipeline. Some modules come from [nf-core/genomeqc](https://github.com/nf-core/genomeqc) and its contributors.
 
 ## Contributions and Support
 

@@ -23,6 +23,8 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 
 ### `Fixed`
 
+- [#8](https://github.com/chriswyatt1/insectgenomeannotation/pull/8) Credit the annotation method to Alex-cdea, and say that the pipeline is in development
+
 ### `Dependencies`
 
 ### `Deprecated`
