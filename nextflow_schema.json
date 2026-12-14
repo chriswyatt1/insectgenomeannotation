@@ -273,7 +273,7 @@
                     "format": "directory-path",
                     "exists": true,
                     "description": "The `data` folder of InterProScan 5.59-91.0.",
-                    "help_text": "Other versions of the data don't work with the version of InterProScan in this pipeline. If you don't set this, the pipeline downloads the data (6.5 GB). See the usage documentation.",
+                    "help_text": "Other versions of the data don't work with the version of InterProScan in this pipeline. If you don't set this, the pipeline downloads the data (6.5 GB, or about 34 GB after unpacking). See the usage documentation.",
                     "fa_icon": "fas fa-database"
                 },
                 "interproscan_applications": {

@@ -170,7 +170,7 @@ nextflow run chriswyatt1/insectgenomeannotation --swissprot_db uniprot_sprot.fas
 
 You can use any other FASTA file with names in the UniProt format, such as the Swiss-Prot proteins of some species only.
 
-**InterProScan** needs about 6.5 GB of data, which takes up much more space after it has been unpacked. The data must be from version 5.59-91.0, the same as the version of InterProScan in this pipeline:
+**InterProScan** needs a download of 6.5 GB, which unpacks to about 34 GB and 89,000 files. Check that your quota allows this. The data must be from version 5.59-91.0, the same as the version of InterProScan in this pipeline:
 
 ```bash
 wget --continue https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.59-91.0/interproscan-5.59-91.0-64-bit.tar.gz
