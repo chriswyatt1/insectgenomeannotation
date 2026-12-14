@@ -1,0 +1,78 @@
+nextflow_process {
+
+    name "Test Process AGAT_SPMANAGEFUNCTIONALANNOTATION"
+    script "../main.nf"
+    process "AGAT_SPMANAGEFUNCTIONALANNOTATION"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_local"
+    tag "agat"
+    tag "agat/spmanagefunctionalannotation"
+
+    setup {
+        run("GUNZIP") {
+            script "../../../../nf-core/gunzip/main.nf"
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("\${baseDir}/tests/testdata/apis_mellifera.gff.gz", checkIfExists: true) ]
+                """
+            }
+        }
+    }
+
+    // swissprot.tsv has real matches. interproscan.tsv has one made-up domain with two GO terms, for the CBS gene
+    test("Swiss-Prot and InterProScan") {
+
+        when {
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip.map { meta, gff -> [
+                    meta,
+                    gff,
+                    file("\${baseDir}/modules/local/agat/spmanagefunctionalannotation/tests/swissprot.tsv", checkIfExists: true),
+                    file("\${baseDir}/modules/local/agat/spmanagefunctionalannotation/tests/interproscan.tsv", checkIfExists: true)
+                ] }
+                input[1] = file("\${baseDir}/tests/testdata/swissprot.fasta", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def transcript = path(process.out.gff[0][1]).readLines().find { line -> line.contains('\tmRNA\t') && line.contains('ID=rna-NM_001040263.1;') }
+            assertAll(
+                { assert process.success },
+                { assert transcript.contains('uniprot_id=Q2V0C9') },
+                { assert transcript.contains('InterPro:IPR001926') },
+                { assert transcript.contains('GO:0005737') && transcript.contains('GO:0016765') },
+                { assert snapshot(process.out.gff, process.out.findAll { key, _value -> key.startsWith('versions') }).match() }
+            )
+        }
+    }
+
+    test("only InterProScan") {
+
+        when {
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip.map { meta, gff -> [
+                    meta,
+                    gff,
+                    [],
+                    file("\${baseDir}/modules/local/agat/spmanagefunctionalannotation/tests/interproscan.tsv", checkIfExists: true)
+                ] }
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            def transcript = path(process.out.gff[0][1]).readLines().find { line -> line.contains('\tmRNA\t') && line.contains('ID=rna-NM_001040263.1;') }
+            assertAll(
+                { assert process.success },
+                { assert transcript.contains('InterPro:IPR001926') },
+                { assert !transcript.contains('uniprot_id') }
+            )
+        }
+    }
+}

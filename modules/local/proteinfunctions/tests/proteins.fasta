@@ -1,0 +1,10 @@
+>t1 gene=g1 seq_id=chr1 type=cds
+MKT
+>t2 gene=g1 seq_id=chr1 type=cds
+MKTA
+>t3 gene=g2 seq_id=chr1 type=cds
+MAA
+>t4 gene=g3 seq_id=chr1 type=cds
+MCC
+>t5 gene=g4 seq_id=chr1 type=cds
+MDD

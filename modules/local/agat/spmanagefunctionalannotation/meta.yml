@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "agat_spmanagefunctionalannotation"
+description: Add gene names, products, domains and GO terms to an annotation, using results from BLAST and InterProScan
+keywords:
+  - annotation
+  - gff
+  - function
+  - interproscan
+  - blast
+tools:
+  - "agat":
+      description: "Another Gff Analysis Toolkit (AGAT). Suite of tools to handle gene annotations in any GTF/GFF format."
+      homepage: "https://agat.readthedocs.io/en/latest/"
+      documentation: "https://agat.readthedocs.io/en/latest/tools/agat_sp_manage_functional_annotation.html"
+      tool_dev_url: "https://github.com/NBISweden/AGAT"
+      doi: "10.5281/zenodo.3552717"
+      licence:
+        - "GPL-3.0"
+      identifier: biotools:AGAT
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - gff:
+        type: file
+        description: Annotation
+        pattern: "*.{gff,gff3}"
+        ontologies:
+          - edam: http://edamontology.org/format_1975
+    - blast:
+        type: file
+        description: Optional. Matches of the proteins in proteins_db, as a table from BLAST (-outfmt 6)
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+    - interproscan:
+        type: file
+        description: Optional. Table from InterProScan
+        pattern: "*.tsv"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - proteins_db:
+      type: file
+      description: Proteins that were searched with BLAST, with names in the UniProt format. Only needed with BLAST results
+      pattern: "*.{fa,faa,fasta}{,.gz}"
+      ontologies:
+        - edam: http://edamontology.org/format_1929
+output:
+  gff:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.gff":
+          type: file
+          description: Annotation with functions
+          pattern: "*.gff"
+          ontologies:
+            - edam: http://edamontology.org/format_1975
+  report:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.report.txt":
+          type: file
+          description: Number of genes and transcripts with each kind of function
+          pattern: "*.report.txt"
+          ontologies: []
+  versions_agat:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - agat:
+          type: string
+          description: The name of the tool
+      - agat --version | sed 's/v//':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+  - "@Alex-cdea"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - agat:
+          type: string
+          description: The name of the tool
+      - agat --version | sed 's/v//':
+          type: eval
+          description: The expression to obtain the version of the tool

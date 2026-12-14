@@ -24,6 +24,10 @@ This pipeline is an adaptation of these scripts to Nextflow. Please credit them 
 
 > Quinlan AR, Hall IM. BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics. 2010 Mar 15;26(6):841-2. doi: 10.1093/bioinformatics/btq033. PubMed PMID: 20110278; PubMed Central PMCID: PMC2832824.
 
+- [BLAST+](https://pubmed.ncbi.nlm.nih.gov/20003500/)
+
+> Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL. BLAST+: architecture and applications. BMC Bioinformatics. 2009 Dec 15;10:421. doi: 10.1186/1471-2105-10-421. PubMed PMID: 20003500; PubMed Central PMCID: PMC2803857.
+
 - [BRAKER3](https://pubmed.ncbi.nlm.nih.gov/38866550/)
 
 > Gabriel L, Brůna T, Hoff KJ, Ebel M, Lomsadze A, Borodovsky M, Stanke M. BRAKER3: Fully automated genome annotation using RNA-seq and protein evidence with GeneMark-ETP, AUGUSTUS, and TSEBRA. Genome Res. 2024 Jun 25;34(5):769-777. doi: 10.1101/gr.278090.123. PubMed PMID: 38866550; PubMed Central PMCID: PMC11216308.
@@ -57,6 +61,14 @@ BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists 
 - [HiTE](https://pubmed.ncbi.nlm.nih.gov/38956036/)
 
 > Hu K, Ni P, Xu M, Zou Y, Chang J, Gao X, Li Y, Ruan J, Hu B, Wang J. HiTE: a fast and accurate dynamic boundary adjustment approach for full-length transposable element detection and annotation. Nat Commun. 2024 Jul 2;15(1):5573. doi: 10.1038/s41467-024-49912-8. PubMed PMID: 38956036; PubMed Central PMCID: PMC11219922.
+
+- [InterPro](https://pubmed.ncbi.nlm.nih.gov/39565202/)
+
+> Blum M, Andreeva A, Florentino LC, Chuguransky SR, Grego T, Hobbs E, et al. InterPro: the protein sequence classification resource in 2025. Nucleic Acids Res. 2025 Jan 6;53(D1):D444-D456. doi: 10.1093/nar/gkae1082. PubMed PMID: 39565202; PubMed Central PMCID: PMC11701551.
+
+- [InterProScan](https://pubmed.ncbi.nlm.nih.gov/24451626/)
+
+> Jones P, Binns D, Chang HY, Fraser M, Li W, McAnulla C, McWilliam H, Maslen J, Mitchell A, Nuka G, Pesseat S, Quinn AF, Sangrador-Vegas A, Scheremetjew M, Yong SY, Lopez R, Hunter S. InterProScan 5: genome-scale protein function classification. Bioinformatics. 2014 May 1;30(9):1236-40. doi: 10.1093/bioinformatics/btu031. PubMed PMID: 24451626; PubMed Central PMCID: PMC3998142.
 
 - [minimap2](https://pubmed.ncbi.nlm.nih.gov/29750242/)
 
@@ -97,6 +109,10 @@ BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists 
 - [Trimmomatic](https://pubmed.ncbi.nlm.nih.gov/24695404/)
 
 > Bolger AM, Lohse M, Usadel B. Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics. 2014 Aug 1;30(15):2114-20. doi: 10.1093/bioinformatics/btu170. PubMed PMID: 24695404; PubMed Central PMCID: PMC4103590.
+
+- [UniProt and Swiss-Prot](https://pubmed.ncbi.nlm.nih.gov/39552041/)
+
+> UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Res. 2025 Jan 6;53(D1):D609-D617. doi: 10.1093/nar/gkae1010. PubMed PMID: 39552041; PubMed Central PMCID: PMC11701636.
 
 ## Software packaging/containerisation tools
 

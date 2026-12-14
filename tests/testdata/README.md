@@ -40,6 +40,8 @@ The two samples are deliberately different. _Apis mellifera_ has gzipped files a
 
 `proteins.fasta.gz` has the proteins of the 17 protein-coding genes in `apis_mellifera.gff.gz`. It is only used to check that gene prediction is connected, and is much too small for BRAKER3.
 
+`swissprot.fasta` has eight proteins from Swiss-Prot (release 2026_04) that are similar to those of genes in `apis_mellifera.gff.gz`. [UniProt](https://www.uniprot.org/help/license) makes them available under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence.
+
 ## Full-size test set
 
 `samplesheet_full.csv` is used by `-profile test_full`. It links to the complete assemblies and annotations at NCBI, and is meant for checks on an HPC before a release.

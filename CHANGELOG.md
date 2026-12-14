@@ -20,6 +20,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#2](https://github.com/chriswyatt1/insectgenomeannotation/pull/2) Predict genes with BRAKER3
 - [#3](https://github.com/chriswyatt1/insectgenomeannotation/pull/3) Use ProtHint for genomes without RNA-seq reads
 - [#4](https://github.com/chriswyatt1/insectgenomeannotation/pull/4) Remove predicted genes in duplicated regions, and check the final annotation
+- [#7](https://github.com/chriswyatt1/insectgenomeannotation/pull/7) Find the functions of predicted proteins with Swiss-Prot and InterProScan, and add them to the annotation
 
 ### `Fixed`
 

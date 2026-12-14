@@ -1,0 +1,28 @@
+{
+    "Swiss-Prot and InterProScan": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.functions.gff:md5,f6b170b4b6bdfb0a5c34c7a31830a6f6"
+                ]
+            ],
+            {
+                "versions_agat": [
+                    [
+                        "AGAT_SPMANAGEFUNCTIONALANNOTATION",
+                        "agat",
+                        "1.6.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T23:39:41.339454",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

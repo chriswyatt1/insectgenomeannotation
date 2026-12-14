@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "interproscan_download"
+description: Download and index the databases of InterProScan
+keywords:
+  - protein
+  - annotation
+  - database
+  - download
+tools:
+  - "interproscan":
+      description: "Finds protein domains, families and sites by searching the databases of InterPro"
+      homepage: "https://www.ebi.ac.uk/interpro/search/sequence/"
+      documentation: "https://interproscan-docs.readthedocs.io"
+      tool_dev_url: "https://github.com/ebi-pf-team/interproscan"
+      doi: "10.1093/bioinformatics/btu031"
+      licence:
+        - "Apache-2.0"
+      identifier: biotools:interproscan_ebi
+input:
+  - version:
+      type: string
+      description: Version of the databases. It has to be the same as the version of InterProScan, such as '5.59-91.0'
+output:
+  db:
+    - data:
+        type: directory
+        description: Folder of databases, ready to use with InterProScan
+        pattern: "data"
+  versions_interproscan:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - interproscan:
+          type: string
+          description: The name of the tool
+      - 'interproscan.sh --version | sed "1!d; s/.*version //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - interproscan:
+          type: string
+          description: The name of the tool
+      - 'interproscan.sh --version | sed "1!d; s/.*version //"':
+          type: eval
+          description: The expression to obtain the version of the tool
