@@ -18,7 +18,7 @@ process INTERPROSCAN_DOWNLOAD {
 
     output:
     path "data", emit: db
-    tuple val("${task.process}"), val('interproscan'), eval('interproscan.sh --version | sed "1!d; s/.*version //"'), emit: versions_interproscan, topic: versions
+    tuple val("${task.process}"), val('interproscan-database'), val("${version}"), emit: versions_interproscan, topic: versions
 
     when:
     task.ext.when == null || task.ext.when

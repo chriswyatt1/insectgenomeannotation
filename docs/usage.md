@@ -161,7 +161,7 @@ The results are added to the annotation, in a separate file. Every transcript is
 
 ### Databases
 
-By default, the pipeline downloads the databases in every run. If you run it more than once, download them yourself.
+By default, the pipeline downloads the databases in every run. If you run it more than once, download them yourself, or [keep the ones that it downloads](#keeping-downloaded-databases).
 
 **Swiss-Prot** is small (90 MB), but changes about every eight weeks. Keep a copy to use the same release for every run:
 
@@ -201,7 +201,7 @@ The pipeline also counts the genes that have each GO term. The names of the term
 
 ### Database
 
-The database is a download of 12 GB, which unpacks to about 48 GB. By default, the pipeline downloads it in every run. If you run it more than once, download it yourself:
+The database is a download of 12 GB, which unpacks to about 48 GB. By default, the pipeline downloads it in every run. If you run it more than once, [keep the one that it downloads](#keeping-downloaded-databases), or download it yourself:
 
 ```bash
 mkdir eggnog_5.0.2
@@ -220,6 +220,21 @@ You can also use a copy that you already have for eggNOG-mapper 2. Data for eggN
 ### Memory
 
 If a task has more than 40 GB of memory, eggNOG-mapper loads the whole database into it, which is much faster. This is what happens with the default settings, which ask for 72 GB. With less memory, it reads the database from the disk instead.
+
+## Keeping downloaded databases
+
+The InterProScan and eggNOG databases are large. Instead of downloading them yourself, you can let the pipeline download them once and keep them for later runs. Save this as `databases.config`, with a folder of your choice, and add `-c databases.config` to every run:
+
+```groovy
+process {
+    withName: 'INTERPROSCAN_DOWNLOAD' {
+        storeDir = '/path/to/databases/interproscan_5.59-91.0'
+    }
+    withName: 'EGGNOG_DOWNLOAD' {
+        storeDir = '/path/to/databases/eggnog_5.0.2'
+    }
+}
+```
 
 ## Two versions of some steps
 
