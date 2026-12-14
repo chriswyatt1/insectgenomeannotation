@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "eggnog_download"
+description: Download the eggNOG database for eggNOG-mapper
+keywords:
+  - protein
+  - annotation
+  - database
+  - download
+  - eggnog
+tools:
+  - "eggnog-mapper":
+      description: "Finds the functions of proteins from their orthologs in eggNOG"
+      homepage: "https://github.com/eggnogdb/eggnog-mapper"
+      documentation: "https://github.com/eggnogdb/eggnog-mapper/wiki"
+      tool_dev_url: "https://github.com/eggnogdb/eggnog-mapper"
+      doi: "10.1093/molbev/msab293"
+      licence:
+        - "AGPL-3.0-only"
+      identifier: biotools:eggnog-mapper-v2
+input:
+  - version:
+      type: string
+      description: Version of the database. eggNOG-mapper 2.1 needs '5.0.2'
+output:
+  db:
+    - data:
+        type: directory
+        description: Folder with the database, for the --data_dir option of eggNOG-mapper
+        pattern: "data"
+  versions_eggnog:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - eggnog-database:
+          type: string
+          description: The name of the database
+      - ${version}:
+          type: string
+          description: The version of the database
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - eggnog-database:
+          type: string
+          description: The name of the database
+      - ${version}:
+          type: string
+          description: The version of the database

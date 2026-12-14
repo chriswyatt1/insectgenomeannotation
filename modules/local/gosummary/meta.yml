@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "gosummary"
+description: Count the genes that have each GO term in a table from eggNOG-mapper
+keywords:
+  - annotation
+  - protein
+  - gene ontology
+  - eggnog
+tools:
+  - "go_summary":
+      description: "Script that counts the genes that have each GO term"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - proteins:
+        type: file
+        description: Proteins of the annotation, with one for each gene
+        pattern: "*.{fa,faa,fasta}"
+        ontologies:
+          - edam: http://edamontology.org/format_1929
+    - annotations:
+        type: file
+        description: Table from eggNOG-mapper
+        pattern: "*.emapper.annotations"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+  - obo:
+      type: file
+      description: Names of the GO terms, in OBO format, optionally gzipped
+      pattern: "*.obo{,.gz}"
+      ontologies:
+        - edam: http://edamontology.org/format_2549
+output:
+  terms:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.go_terms.tsv":
+          type: file
+          description: Number of genes that have each GO term
+          pattern: "*.go_terms.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  summary:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.go_summary.tsv":
+          type: file
+          description: Number of genes that have a match in eggNOG, and that have GO terms
+          pattern: "*.go_summary.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool

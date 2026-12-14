@@ -170,6 +170,15 @@ def validateInputParameters() {
     if (!params.skip_gene_prediction && !params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/35.0").exists()) {
         error("'--interproscan_db' must be the 'data' folder of InterProScan 5.59-91.0, but ${params.interproscan_db} doesn't have the databases of that version. If you don't set it, the pipeline downloads them.")
     }
+    if (!params.skip_eggnog && params.eggnog_db) {
+        def missing = [ 'eggnog.db', 'eggnog_proteins.dmnd' ].findAll { name -> !file("${params.eggnog_db}/${name}").exists() }
+        if (missing) {
+            error("'--eggnog_db' must be a folder with the eggNOG 5.0.2 database, but ${params.eggnog_db} doesn't have ${missing.join(' or ')}. If you don't set it, the pipeline downloads the database.")
+        }
+    }
+    if (!params.skip_eggnog && !params.skip_gene_prediction && params.skip_annotation_qc) {
+        log.warn("The predicted genes won't get GO terms from eggNOG-mapper, because '--skip_annotation_qc' skips the step that makes their proteins.")
+    }
 }
 
 //

@@ -30,7 +30,8 @@ nextflow_pipeline {
                 // because the BRAKER3 container is too large to update it on most computers
                 { assert removeNextflowVersion("$outputDir/pipeline_info/insectgenomeannotation_software_mqc_versions.yml").keySet().containsAll([
                     'PROTHINT', 'BRAKER3', 'AGAT_CONVERTSPGXF2GXF', 'AGAT_SPFILTERFEATUREFROMKILLLIST', 'AGAT_SPSTATISTICS', 'GENESTRUCTURE', 'BUSCO_PROTEINS',
-                    'BLAST_BLASTP', 'INTERPROSCAN_DOWNLOAD', 'INTERPROSCAN', 'AGAT_SPMANAGEFUNCTIONALANNOTATION', 'PROTEINFUNCTIONS'
+                    'BLAST_BLASTP', 'INTERPROSCAN_DOWNLOAD', 'INTERPROSCAN', 'AGAT_SPMANAGEFUNCTIONALANNOTATION', 'PROTEINFUNCTIONS',
+                    'EGGNOGMAPPER', 'GOSUMMARY'
                 ]) },
                 { assert path("$outputDir/gene_prediction/apis_mellifera/braker.gff3").exists() },
                 { assert path("$outputDir/gene_prediction/bombus_terrestris/braker.gff3").exists() },
@@ -38,7 +39,9 @@ nextflow_pipeline {
                 { assert annotation.any { file -> file == 'annotation/bombus_terrestris.annotation.gff' } },
                 { assert annotation.any { file -> file == 'annotation/apis_mellifera.predicted_proteins.fasta' } },
                 { assert annotation.any { file -> file == 'annotation/apis_mellifera.annotation.functions.gff' } },
-                { assert annotation.any { file -> file == 'annotation/bombus_terrestris.annotation.functions.gff' } }
+                { assert annotation.any { file -> file == 'annotation/bombus_terrestris.annotation.functions.gff' } },
+                { assert path("$outputDir/go_terms/apis_mellifera.predicted.emapper.annotations").exists() },
+                { assert path("$outputDir/go_terms/bombus_terrestris.predicted.emapper.annotations").exists() }
             )
         }
     }

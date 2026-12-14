@@ -293,6 +293,41 @@
                 }
             }
         },
+        "go_term_options": {
+            "title": "GO term options",
+            "type": "object",
+            "fa_icon": "fas fa-sitemap",
+            "description": "Find the GO terms of supplied and predicted proteins with eggNOG-mapper.",
+            "properties": {
+                "skip_eggnog": {
+                    "type": "boolean",
+                    "description": "Don't look for GO terms with eggNOG-mapper.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "eggnog_db": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder with the eggNOG 5.0.2 database.",
+                    "help_text": "It needs the files `eggnog.db` and `eggnog_proteins.dmnd`. If you don't set this, the pipeline downloads the database (12 GB, or about 48 GB after unpacking). See the usage documentation.",
+                    "fa_icon": "fas fa-database"
+                },
+                "skip_go_summary": {
+                    "type": "boolean",
+                    "description": "Don't count the genes that have each GO term.",
+                    "fa_icon": "fas fa-forward"
+                },
+                "go_obo": {
+                    "type": "string",
+                    "format": "file-path",
+                    "default": "https://current.geneontology.org/ontology/go-basic.obo",
+                    "pattern": "^\\S+\\.obo(\\.gz)?$",
+                    "description": "Names of the GO terms, in OBO format.",
+                    "help_text": "The default is the current release, which changes about every month. It is only used for the names in the summary.",
+                    "fa_icon": "fas fa-database"
+                }
+            }
+        },
         "comparison_options": {
             "title": "Comparison with the original scripts",
             "type": "object",
@@ -464,6 +499,9 @@
         },
         {
             "$ref": "#/$defs/protein_function_options"
+        },
+        {
+            "$ref": "#/$defs/go_term_options"
         },
         {
             "$ref": "#/$defs/comparison_options"

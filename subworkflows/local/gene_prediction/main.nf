@@ -21,7 +21,7 @@ workflow GENE_PREDICTION {
     def ch_proteins = channel.value(val_protein_db)
     if (val_protein_db.name.endsWith('.gz')) {
         GUNZIP_PROTEINS ( [ [ id: 'proteins' ], val_protein_db ] )
-        ch_proteins = GUNZIP_PROTEINS.out.gunzip.map { _meta, fasta -> fasta }.first()
+        ch_proteins = GUNZIP_PROTEINS.out.gunzip.map { _meta, fasta -> fasta }
     }
 
     //

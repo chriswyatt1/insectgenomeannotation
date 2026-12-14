@@ -44,7 +44,7 @@ workflow PROTEIN_FUNCTIONS {
     //
     if (!val_skip_swissprot) {
         BLAST_MAKEBLASTDB ( channel.value([ [ id: 'swissprot' ], val_swissprot_db ]), [] )
-        BLAST_BLASTP ( ch_proteins, BLAST_MAKEBLASTDB.out.db.first(), 'tsv' )
+        BLAST_BLASTP ( ch_proteins, BLAST_MAKEBLASTDB.out.db, 'tsv' )
         ch_blast = BLAST_BLASTP.out.tsv
     }
 
@@ -55,7 +55,7 @@ workflow PROTEIN_FUNCTIONS {
         def ch_interproscan_db = channel.value(val_interproscan_db)
         if (val_interproscan_db == null) {
             INTERPROSCAN_DOWNLOAD ( '5.59-91.0' )
-            ch_interproscan_db = INTERPROSCAN_DOWNLOAD.out.db.first()
+            ch_interproscan_db = INTERPROSCAN_DOWNLOAD.out.db
         }
 
         // A stub run makes empty files, which can't be split

@@ -1,0 +1,37 @@
+{
+    "small database": {
+        "content": [
+            [
+                "rna-XM_026440189.1\t9606.Q9UJX6\t1.05e-182\t534.0\tTEST1@1|root\t9606.Q9UJX6|-\tS\tAnaphase-promoting complex subunit 2\t-\tGO:0005654,GO:0005680,GO:0005829,GO:0007091,GO:0007346,GO:0031145,GO:0031915,GO:0051445,GO:0070936,GO:0070979,GO:0090129,GO:0141198\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-XM_026440495.1\t7227.O01367\t1.23e-150\t420.0\tTEST5@1|root\t7227.O01367|-\tS\tProtein held out wings\t-\tGO:0000381,GO:0003729,GO:0003730,GO:0005634,GO:0005737,GO:0007155,GO:0007284,GO:0007438,GO:0007475,GO:0007498,GO:0007517,GO:0007521,GO:0007525,GO:0008016,GO:0008078,GO:0008347,GO:0008366,GO:0016477,GO:0030154,GO:0030718,GO:0045214,GO:0045995,GO:0046832,GO:0048024,GO:0048027\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-XM_026440503.1\t344612.A1CIQ5\t1.73e-220\t618.0\tTEST4@1|root\t344612.A1CIQ5|-\tS\tATP-dependent RNA helicase has1\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-XM_016911922.2\t7227.P15357\t2.8e-103\t283.0\tTEST7@1|root\t7227.P15357|-\tS\tUbiquitin-ribosomal protein eS31 fusion protein\t-\tGO:0002181,GO:0003735,GO:0005634,GO:0005654,GO:0005829,GO:0016567,GO:0019941,GO:0022626,GO:0022627,GO:0031386,GO:0032040,GO:0042274\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-XM_006562000.3\t9606.O95478\t6.13e-137\t377.0\tTEST6@1|root\t9606.O95478|-\tS\tRibosome biogenesis protein NSA2 homolog\t-\tGO:0000463,GO:0000466,GO:0003723,GO:0005654,GO:0005730,GO:0030687\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-NM_001040263.1\t7460.Q2V0C9\t0.0\t1013.0\tTEST3@1|root\t7460.Q2V0C9|-\tS\tCystathionine beta-synthase\t-\tGO:0004122,GO:0019344,GO:0020037,GO:0030170\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-XM_001121698.5\t7955.F1QMV3\t4.83e-65\t187.0\tTEST8@1|root\t7955.F1QMV3|-\tS\tTrafficking protein particle complex subunit 6b\t-\tGO:0005801,GO:0005802,GO:0006888,GO:0030008\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-",
+                "rna-XM_624005.5\t9606.O75808\t6.82e-248\t730.0\tTEST2@1|root\t9606.O75808|-\tS\tCalpain-15\t-\tGO:0004198,GO:0005737,GO:0006508,GO:0007155,GO:0007420,GO:0008234\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-"
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.go_terms.tsv:md5,30a99ec16d1d80bbe62f553065407ef9"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.go_summary.tsv:md5,83aa8e8b71a0902a604d9c14fe6d7616"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-14T17:13:34.81536",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

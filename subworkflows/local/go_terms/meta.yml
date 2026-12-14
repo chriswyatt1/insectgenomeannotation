@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "go_terms"
+description: Find the GO terms of proteins with eggNOG-mapper, and count them
+keywords:
+  - annotation
+  - protein
+  - gene ontology
+  - eggnog
+components:
+  - eggnog/download
+  - eggnogmapper
+  - gosummary
+input:
+  - ch_proteins:
+      type: file
+      description: |
+        Proteins of an annotation, with one for each gene
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,faa,fasta}"
+  - val_eggnog_db:
+      type: directory
+      description: Folder with the eggNOG database, or null to download it
+  - val_skip_go_summary:
+      type: boolean
+      description: Don't count the genes that have each GO term
+  - val_go_obo:
+      type: file
+      description: Names of the GO terms, in OBO format. Not used if val_skip_go_summary is true
+      pattern: "*.obo{,.gz}"
+output:
+  - annotations:
+      type: file
+      description: |
+        GO terms and other functions of each protein
+        Structure: [ val(meta), path(annotations) ]
+      pattern: "*.emapper.annotations"
+  - terms:
+      type: file
+      description: |
+        Number of genes that have each GO term. Empty channel if skipped
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.go_terms.tsv"
+  - summary:
+      type: file
+      description: |
+        Number of genes that have a match in eggNOG, and that have GO terms. Empty channel if skipped
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.go_summary.tsv"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

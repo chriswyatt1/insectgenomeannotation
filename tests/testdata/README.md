@@ -42,6 +42,15 @@ The two samples are deliberately different. _Apis mellifera_ has gzipped files a
 
 `swissprot.fasta` has eight proteins from Swiss-Prot (release 2026_04) that are similar to those of genes in `apis_mellifera.gff.gz`. [UniProt](https://www.uniprot.org/help/license) makes them available under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence.
 
+## eggNOG database
+
+`eggnog/` is a very small database in the format of eggNOG 5.0.2, for eggNOG-mapper. It doesn't have any data from eggNOG. Its proteins are those in `swissprot.fasta`, with the GO terms and evidence codes that they had in UniProt in December 2026. Each protein is in its own made-up orthologous group (`TEST1` to `TEST8`).
+
+- `eggnog.db`: GO terms and descriptions, as an SQLite database.
+- `eggnog_proteins.dmnd`: The proteins, as a DIAMOND database.
+
+`go.obo` has the names of these GO terms, from the [Gene Ontology](https://geneontology.org/docs/go-citation-policy/) (release 2026-07-26, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
 ## Full-size test set
 
 `samplesheet_full.csv` is used by `-profile test_full`. It links to the complete assemblies and annotations at NCBI, and is meant for checks on an HPC before a release.

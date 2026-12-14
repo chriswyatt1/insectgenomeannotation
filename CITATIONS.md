@@ -38,6 +38,18 @@ BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists 
 
 > Manni M, Berkeley MR, Seppey M, Simão FA, Zdobnov EM. BUSCO Update: Novel and Streamlined Workflows along with Broader and Deeper Phylogenetic Coverage for Scoring of Eukaryotic, Prokaryotic, and Viral Genomes. Mol Biol Evol. 2021 Sep 27;38(10):4647-4654. doi: 10.1093/molbev/msab199. PubMed PMID: 34320186; PubMed Central PMCID: PMC8476166.
 
+- [DIAMOND](https://pubmed.ncbi.nlm.nih.gov/33828273/)
+
+> Buchfink B, Reuter K, Drost HG. Sensitive protein alignments at tree-of-life scale using DIAMOND. Nat Methods. 2021 Apr;18(4):366-368. doi: 10.1038/s41592-021-01101-x. PubMed PMID: 33828273; PubMed Central PMCID: PMC8026399.
+
+- [eggNOG](https://pubmed.ncbi.nlm.nih.gov/30418610/)
+
+> Huerta-Cepas J, Szklarczyk D, Heller D, Hernández-Plaza A, Forslund SK, Cook H, Mende DR, Letunic I, Rattei T, Jensen LJ, von Mering C, Bork P. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. Nucleic Acids Res. 2019 Jan 8;47(D1):D309-D314. doi: 10.1093/nar/gky1085. PubMed PMID: 30418610; PubMed Central PMCID: PMC6324079.
+
+- [eggNOG-mapper](https://pubmed.ncbi.nlm.nih.gov/34597405/)
+
+> Cantalapiedra CP, Hernández-Plaza A, Letunic I, Bork P, Huerta-Cepas J. eggNOG-mapper v2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale. Mol Biol Evol. 2021 Dec 9;38(12):5825-5829. doi: 10.1093/molbev/msab293. PubMed PMID: 34597405; PubMed Central PMCID: PMC8662613.
+
 - [Entrez Direct](https://www.ncbi.nlm.nih.gov/books/NBK179288/)
 
 > Kans J. Entrez Direct: E-utilities on the Unix Command Line. In: Entrez Programming Utilities Help [Internet]. Bethesda (MD): National Center for Biotechnology Information (US); 2013-.
@@ -53,6 +65,10 @@ BRAKER3 uses many other tools. The file `what-to-cite.txt` in its results lists 
 - [GenomicRanges](https://pubmed.ncbi.nlm.nih.gov/23950696/)
 
 > Lawrence M, Huber W, Pagès H, Aboyoun P, Carlson M, Gentleman R, Morgan MT, Carey VJ. Software for computing and annotating genomic ranges. PLoS Comput Biol. 2013;9(8):e1003118. doi: 10.1371/journal.pcbi.1003118. PubMed PMID: 23950696; PubMed Central PMCID: PMC3738458.
+
+- [Gene Ontology](https://pubmed.ncbi.nlm.nih.gov/36866529/)
+
+> Gene Ontology Consortium; Aleksander SA, Balhoff J, Carbon S, Cherry JM, Drabkin HJ, et al. The Gene Ontology knowledgebase in 2023. Genetics. 2023 May 4;224(1):iyad031. doi: 10.1093/genetics/iyad031. PubMed PMID: 36866529; PubMed Central PMCID: PMC10158837.
 
 - [HISAT2](https://pubmed.ncbi.nlm.nih.gov/31375807/)
 
