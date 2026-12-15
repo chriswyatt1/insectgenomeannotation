@@ -6,8 +6,6 @@ This document describes the output produced by the pipeline. Most of the plots a
 
 The directories listed below will be created in the results directory after the pipeline has finished. All paths are relative to the top-level results directory.
 
-<!-- TODO nf-core: Write this documentation describing your workflow's output -->
-
 ## Pipeline overview
 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
@@ -120,6 +118,7 @@ This step only runs if you set `--fcsgx_db`.
 - `duplicated_regions/`
   - `*.duplicated_regions.tsv`: Each duplicated region, with the copy that is kept.
   - `*.duplicated_regions.bed`: The copies that are not kept. This file is empty if there are none.
+  - `duplicated_regions_summary.tsv`: For each assembly, the number and total length of the copies that are not kept, and their percentage of the assembly.
 
 </details>
 
@@ -267,9 +266,30 @@ These GO terms are not added to the annotation file. The ones in `*.annotation.f
 
 </details>
 
-[MultiQC](http://multiqc.info) is a visualization tool that generates a single HTML report summarising all samples in your project. Most of the pipeline QC results are visualised in the report and further statistics are available in the report data directory.
+[MultiQC](http://multiqc.info) makes one HTML report with the results of every genome. Its sections follow the order of the pipeline, and only steps that ran have a section:
 
-The pipeline has special steps which also allow the software versions to be reported in the MultiQC output for future traceability. For more information about how to use MultiQC reports, see <http://multiqc.info>.
+| Section            | Shows                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| QUAST              | Size and contiguity of each assembly                                                 |
+| BUSCO              | Completeness of assemblies and annotations, with and without duplicated regions      |
+| Contamination      | Percentage of each assembly that FCS-GX would remove                                 |
+| Duplicated regions | Number and length of the hidden copies                                               |
+| Repeats            | Percentage of each assembly in each type of repeat                                   |
+| FastQC             | Quality of the RNA-seq reads                                                         |
+| Trimmomatic        | Reads removed by trimming                                                            |
+| HISAT2             | Reads that map to the genome                                                         |
+| Samtools           | Mapped reads in each library                                                         |
+| RNA-seq libraries  | Libraries used for gene prediction, and those left out                               |
+| Gene structure     | Number of genes, and genes with one exon or that overlap others, for each annotation |
+| Protein functions  | Predicted genes with a match in Swiss-Prot or InterPro                               |
+| GO terms           | Genes with GO terms from eggNOG, for supplied and predicted annotations              |
+| Methods            | A description of the steps that ran, with the tools to cite and their references     |
+| Software versions  | Version of each tool                                                                 |
+| Workflow summary   | Parameters of the run                                                                |
+
+Names in the report are those in the samplesheet. Annotations supplied in the samplesheet are shown as `<sample>.supplied`, or `<sample>.supplied_without_tes` after removing the proteins of transposable elements, and annotations made by the pipeline as `<sample>.predicted`. Assemblies with one copy of each duplicated region hidden are shown as `<sample>.without_duplicates`. The tables in the report are also in `multiqc_data/`.
+
+The methods text can be a starting point for the methods section of a paper. It lists only the main steps, so check it against the parameters you used.
 
 ### Pipeline information
 

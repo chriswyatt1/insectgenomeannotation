@@ -155,6 +155,19 @@ workflow INSECTGENOMEANNOTATION {
         )
         ch_multiqc_files = ch_multiqc_files.mix(DUPLICATED_REGIONS.out.multiqc_files)
         ch_duplicates = DUPLICATED_REGIONS.out.bed
+
+        // How much of each assembly is in the extra copies, for the user and for the MultiQC report
+        def ch_duplicates_summary = DUPLICATED_REGIONS.out.bed
+            .join(PREPARE_GENOME.out.sizes)
+            .map { meta, bed, sizes -> duplicatesSummary(meta, bed, sizes) }
+            .collectFile(
+                storeDir: "${outdir}/duplicated_regions",
+                name: 'duplicated_regions_summary.tsv',
+                seed: [ 'assembly', 'regions', 'hidden_bp', 'assembly_bp', 'hidden_pct' ].join('\t'),
+                sort: true,
+                newLine: true
+            )
+        ch_multiqc_files = ch_multiqc_files.mix(ch_duplicates_summary)
     }
 
     //
@@ -381,6 +394,24 @@ workflow INSECTGENOMEANNOTATION {
     )
     emit:multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
+}
+
+/*
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    FUNCTIONS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+*/
+
+//
+// Number and length of the hidden copies of duplicated regions in an assembly, as a line of a table. The regions in the
+// BED file don't overlap
+//
+def duplicatesSummary(meta, bed, sizes) {
+    def regions = bed.readLines().findAll { line -> line.trim() }.collect { line -> line.tokenize('\t') }
+    def hidden_bp = regions.sum(0L) { fields -> fields[2].toLong() - fields[1].toLong() }
+    def assembly_bp = sizes.readLines().findAll { line -> line.trim() }.sum(0L) { line -> line.tokenize('\t')[1].toLong() }
+    def hidden_pct = assembly_bp ? String.format('%.2f', 100 * hidden_bp / assembly_bp) : '0.00'
+    return [ meta.id, regions.size(), hidden_bp, assembly_bp, hidden_pct ].join('\t')
 }
 
 /*
