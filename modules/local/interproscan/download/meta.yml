@@ -30,12 +30,12 @@ output:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - interproscan:
+      - interproscan-database:
           type: string
-          description: The name of the tool
-      - 'interproscan.sh --version | sed "1!d; s/.*version //"':
-          type: eval
-          description: The expression to obtain the version of the tool
+          description: The name of the database
+      - ${version}:
+          type: string
+          description: The version of the database
 authors:
   - "@chriswyatt1"
 maintainers:
@@ -45,9 +45,9 @@ topics:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - interproscan:
+      - interproscan-database:
           type: string
-          description: The name of the tool
-      - 'interproscan.sh --version | sed "1!d; s/.*version //"':
-          type: eval
-          description: The expression to obtain the version of the tool
+          description: The name of the database
+      - ${version}:
+          type: string
+          description: The version of the database

@@ -151,8 +151,42 @@ custom_data:
       no_function_genes:
         title: "None of these"
         format: "{:,.0f}"
+  go_summary:
+    section_name: "GO terms"
+    description: "Genes with a match in <a href='http://eggnog5.embl.de' target='_blank'>eggNOG</a>, and genes that get GO terms from it. Annotations supplied in the samplesheet are shown as 'supplied', and those made by the pipeline as 'predicted'."
+    file_format: "tsv"
+    plot_type: "table"
+    pconfig:
+      id: "go_summary_table"
+      title: "GO terms"
+      col1_header: "Annotation"
+    headers:
+      genes:
+        title: "Protein-coding genes"
+        format: "{:,.0f}"
+      eggnog_genes:
+        title: "In eggNOG"
+        format: "{:,.0f}"
+      eggnog_pct:
+        title: "% in eggNOG"
+        max: 100
+        min: 0
+        format: "{:,.1f}"
+      go_genes:
+        title: "With GO terms"
+        format: "{:,.0f}"
+      go_pct:
+        title: "% with GO terms"
+        max: 100
+        min: 0
+        format: "{:,.1f}"
+      go_terms:
+        title: "Different GO terms"
+        format: "{:,.0f}"
 
 sp:
+  go_summary:
+    fn: "go_summary.tsv"
   protein_functions:
     fn: "protein_functions.tsv"
   gene_structure:

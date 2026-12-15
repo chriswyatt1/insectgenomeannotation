@@ -1,0 +1,403 @@
+format-version: 1.2
+data-version: releases/2026-07-26
+ontology: go
+
+[Term]
+id: GO:0000381
+name: regulation of alternative mRNA splicing, via spliceosome
+namespace: biological_process
+
+[Term]
+id: GO:0000462
+name: maturation of SSU-rRNA from tricistronic rRNA transcript (SSU-rRNA, 5.8S rRNA, LSU-rRNA)
+namespace: biological_process
+alt_id: GO:1990041
+
+[Term]
+id: GO:0000463
+name: maturation of LSU-rRNA from tricistronic rRNA transcript (SSU-rRNA, 5.8S rRNA, LSU-rRNA)
+namespace: biological_process
+
+[Term]
+id: GO:0000466
+name: maturation of 5.8S rRNA from tricistronic rRNA transcript (SSU-rRNA, 5.8S rRNA, LSU-rRNA)
+namespace: biological_process
+
+[Term]
+id: GO:0002181
+name: cytoplasmic translation
+namespace: biological_process
+
+[Term]
+id: GO:0003723
+name: RNA binding
+namespace: molecular_function
+alt_id: GO:0000498
+alt_id: GO:0044822
+
+[Term]
+id: GO:0003724
+name: RNA helicase activity
+namespace: molecular_function
+alt_id: GO:0004004
+
+[Term]
+id: GO:0003729
+name: mRNA binding
+namespace: molecular_function
+alt_id: GO:0000499
+
+[Term]
+id: GO:0003730
+name: mRNA 3'-UTR binding
+namespace: molecular_function
+
+[Term]
+id: GO:0003735
+name: structural constituent of ribosome
+namespace: molecular_function
+alt_id: GO:0003736
+alt_id: GO:0003737
+alt_id: GO:0003738
+alt_id: GO:0003739
+alt_id: GO:0003740
+alt_id: GO:0003741
+alt_id: GO:0003742
+
+[Term]
+id: GO:0004122
+name: cystathionine beta-synthase activity
+namespace: molecular_function
+
+[Term]
+id: GO:0004198
+name: calcium-dependent cysteine-type endopeptidase activity
+namespace: molecular_function
+
+[Term]
+id: GO:0005524
+name: ATP binding
+namespace: molecular_function
+
+[Term]
+id: GO:0005634
+name: nucleus
+namespace: cellular_component
+
+[Term]
+id: GO:0005635
+name: nuclear envelope
+namespace: cellular_component
+alt_id: GO:0005636
+
+[Term]
+id: GO:0005654
+name: nucleoplasm
+namespace: cellular_component
+
+[Term]
+id: GO:0005680
+name: anaphase-promoting complex
+namespace: cellular_component
+
+[Term]
+id: GO:0005730
+name: nucleolus
+namespace: cellular_component
+
+[Term]
+id: GO:0005737
+name: cytoplasm
+namespace: cellular_component
+
+[Term]
+id: GO:0005783
+name: endoplasmic reticulum
+namespace: cellular_component
+
+[Term]
+id: GO:0005801
+name: cis-Golgi network
+namespace: cellular_component
+
+[Term]
+id: GO:0005802
+name: trans-Golgi network
+namespace: cellular_component
+
+[Term]
+id: GO:0005829
+name: cytosol
+namespace: cellular_component
+
+[Term]
+id: GO:0006508
+name: proteolysis
+namespace: biological_process
+
+[Term]
+id: GO:0006888
+name: endoplasmic reticulum to Golgi vesicle-mediated transport
+namespace: biological_process
+alt_id: GO:0048221
+
+[Term]
+id: GO:0007091
+name: metaphase/anaphase transition of mitotic cell cycle
+namespace: biological_process
+
+[Term]
+id: GO:0007155
+name: cell adhesion
+namespace: biological_process
+alt_id: GO:0098602
+
+[Term]
+id: GO:0007284
+name: spermatogonial cell division
+namespace: biological_process
+
+[Term]
+id: GO:0007346
+name: regulation of mitotic cell cycle
+namespace: biological_process
+
+[Term]
+id: GO:0007420
+name: brain development
+namespace: biological_process
+
+[Term]
+id: GO:0007438
+name: oenocyte development
+namespace: biological_process
+
+[Term]
+id: GO:0007475
+name: apposition of dorsal and ventral imaginal disc-derived wing surfaces
+namespace: biological_process
+
+[Term]
+id: GO:0007498
+name: mesoderm development
+namespace: biological_process
+
+[Term]
+id: GO:0007517
+name: muscle organ development
+namespace: biological_process
+
+[Term]
+id: GO:0007521
+name: muscle cell fate determination
+namespace: biological_process
+
+[Term]
+id: GO:0007525
+name: somatic muscle development
+namespace: biological_process
+
+[Term]
+id: GO:0008016
+name: regulation of heart contraction
+namespace: biological_process
+
+[Term]
+id: GO:0008078
+name: mesodermal cell migration
+namespace: biological_process
+
+[Term]
+id: GO:0008234
+name: cysteine-type peptidase activity
+namespace: molecular_function
+alt_id: GO:0004220
+
+[Term]
+id: GO:0008347
+name: glial cell migration
+namespace: biological_process
+alt_id: GO:0043359
+
+[Term]
+id: GO:0008366
+name: axon ensheathment
+namespace: biological_process
+alt_id: GO:0042553
+
+[Term]
+id: GO:0010629
+name: negative regulation of gene expression
+namespace: biological_process
+
+[Term]
+id: GO:0016477
+name: cell migration
+namespace: biological_process
+
+[Term]
+id: GO:0016567
+name: protein ubiquitination
+namespace: biological_process
+
+[Term]
+id: GO:0016887
+name: ATP hydrolysis activity
+namespace: molecular_function
+alt_id: GO:0004002
+alt_id: GO:0042623
+
+[Term]
+id: GO:0019344
+name: L-cysteine biosynthetic process
+namespace: biological_process
+
+[Term]
+id: GO:0019941
+name: modification-dependent protein catabolic process
+namespace: biological_process
+
+[Term]
+id: GO:0020037
+name: heme binding
+namespace: molecular_function
+
+[Term]
+id: GO:0022626
+name: cytosolic ribosome
+namespace: cellular_component
+alt_id: GO:0005830
+alt_id: GO:0009281
+alt_id: GO:0030871
+
+[Term]
+id: GO:0022627
+name: cytosolic small ribosomal subunit
+namespace: cellular_component
+alt_id: GO:0005843
+alt_id: GO:0009283
+alt_id: GO:0030499
+alt_id: GO:0030873
+
+[Term]
+id: GO:0030008
+name: TRAPP complex
+namespace: cellular_component
+
+[Term]
+id: GO:0030154
+name: cell differentiation
+namespace: biological_process
+
+[Term]
+id: GO:0030170
+name: pyridoxal phosphate binding
+namespace: molecular_function
+
+[Term]
+id: GO:0030687
+name: preribosome, large subunit precursor
+namespace: cellular_component
+
+[Term]
+id: GO:0030718
+name: germ-line stem cell population maintenance
+namespace: biological_process
+
+[Term]
+id: GO:0031145
+name: anaphase-promoting complex-dependent catabolic process
+namespace: biological_process
+alt_id: GO:0008054
+
+[Term]
+id: GO:0031386
+name: protein tag activity
+namespace: molecular_function
+
+[Term]
+id: GO:0031915
+name: positive regulation of synaptic plasticity
+namespace: biological_process
+
+[Term]
+id: GO:0032040
+name: small-subunit processome
+namespace: cellular_component
+
+[Term]
+id: GO:0042274
+name: ribosomal small subunit biogenesis
+namespace: biological_process
+
+[Term]
+id: GO:0042802
+name: identical protein binding
+namespace: molecular_function
+
+[Term]
+id: GO:0045214
+name: sarcomere organization
+namespace: biological_process
+alt_id: GO:0006938
+
+[Term]
+id: GO:0045773
+name: positive regulation of axon extension
+namespace: biological_process
+
+[Term]
+id: GO:0045995
+name: regulation of embryonic development
+namespace: biological_process
+
+[Term]
+id: GO:0046832
+name: negative regulation of RNA export from nucleus
+namespace: biological_process
+
+[Term]
+id: GO:0048024
+name: regulation of mRNA splicing, via spliceosome
+namespace: biological_process
+alt_id: GO:0035055
+
+[Term]
+id: GO:0048027
+name: mRNA 5'-UTR binding
+namespace: molecular_function
+
+[Term]
+id: GO:0050775
+name: positive regulation of dendrite morphogenesis
+namespace: biological_process
+
+[Term]
+id: GO:0051445
+name: regulation of meiotic cell cycle
+namespace: biological_process
+
+[Term]
+id: GO:0070936
+name: protein K48-linked ubiquitination
+namespace: biological_process
+
+[Term]
+id: GO:0070979
+name: protein K11-linked ubiquitination
+namespace: biological_process
+
+[Term]
+id: GO:0090129
+name: positive regulation of synapse maturation
+namespace: biological_process
+
+[Term]
+id: GO:0141198
+name: protein branched polyubiquitination
+namespace: biological_process
+
+[Term]
+id: GO:1990417
+name: snoRNA release from pre-rRNA
+namespace: biological_process

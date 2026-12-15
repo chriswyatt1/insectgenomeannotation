@@ -1,0 +1,116 @@
+{
+    "GO terms": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_terms.tsv:md5,8edce30563b4fb8d49a759526001c574"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,b1ade1e50f28f9c041149a0bf57a9009"
+                    ]
+                ],
+                "2": [
+                    [
+                        "GOSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,b1ade1e50f28f9c041149a0bf57a9009"
+                    ]
+                ],
+                "terms": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_terms.tsv:md5,8edce30563b4fb8d49a759526001c574"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "GOSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T17:12:34.773326",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "GO terms - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_terms.tsv:md5,4da9af0b151ccd0dd166555836a49587"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,f284c318256fafc2912b4c6808a9b363"
+                    ]
+                ],
+                "2": [
+                    [
+                        "GOSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,f284c318256fafc2912b4c6808a9b363"
+                    ]
+                ],
+                "terms": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_terms.tsv:md5,4da9af0b151ccd0dd166555836a49587"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "GOSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T17:13:05.946521",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

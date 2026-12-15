@@ -29,6 +29,9 @@
                 "DUPLICATEDREGIONS": {
                     "python": "3.9.5"
                 },
+                "EGGNOGMAPPER": {
+                    "eggnog-mapper": "2.1.15"
+                },
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
@@ -40,6 +43,9 @@
                     "r_base": "4.3.3"
                 },
                 "GENESTRUCTURE": {
+                    "python": "3.9.5"
+                },
+                "GOSUMMARY": {
                     "python": "3.9.5"
                 },
                 "GUNZIP_FASTA": {
@@ -201,6 +207,10 @@
                 "genome/apis_mellifera.fna.sizes",
                 "genome/bombus_terrestris.fna.fai",
                 "genome/bombus_terrestris.fna.sizes",
+                "go_terms",
+                "go_terms/apis_mellifera.supplied.emapper.annotations",
+                "go_terms/apis_mellifera.supplied.emapper.seed_orthologs",
+                "go_terms/go_terms.tsv",
                 "input_annotation",
                 "input_annotation/apis_mellifera.longest.gff",
                 "input_annotation/apis_mellifera.proteins.fasta",
@@ -231,6 +241,7 @@
                 "multiqc/multiqc_data/multiqc_fastqc.txt",
                 "multiqc/multiqc_data/multiqc_gene_structure_table.txt",
                 "multiqc/multiqc_data/multiqc_general_stats.txt",
+                "multiqc/multiqc_data/multiqc_go_summary_table.txt",
                 "multiqc/multiqc_data/multiqc_quast.txt",
                 "multiqc/multiqc_data/multiqc_repeats_summary_plot.txt",
                 "multiqc/multiqc_data/multiqc_rnaseq_libraries_table.txt",
@@ -261,6 +272,7 @@
                 "multiqc/multiqc_plots/pdf/fastqc_sequence_duplication_levels_plot.pdf",
                 "multiqc/multiqc_plots/pdf/fastqc_top_overrepresented_sequences_table.pdf",
                 "multiqc/multiqc_plots/pdf/gene_structure_table.pdf",
+                "multiqc/multiqc_plots/pdf/go_summary_table.pdf",
                 "multiqc/multiqc_plots/pdf/quast_num_contigs-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/quast_num_contigs-pct.pdf",
                 "multiqc/multiqc_plots/pdf/quast_table.pdf",
@@ -287,6 +299,7 @@
                 "multiqc/multiqc_plots/png/fastqc_sequence_duplication_levels_plot.png",
                 "multiqc/multiqc_plots/png/fastqc_top_overrepresented_sequences_table.png",
                 "multiqc/multiqc_plots/png/gene_structure_table.png",
+                "multiqc/multiqc_plots/png/go_summary_table.png",
                 "multiqc/multiqc_plots/png/quast_num_contigs-cnt.png",
                 "multiqc/multiqc_plots/png/quast_num_contigs-pct.png",
                 "multiqc/multiqc_plots/png/quast_table.png",
@@ -313,6 +326,7 @@
                 "multiqc/multiqc_plots/svg/fastqc_sequence_duplication_levels_plot.svg",
                 "multiqc/multiqc_plots/svg/fastqc_top_overrepresented_sequences_table.svg",
                 "multiqc/multiqc_plots/svg/gene_structure_table.svg",
+                "multiqc/multiqc_plots/svg/go_summary_table.svg",
                 "multiqc/multiqc_plots/svg/quast_num_contigs-cnt.svg",
                 "multiqc/multiqc_plots/svg/quast_num_contigs-pct.svg",
                 "multiqc/multiqc_plots/svg/quast_table.svg",
@@ -405,6 +419,7 @@
                 "apis_mellifera.fna.sizes:md5,c95bff5e6d594de24109408bd62acb49",
                 "bombus_terrestris.fna.fai:md5,e358001c703776a4219047b913f55b96",
                 "bombus_terrestris.fna.sizes:md5,bb2d0967cd847377ea71a4cdf0f30a66",
+                "go_terms.tsv:md5,eb23f67b66b4a8fa99a59c99b06fe17b",
                 "apis_mellifera.longest.gff:md5,466d1b9fbf3e97e9b68ac1a03d802d87",
                 "apis_mellifera.proteins.fasta:md5,efc52ab14b33580ba8d23e5afae4b22e",
                 "apis_mellifera.proteins_without_tes.fasta:md5,9f0b915f533842cd257d4e1f68894bae",
@@ -427,6 +442,7 @@
                 "multiqc_fastqc.txt:md5,b2f71dce3a491a9787722b0bf563dda8",
                 "multiqc_gene_structure_table.txt:md5,d591395164ae9024f7229581df260822",
                 "multiqc_general_stats.txt:md5,35e2ae5a4311588eb55487a48617c122",
+                "multiqc_go_summary_table.txt:md5,b747fff43042f8467765df3282a479de",
                 "multiqc_quast.txt:md5,957011769ed4608937c6429826080e33",
                 "multiqc_repeats_summary_plot.txt:md5,2c48a25e7c6125fad51b9da78ca0c2b9",
                 "multiqc_rnaseq_libraries_table.txt:md5,2b619a9a5db25a5203f7dc0d1d6e5132",
@@ -464,7 +480,7 @@
                 "rnaseq_libraries.tsv:md5,15a93baeffeac58f3c76f0e0eb2e79f7"
             ]
         ],
-        "timestamp": "2026-12-12T16:27:28.598366",
+        "timestamp": "2026-12-14T17:25:13.7495",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

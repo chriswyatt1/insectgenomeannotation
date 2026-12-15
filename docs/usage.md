@@ -161,7 +161,7 @@ The results are added to the annotation, in a separate file. Every transcript is
 
 ### Databases
 
-By default, the pipeline downloads the databases in every run. If you run it more than once, download them yourself.
+By default, the pipeline downloads the databases in every run. If you run it more than once, download them yourself, or [keep the ones that it downloads](#keeping-downloaded-databases).
 
 **Swiss-Prot** is small (90 MB), but changes about every eight weeks. Keep a copy to use the same release for every run:
 
@@ -185,6 +185,56 @@ nextflow run chriswyatt1/insectgenomeannotation --interproscan_db interproscan-5
 ### Speed
 
 InterProScan is slow and only uses one CPU, so the pipeline runs it on batches of 1,000 proteins at the same time. Change the size with `--interproscan_batch_size`. To search fewer databases, list them with `--interproscan_applications`, such as `--interproscan_applications Pfam,PANTHER`.
+
+## GO terms
+
+[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) finds the closest match of each protein in [eggNOG](http://eggnog5.embl.de), and takes the GO terms and other functions of its orthologs. By default, it doesn't use GO terms that are only electronic annotations.
+
+This runs on the protein of the longest transcript of each gene, for both kinds of annotation:
+
+- **Supplied annotations**, without the proteins that come from transposable elements. These need the checks on supplied annotations, so there are no GO terms with `--skip_input_gff_qc`.
+- **Predicted genes**, after removing those in duplicated regions. These need the checks on predicted genes, so there are no GO terms with `--skip_annotation_qc`.
+
+Both go through the same steps, so you can compare them. Turn this off with `--skip_eggnog`.
+
+The pipeline also counts the genes that have each GO term. The names of the terms come from the current release of the [Gene Ontology](https://geneontology.org), or from your own copy with `--go_obo`. Turn this off with `--skip_go_summary`.
+
+### Database
+
+The database is a download of 12 GB, which unpacks to about 48 GB. By default, the pipeline downloads it in every run. If you run it more than once, [keep the one that it downloads](#keeping-downloaded-databases), or download it yourself:
+
+```bash
+mkdir eggnog_5.0.2
+cd eggnog_5.0.2
+for file in eggnog_proteins.dmnd.gz eggnog.taxa.tar.gz eggnog.db.gz; do
+    wget --continue https://eggnog5.embl.de/download/emapperdb-5.0.2/$file
+done
+gunzip eggnog_proteins.dmnd.gz eggnog.db.gz
+tar -xzf eggnog.taxa.tar.gz
+cd ..
+nextflow run chriswyatt1/insectgenomeannotation --eggnog_db eggnog_5.0.2 ...
+```
+
+You can also use a copy that you already have for eggNOG-mapper 2. Data for eggNOG-mapper 3 doesn't work with this pipeline.
+
+### Memory
+
+If a task has more than 40 GB of memory, eggNOG-mapper loads the whole database into it, which is much faster. This is what happens with the default settings, which ask for 72 GB. With less memory, it reads the database from the disk instead.
+
+## Keeping downloaded databases
+
+The InterProScan and eggNOG databases are large. Instead of downloading them yourself, you can let the pipeline download them once and keep them for later runs. Save this as `databases.config`, with a folder of your choice, and add `-c databases.config` to every run:
+
+```groovy
+process {
+    withName: 'INTERPROSCAN_DOWNLOAD' {
+        storeDir = '/path/to/databases/interproscan_5.59-91.0'
+    }
+    withName: 'EGGNOG_DOWNLOAD' {
+        storeDir = '/path/to/databases/eggnog_5.0.2'
+    }
+}
+```
 
 ## Two versions of some steps
 

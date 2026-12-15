@@ -23,6 +23,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Gene prediction](#gene-prediction) - Genes predicted by BRAKER3
 - [Final annotation](#final-annotation) - The annotation to use, and checks on it
 - [Protein functions](#protein-functions) - Similar proteins, domains and GO terms
+- [GO terms](#go-terms) - GO terms from eggNOG, for supplied and predicted genes
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -225,6 +226,34 @@ Each transcript in the GFF file gets the gene name (`Name`), description (`produ
 A similar protein often has a similar function, but not always. Treat these as predictions, especially for matches with a low identity. The species of the best match is in `os`.
 
 The report shows how many genes have a match. Turn this off with `--skip_swissprot` and `--skip_interproscan`.
+
+### GO terms
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `go_terms/`
+  - `go_terms.tsv`: Number of genes that have each GO term, for every annotation.
+  - `*.emapper.annotations`: GO terms and other functions of each protein, as a [table from eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2.1.5-to-v2.1.13#output-files).
+  - `*.emapper.seed_orthologs`: The closest match of each protein in eggNOG.
+
+</details>
+
+[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) finds GO terms from the orthologs of each protein. File names have `supplied` for annotations from the samplesheet, and `predicted` for those made by the pipeline.
+
+`go_terms.tsv` has these columns:
+
+| Column       | Description                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| `annotation` | Name of the sample, followed by `supplied` or `predicted`.                                               |
+| `go_id`      | GO term, as it is in eggNOG.                                                                             |
+| `name`       | Name of the term in the current Gene Ontology. Empty if the term isn't there any more.                   |
+| `namespace`  | `biological_process`, `molecular_function` or `cellular_component`.                                      |
+| `genes`      | Number of genes that have this term. Each gene counts once, using the protein of its longest transcript. |
+
+eggNOG also lists the more general terms above each GO term, so the terms with the most genes are usually very general.
+
+These GO terms are not added to the annotation file. The ones in `*.annotation.functions.gff` come from [InterProScan](#protein-functions), and can be different.
 
 ### MultiQC
 

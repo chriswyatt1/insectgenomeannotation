@@ -1,0 +1,103 @@
+nextflow_workflow {
+
+    name "Test Subworkflow GO_TERMS"
+    script "../main.nf"
+    workflow "GO_TERMS"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "go_terms"
+
+    // The small database has eight proteins that match genes in the test region. The GO terms of one of them are only
+    // electronic annotations, which eggNOG-mapper doesn't use by default
+    test("small database") {
+
+        setup {
+            run("GUNZIP") {
+                script "../../../../modules/nf-core/gunzip/main.nf"
+                process {
+                    """
+                    input[0] = [ [ id:'apis_mellifera' ], file("${projectDir}/tests/testdata/proteins.fasta.gz", checkIfExists: true) ]
+                    """
+                }
+            }
+        }
+
+        when {
+            workflow {
+                """
+                input[0] = GUNZIP.out.gunzip
+                input[1] = file("${projectDir}/tests/testdata/eggnog", checkIfExists: true)
+                input[2] = false
+                input[3] = file("${projectDir}/tests/testdata/go.obo", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def annotations = path(workflow.out.annotations[0][1]).readLines().findAll { line -> !line.startsWith('#') }
+            assert workflow.success
+            assertAll(
+                { assert annotations.size() == 8 },
+                { assert annotations.any { line -> line.contains('7460.Q2V0C9') && line.contains('GO:0004122') } },
+                { assert path(workflow.out.summary[0][1]).readLines()[1].startsWith("apis_mellifera\t17\t8\t47.06\t7\t41.18\t") },
+                // Every term has a name
+                { assert path(workflow.out.terms[0][1]).readLines().every { line -> line.split('\t').every { value -> value } } },
+                { assert snapshot(annotations, workflow.out.terms, workflow.out.summary).match() }
+            )
+        }
+    }
+
+    test("two annotations, with a download - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'one.supplied' ], file("${projectDir}/tests/testdata/proteins.fasta.gz", checkIfExists: true) ],
+                    [ [ id:'one.predicted' ], file("${projectDir}/tests/testdata/proteins.fasta.gz", checkIfExists: true) ]
+                )
+                input[1] = null
+                input[2] = false
+                input[3] = file("${projectDir}/tests/testdata/go.obo", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                { assert workflow.trace.succeeded().count { task -> task.name.contains('EGGNOG_DOWNLOAD') } == 1 },
+                { assert workflow.out.annotations.collect { meta, _table -> meta.id }.sort() == [ 'one.predicted', 'one.supplied' ] },
+                { assert workflow.out.summary.size() == 2 }
+            )
+        }
+    }
+
+    test("no summary, and nothing to annotate - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = null
+                input[2] = true
+                input[3] = []
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                // Nothing is downloaded if there are no proteins
+                { assert workflow.trace.tasks().size() == 0 },
+                { assert workflow.out.summary.size() == 0 }
+            )
+        }
+    }
+}

@@ -16,6 +16,7 @@ include { RNASEQ_EVIDENCE                } from '../subworkflows/local/rnaseq_ev
 include { GENE_PREDICTION                } from '../subworkflows/local/gene_prediction'
 include { FINAL_ANNOTATION               } from '../subworkflows/local/final_annotation'
 include { PROTEIN_FUNCTIONS              } from '../subworkflows/local/protein_functions'
+include { GO_TERMS                       } from '../subworkflows/local/go_terms'
 include { BUSCO_DOWNLOAD                 } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                        } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap               } from 'plugin/nf-schema'
@@ -61,6 +62,10 @@ workflow INSECTGENOMEANNOTATION {
     skip_interproscan
     interproscan_db
     interproscan_batch_size
+    skip_eggnog
+    eggnog_db
+    skip_go_summary
+    go_obo
     compat_mode
     multiqc_config
     multiqc_logo
@@ -73,6 +78,7 @@ workflow INSECTGENOMEANNOTATION {
     def ch_multiqc_files = channel.empty()
     def ch_gene_structure = channel.empty()
     def ch_duplicates = channel.empty()
+    def ch_go_proteins = channel.empty()
 
     //
     // SUBWORKFLOW: Uncompress and index the genomes
@@ -91,7 +97,7 @@ workflow INSECTGENOMEANNOTATION {
             ch_busco_db = channel.value(file(busco_db, checkIfExists: true))
         } else {
             BUSCO_DOWNLOAD ( busco_lineage )
-            ch_busco_db = BUSCO_DOWNLOAD.out.download_dir.first()
+            ch_busco_db = BUSCO_DOWNLOAD.out.download_dir
         }
     }
 
@@ -155,6 +161,7 @@ workflow INSECTGENOMEANNOTATION {
     // SUBWORKFLOW: Find and soft-mask repeats in the assemblies
     //
     def ch_genome_for_genes = PREPARE_GENOME.out.fasta
+    def ch_supplied_proteins = skip_input_gff_qc ? channel.empty() : ANNOTATION_QC.out.proteins
     if (!skip_repeats) {
         REPEATS (
             PREPARE_GENOME.out.fasta,
@@ -179,8 +186,13 @@ workflow INSECTGENOMEANNOTATION {
                 skip_busco
             )
             ch_multiqc_files = ch_multiqc_files.mix(TE_PROTEINS.out.multiqc_files)
+            ch_supplied_proteins = TE_PROTEINS.out.proteins
         }
     }
+
+    ch_go_proteins = ch_go_proteins.mix(
+        ch_supplied_proteins.map { meta, fasta -> [ [ id: "${meta.id}.supplied" ], fasta ] }
+    )
 
     //
     // RNA-seq reads, unless only proteins are used as evidence
@@ -256,6 +268,9 @@ workflow INSECTGENOMEANNOTATION {
             )
             ch_multiqc_files = ch_multiqc_files.mix(PREDICTION_QC.out.multiqc_files)
             ch_gene_structure = ch_gene_structure.mix(PREDICTION_QC.out.structure)
+            ch_go_proteins = ch_go_proteins.mix(
+                PREDICTION_QC.out.proteins.map { meta, fasta -> [ [ id: "${meta.id}.predicted" ], fasta ] }
+            )
         }
 
         //
@@ -277,6 +292,29 @@ workflow INSECTGENOMEANNOTATION {
                     .collectFile(name: 'protein_functions.tsv', keepHeader: true, sort: { tsv -> tsv.name })
             )
         }
+    }
+
+    //
+    // SUBWORKFLOW: Find the GO terms of the supplied and predicted proteins in the same way, so that they can be compared
+    //
+    if (!skip_eggnog) {
+        GO_TERMS (
+            ch_go_proteins,
+            eggnog_db ? file(eggnog_db, checkIfExists: true) : null,
+            skip_go_summary,
+            skip_go_summary ? [] : file(go_obo, checkIfExists: true)
+        )
+
+        // One table with the GO terms of every annotation
+        GO_TERMS.out.terms
+            .map { _meta, tsv -> tsv }
+            .collectFile(storeDir: "${outdir}/go_terms", name: 'go_terms.tsv', keepHeader: true, sort: { tsv -> tsv.name })
+
+        ch_multiqc_files = ch_multiqc_files.mix(
+            GO_TERMS.out.summary
+                .map { _meta, tsv -> tsv }
+                .collectFile(name: 'go_summary.tsv', keepHeader: true, sort: { tsv -> tsv.name })
+        )
     }
 
     // Single-exon and overlapping genes of every annotation, for the MultiQC report
