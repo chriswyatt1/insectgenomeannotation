@@ -28,6 +28,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 ### `Fixed`
 
 - [#8](https://github.com/chriswyatt1/insectgenomeannotation/pull/8) Credit the annotation method to Alex-cdea, and say that the pipeline is in development
+- [#12](https://github.com/chriswyatt1/insectgenomeannotation/pull/12) Try the BUSCO lineage download again if it fails, and run all tests when `conf/modules.config`, `conf/base.config` or the RNA-seq samplesheet schema changes
 
 ### `Dependencies`
 
