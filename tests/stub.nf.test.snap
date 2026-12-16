@@ -178,6 +178,7 @@
                 "duplicated_regions/apis_mellifera.duplicated_regions.tsv",
                 "duplicated_regions/bombus_terrestris.duplicated_regions.bed",
                 "duplicated_regions/bombus_terrestris.duplicated_regions.tsv",
+                "duplicated_regions/duplicated_regions_summary.tsv",
                 "genome",
                 "genome/apis_mellifera.fna.fai",
                 "genome/apis_mellifera.fna.sizes",
@@ -283,7 +284,7 @@
                 "rnaseq/rnaseq_libraries.tsv"
             ]
         ],
-        "timestamp": "2026-12-14T17:21:54.15228",
+        "timestamp": "2026-12-15T08:05:00.01349",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

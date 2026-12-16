@@ -22,6 +22,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#4](https://github.com/chriswyatt1/insectgenomeannotation/pull/4) Remove predicted genes in duplicated regions, and check the final annotation
 - [#7](https://github.com/chriswyatt1/insectgenomeannotation/pull/7) Find the functions of predicted proteins with Swiss-Prot and InterProScan, and add them to the annotation
 - [#9](https://github.com/chriswyatt1/insectgenomeannotation/pull/9) Find the GO terms of supplied and predicted proteins with eggNOG-mapper, and count them
+- [#10](https://github.com/chriswyatt1/insectgenomeannotation/pull/10) Order the MultiQC report by pipeline step, add a table of duplicated regions, and list the tools that ran with their references in the methods text
 
 ### `Fixed`
 
