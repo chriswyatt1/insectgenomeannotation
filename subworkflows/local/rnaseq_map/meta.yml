@@ -41,6 +41,12 @@ output:
         Number of mapped reads
         Structure: [ val(meta), path(flagstat) ]
       pattern: "*.flagstat"
+  - summary:
+      type: file
+      description: |
+        HISAT2 summary, with the number of reads that map to one place and to more than one
+        Structure: [ val(meta), path(log) ]
+      pattern: "*.summary.log"
   - multiqc_files:
       type: file
       description: |

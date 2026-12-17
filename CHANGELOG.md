@@ -24,6 +24,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#9](https://github.com/chriswyatt1/insectgenomeannotation/pull/9) Find the GO terms of supplied and predicted proteins with eggNOG-mapper, and count them
 - [#10](https://github.com/chriswyatt1/insectgenomeannotation/pull/10) Order the MultiQC report by pipeline step, add a table of duplicated regions, and list the tools that ran with their references in the methods text
 - [#11](https://github.com/chriswyatt1/insectgenomeannotation/pull/11) Add a workflow figure and a list of the steps to the README
+- [#14](https://github.com/chriswyatt1/insectgenomeannotation/pull/14) Count the RNA-seq reads that map to one place only, to decide whether a public run has enough reads, and show them in the report
 
 ### `Fixed`
 

@@ -54,6 +54,10 @@ nextflow_workflow {
                 // 4,000 pairs were simulated from this genome. The user's own libraries don't need 'min_mapped_reads'
                 { assert libraries['apis_mellifera.paired'].reads > 7800 },
                 { assert libraries['apis_mellifera.single'].reads > 3900 },
+                // Almost all of them map to one place only
+                { assert libraries['apis_mellifera.paired'].unique_reads > 7800 },
+                { assert libraries['apis_mellifera.paired'].unique_reads <= libraries['apis_mellifera.paired'].reads },
+                { assert libraries['apis_mellifera.single'].unique_reads > 3900 },
                 { assert libraries['apis_mellifera.paired'].used && libraries['apis_mellifera.single'].used },
                 // Both libraries are grouped for their genome. The reads from the wrong species don't map, so that library isn't used
                 { assert libraries['bombus_terrestris.wrong_species'].reads < 100 },

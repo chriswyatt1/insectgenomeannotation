@@ -190,6 +190,7 @@
                     "default": 5000000,
                     "minimum": 0,
                     "description": "Number of reads that an RNA-seq library needs. Public runs with fewer reads are not chosen.",
+                    "help_text": "Public runs with fewer reads are not chosen. After mapping, a public run needs this many reads that map to one place only, or it isn't used for gene prediction.",
                     "fa_icon": "fas fa-filter"
                 }
             }

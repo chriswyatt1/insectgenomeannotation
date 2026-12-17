@@ -241,11 +241,11 @@ workflow INSECTGENOMEANNOTATION {
 
         // List the libraries with their number of mapped reads, for the user and for the MultiQC report
         def ch_rnaseq_libraries = RNASEQ_EVIDENCE.out.libraries
-            .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.used ? 'yes' : 'no' ].join('\t') }
+            .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.unique_reads, library.used ? 'yes' : 'no' ].join('\t') }
             .collectFile(
                 storeDir: "${outdir}/rnaseq",
                 name: 'rnaseq_libraries.tsv',
-                seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'used' ].join('\t'),
+                seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'unique_reads', 'used' ].join('\t'),
                 sort: true,
                 newLine: true
             )

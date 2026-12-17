@@ -33,7 +33,7 @@ input:
   - val_min_reads:
       type: integer
       description: |
-        Number of mapped reads that a public run needs
+        Number of uniquely mapped reads that a public run needs
   - val_compat_mode:
       type: string
       description: |
@@ -48,7 +48,7 @@ output:
   - libraries:
       type: map
       description: |
-        Number of mapped reads of each library, and whether it is used
+        Number of mapped and uniquely mapped reads of each library, and whether it is used
         Structure: [ val(meta), val(library) ]
   - multiqc_files:
       type: file
