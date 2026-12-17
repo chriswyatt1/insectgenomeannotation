@@ -32,4 +32,6 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 
 ### `Dependencies`
 
+- [#13](https://github.com/chriswyatt1/insectgenomeannotation/pull/13) Update the nf-core MultiQC module and the `utils_nfcore_pipeline` and `utils_nextflow_pipeline` subworkflows
+
 ### `Deprecated`
