@@ -161,7 +161,7 @@ Turn the whole step off with `--skip_repeats`.
 <summary>Output files</summary>
 
 - `rnaseq/`
-  - `*.public_runs.tsv`: Public RNA-seq runs chosen for each genome, best first. `role` is `annotation` for the first choices, or `reserve`.
+  - `*.public_runs.tsv`: Public RNA-seq runs chosen for each genome, best first. `role` is `annotation` for the first choices, or `reserve`, and `round` is the round of reserve runs (0 for the first choices).
   - `rnaseq_libraries.tsv`: Number of mapped reads of each library, how many of them map to one place only, and whether the library is used.
   - `fastqc/`: Quality of the trimmed reads.
   - `hisat2/`: Alignment summaries. The alignments themselves are not saved, as they are very large.

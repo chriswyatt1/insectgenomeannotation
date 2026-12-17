@@ -105,7 +105,7 @@ Each row is one library, and a genome can have any number of them. The pipeline 
 
 For genomes that are not in `--rnaseq_input`, the pipeline looks for public RNA-seq runs in the NCBI Sequence Read Archive. This needs the `species` column in the main samplesheet. If there are none for the species, it uses other species in the same genus.
 
-It chooses Illumina and other short-read RNA-seq runs with at least 5 million reads (`--min_mapped_reads`). Paired-end runs come first, then those with the longest reads. It uses the best three (`--sra_runs`), and keeps the next seven in reserve (`--sra_reserve_runs`).
+It chooses Illumina and other short-read RNA-seq runs with at least 5 million reads (`--min_mapped_reads`). Paired-end runs come first, then those with the longest reads. It uses the best three (`--sra_runs`), and keeps up to five rounds (`--sra_reserve_rounds`) of the next seven runs (`--sra_reserve_runs`) in reserve.
 
 - To add public runs to your own reads, use `--add_public_rnaseq`.
 - To turn off the search, use `--skip_sra_search`.
@@ -114,7 +114,7 @@ It chooses Illumina and other short-read RNA-seq runs with at least 5 million re
 
 Reads are trimmed with Trimmomatic and mapped to their genome with HISAT2.
 
-- **Public runs** need at least 5 million reads that map to one place only (`--min_mapped_reads`). Reads that map to several places, such as those from repeats, don't count. If fewer than three runs (`--sra_runs`) have enough, the pipeline also downloads the reserve runs.
+- **Public runs** need at least 5 million reads that map to one place only (`--min_mapped_reads`). Reads that map to several places, such as those from repeats, don't count. If fewer than three runs (`--sra_runs`) have enough, the pipeline also downloads the next round of reserve runs, and repeats this until there are enough or the rounds run out.
 - **Your own libraries** are always used, unless none of their reads map to one place. Check the number of mapped reads in the report.
 
 A public run that can't be downloaded doesn't stop the pipeline.
@@ -240,14 +240,14 @@ process {
 
 This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that were written for a manuscript. Some steps have two versions. To compare your results with the original scripts, use `--compat_mode original`.
 
-| Step                             | `standard` (default)                                                                                       | `original`                                                                                                |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Duplicated regions               | Keeps the copy on the longer sequence.                                                                     | Takes every second alignment, and keeps the first region in it.                                           |
-| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked.       | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline.              |
-| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                                   | Removes sequences where about half of the letters or more are A, C, G or T.                               |
-| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                          | Uses any type of library, in the order that the scripts sort them.                                        |
-| RNA-seq libraries with few reads | Public runs need `--min_mapped_reads` uniquely mapped reads. Reserve runs are used if too few have enough. | Uses every library that was mapped. Reserve runs are used if there are fewer than `--sra_runs` libraries. |
-| Strand of the RNA-seq reads      | Treats libraries as unstranded.                                                                            | Treats libraries as stranded (`RF`).                                                                      |
+| Step                             | `standard` (default)                                                                                                    | `original`                                                                                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Duplicated regions               | Keeps the copy on the longer sequence.                                                                                  | Takes every second alignment, and keeps the first region in it.                                                       |
+| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked.                    | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline.                          |
+| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                                                | Removes sequences where about half of the letters or more are A, C, G or T.                                           |
+| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                                       | Uses any type of library, in the order that the scripts sort them.                                                    |
+| RNA-seq libraries with few reads | Public runs need `--min_mapped_reads` uniquely mapped reads. Rounds of reserve runs are used while too few have enough. | Uses every library that was mapped. One round of reserve runs is used if there are fewer than `--sra_runs` libraries. |
+| Strand of the RNA-seq reads      | Treats libraries as unstranded.                                                                                         | Treats libraries as stranded (`RF`).                                                                                  |
 
 ## Running the pipeline
 

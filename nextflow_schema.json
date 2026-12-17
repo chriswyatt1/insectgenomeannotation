@@ -182,8 +182,17 @@
                     "type": "integer",
                     "default": 7,
                     "minimum": 0,
-                    "description": "Number of public RNA-seq runs to keep in reserve for each genome, in case too few of the first ones are good enough.",
+                    "description": "Number of public RNA-seq runs in each round of reserve runs, in case too few of the first ones are good enough.",
                     "fa_icon": "fas fa-hashtag"
+                },
+                "sra_reserve_rounds": {
+                    "type": "integer",
+                    "default": 5,
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Number of rounds of reserve runs to try for each genome.",
+                    "help_text": "If fewer than `--sra_runs` public runs have enough reads, the pipeline maps the next `--sra_reserve_runs` runs, and repeats this up to this many times. With `--compat_mode original`, there is only one round.",
+                    "fa_icon": "fas fa-redo"
                 },
                 "min_mapped_reads": {
                     "type": "integer",

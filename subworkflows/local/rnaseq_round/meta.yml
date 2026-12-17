@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "rnaseq_round"
+description: Download, trim and map one round of RNA-seq libraries, and decide which ones are good enough to use
+keywords:
+  - rna-seq
+  - alignment
+  - annotation
+components:
+  - fastq_download_prefetch_fasterqdump_sratools
+  - trimmomatic
+  - fastqc
+  - fastq_align_hisat2
+input:
+  - ch_fastq:
+      type: file
+      description: |
+        The user's own reads, which are always mapped
+        Structure: [ val(meta), [ path(reads) ] ]
+      pattern: "*.{fastq,fq}.gz"
+  - ch_runs:
+      type: string
+      description: |
+        Accessions of the runs in this round. The user's own runs are always mapped
+        Structure: [ val(meta), val(accession) ]
+  - ch_good:
+      type: integer
+      description: |
+        Number of good libraries of each genome from earlier rounds. Empty for the first round
+        Structure: [ val(genome), val(count) ]
+  - ch_index:
+      type: directory
+      description: |
+        HISAT2 index of each genome
+        Structure: [ val(genome), path(index) ]
+  - val_runs:
+      type: integer
+      description: |
+        Only map public runs for genomes with fewer good libraries than this
+  - val_min_reads:
+      type: integer
+      description: |
+        Number of uniquely mapped reads that a public run needs
+  - val_compat_mode:
+      type: string
+      description: |
+        'standard', or 'original' to do the same as the original scripts
+output:
+  - libraries:
+      type: file
+      description: |
+        Alignments of each library, with its number of mapped and uniquely mapped reads, and whether it is used
+        Structure: [ val(meta), path(bam), val(library) ]
+      pattern: "*.bam"
+  - good:
+      type: integer
+      description: |
+        Number of good libraries of each genome so far. Only genomes with good libraries
+        Structure: [ val(genome), val(count) ]
+  - multiqc_files:
+      type: file
+      description: |
+        Files to include in the MultiQC report
+        Structure: path(file)
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

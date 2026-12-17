@@ -37,8 +37,9 @@ nextflow_workflow {
                 input[3] = false
                 input[4] = 3
                 input[5] = 7
-                input[6] = 5000000
-                input[7] = 'standard'
+                input[6] = 5
+                input[7] = 5000000
+                input[8] = 'standard'
                 """
             }
         }
@@ -55,7 +56,9 @@ nextflow_workflow {
                     [ 'no_reads', 'SRR0000001', 'annotation', false ],
                     [ 'no_reads', 'SRR0000002', 'reserve', true ],
                     [ 'own_accession', 'SRR0000001', 'annotation', false ]
-                ] }
+                ] },
+                // Annotation runs are round 0, and the stub's reserve run is in round 1
+                { assert workflow.out.runs.collect { meta, _accession -> "${meta.role} ${meta.round}" as String }.unique().sort() == [ 'annotation 0', 'reserve 1' ] }
             )
         }
     }
@@ -86,8 +89,9 @@ nextflow_workflow {
                 input[3] = true
                 input[4] = 3
                 input[5] = 7
-                input[6] = 5000000
-                input[7] = 'standard'
+                input[6] = 5
+                input[7] = 5000000
+                input[8] = 'standard'
                 """
             }
         }
@@ -135,8 +139,9 @@ nextflow_workflow {
                 input[3] = false
                 input[4] = 3
                 input[5] = 7
-                input[6] = 5000000
-                input[7] = 'standard'
+                input[6] = 5
+                input[7] = 5000000
+                input[8] = 'standard'
                 """
             }
         }
@@ -169,8 +174,9 @@ nextflow_workflow {
                 input[3] = false
                 input[4] = 3
                 input[5] = 7
-                input[6] = 5000000
-                input[7] = 'standard'
+                input[6] = 5
+                input[7] = 5000000
+                input[8] = 'standard'
                 """
             }
         }

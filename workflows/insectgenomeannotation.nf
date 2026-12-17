@@ -52,6 +52,7 @@ workflow INSECTGENOMEANNOTATION {
     add_public_rnaseq
     sra_runs
     sra_reserve_runs
+    sra_reserve_rounds
     min_mapped_reads
     skip_gene_prediction
     evidence
@@ -222,6 +223,7 @@ workflow INSECTGENOMEANNOTATION {
             add_public_rnaseq,
             sra_runs,
             sra_reserve_runs,
+            sra_reserve_rounds,
             min_mapped_reads,
             compat_mode
         )

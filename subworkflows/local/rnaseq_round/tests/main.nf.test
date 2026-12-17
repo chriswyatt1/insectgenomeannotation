@@ -1,0 +1,44 @@
+nextflow_workflow {
+
+    name "Test Subworkflow RNASEQ_ROUND"
+    script "../main.nf"
+    workflow "RNASEQ_ROUND"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "rnaseq_round"
+
+    test("only maps runs for genomes with too few good libraries - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.of(
+                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', round:1, own:false ], 'SRR3' ],
+                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', round:1, own:false ], 'SRR5' ],
+                    [ [ id:'three.SRR8', genome:'three', single_end:true, role:'reserve', round:1, own:false ], 'SRR8' ]
+                )
+                // Genome 'one' already has enough good libraries, 'two' has one, and 'three' has none
+                input[2] = channel.of([ 'one', 2 ], [ 'two', 1 ])
+                def index = file("${projectDir}/tests/testdata", checkIfExists: true)
+                input[3] = channel.of([ 'one', index ], [ 'two', index ], [ 'three', index ])
+                input[4] = 2
+                input[5] = 1000
+                input[6] = 'standard'
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assertAll(
+                // Stub libraries have no mapped reads, so the counts don't change
+                { assert workflow.out.libraries.collect { meta, _bam, library -> "${meta.id} ${library.used}" as String }.sort() == [ 'three.SRR8 false', 'two.SRR5 false' ] },
+                { assert workflow.out.good.sort { good -> good[0] } == [ [ 'one', 2 ], [ 'two', 1 ] ] }
+            )
+        }
+    }
+}

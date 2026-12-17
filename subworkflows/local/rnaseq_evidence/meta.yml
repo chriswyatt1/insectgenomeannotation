@@ -7,7 +7,7 @@ keywords:
   - annotation
 components:
   - hisat2/build
-  - rnaseq_map
+  - rnaseq_round
 input:
   - ch_fasta:
       type: file
@@ -18,18 +18,18 @@ input:
   - ch_fastq:
       type: file
       description: |
-        RNA-seq reads. meta has id, genome, single_end, role and own
+        RNA-seq reads. meta has id, genome, single_end, role, round and own
         Structure: [ val(meta), [ path(reads) ] ]
       pattern: "*.{fastq,fq}.gz"
   - ch_runs:
       type: string
       description: |
-        Accessions of runs to download
+        Accessions of runs to download. meta.round is 0 for the first choice, and 1 to 5 for reserve runs
         Structure: [ val(meta), val(accession) ]
   - val_runs:
       type: integer
       description: |
-        Use the reserve runs if fewer libraries than this have enough reads
+        Use the next round of reserve runs if fewer libraries than this have enough reads
   - val_min_reads:
       type: integer
       description: |

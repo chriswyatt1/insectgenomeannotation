@@ -34,9 +34,9 @@ nextflow_workflow {
                     file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
                 ]
                 input[1] = channel.of(
-                    [ [ id:'apis_mellifera.paired', genome:'apis_mellifera', single_end:false, role:'annotation', own:true ], reads ],
-                    [ [ id:'apis_mellifera.single', genome:'apis_mellifera', single_end:true, role:'annotation', own:true ], [ reads[0] ] ],
-                    [ [ id:'bombus_terrestris.wrong_species', genome:'bombus_terrestris', single_end:false, role:'annotation', own:true ], reads ]
+                    [ [ id:'apis_mellifera.paired', genome:'apis_mellifera', single_end:false, role:'annotation', round:0, own:true ], reads ],
+                    [ [ id:'apis_mellifera.single', genome:'apis_mellifera', single_end:true, role:'annotation', round:0, own:true ], [ reads[0] ] ],
+                    [ [ id:'bombus_terrestris.wrong_species', genome:'bombus_terrestris', single_end:false, role:'annotation', round:0, own:true ], reads ]
                 )
                 input[2] = channel.empty()
                 input[3] = 3
@@ -66,7 +66,7 @@ nextflow_workflow {
         }
     }
 
-    test("standard - uses the reserve if the first choices have too few reads - stub") {
+    test("standard - maps each round of reserve runs while there are too few good libraries - stub") {
 
         options "-stub"
 
@@ -77,11 +77,13 @@ nextflow_workflow {
                 input[0] = channel.of([ [ id:'one' ], genome ], [ [ id:'two' ], genome ], [ [ id:'no_rnaseq' ], genome ])
                 input[1] = channel.empty()
                 input[2] = channel.of(
-                    [ [ id:'one.SRR1', genome:'one', single_end:false, role:'annotation', own:false ], 'SRR1' ],
-                    [ [ id:'one.SRR2', genome:'one', single_end:true, role:'annotation', own:false ], 'SRR2' ],
-                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', own:false ], 'SRR3' ],
-                    [ [ id:'two.SRR4', genome:'two', single_end:false, role:'annotation', own:false ], 'SRR4' ],
-                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', own:false ], 'SRR5' ]
+                    [ [ id:'one.SRR1', genome:'one', single_end:false, role:'annotation', round:0, own:false ], 'SRR1' ],
+                    [ [ id:'one.SRR2', genome:'one', single_end:true, role:'annotation', round:0, own:false ], 'SRR2' ],
+                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', round:1, own:false ], 'SRR3' ],
+                    [ [ id:'one.SRR6', genome:'one', single_end:false, role:'reserve', round:2, own:false ], 'SRR6' ],
+                    [ [ id:'one.SRR7', genome:'one', single_end:true, role:'reserve', round:3, own:false ], 'SRR7' ],
+                    [ [ id:'two.SRR4', genome:'two', single_end:false, role:'annotation', round:0, own:false ], 'SRR4' ],
+                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', round:1, own:false ], 'SRR5' ]
                 )
                 input[3] = 2
                 input[4] = 1000
@@ -91,11 +93,11 @@ nextflow_workflow {
         }
 
         then {
-            // Stub libraries have no mapped reads
+            // Stub libraries have no mapped reads, so every round is needed
             def libraries = workflow.out.libraries.collect { meta, library -> "${meta.id} ${library.used}" as String }.sort()
             assert workflow.success
             assertAll(
-                { assert libraries == [ 'one.SRR1 false', 'one.SRR2 false', 'one.SRR3 false', 'two.SRR4 false', 'two.SRR5 false' ] },
+                { assert libraries == [ 'one.SRR1 false', 'one.SRR2 false', 'one.SRR3 false', 'one.SRR6 false', 'one.SRR7 false', 'two.SRR4 false', 'two.SRR5 false' ] },
                 { assert workflow.out.bam.size() == 0 }
             )
         }
@@ -112,11 +114,11 @@ nextflow_workflow {
                 input[0] = channel.of([ [ id:'one' ], genome ], [ [ id:'two' ], genome ], [ [ id:'no_rnaseq' ], genome ])
                 input[1] = channel.empty()
                 input[2] = channel.of(
-                    [ [ id:'one.SRR1', genome:'one', single_end:false, role:'annotation', own:false ], 'SRR1' ],
-                    [ [ id:'one.SRR2', genome:'one', single_end:true, role:'annotation', own:false ], 'SRR2' ],
-                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', own:false ], 'SRR3' ],
-                    [ [ id:'two.SRR4', genome:'two', single_end:false, role:'annotation', own:false ], 'SRR4' ],
-                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', own:false ], 'SRR5' ]
+                    [ [ id:'one.SRR1', genome:'one', single_end:false, role:'annotation', round:0, own:false ], 'SRR1' ],
+                    [ [ id:'one.SRR2', genome:'one', single_end:true, role:'annotation', round:0, own:false ], 'SRR2' ],
+                    [ [ id:'one.SRR3', genome:'one', single_end:false, role:'reserve', round:1, own:false ], 'SRR3' ],
+                    [ [ id:'two.SRR4', genome:'two', single_end:false, role:'annotation', round:0, own:false ], 'SRR4' ],
+                    [ [ id:'two.SRR5', genome:'two', single_end:false, role:'reserve', round:1, own:false ], 'SRR5' ]
                 )
                 input[3] = 2
                 input[4] = 1000
