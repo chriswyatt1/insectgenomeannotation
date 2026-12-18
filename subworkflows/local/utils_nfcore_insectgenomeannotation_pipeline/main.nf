@@ -245,6 +245,9 @@ def methodsSteps() {
             steps << 'Public RNA-seq runs were found with {entrezdirect} and downloaded with the {sratools}.'
         }
         steps << 'RNA-seq reads were trimmed with {trimmomatic}, checked with {fastqc} and mapped with {hisat2}.'
+        if (!params.skip_sra_search && params.compat_mode != 'original') {
+            steps << "Public runs with fewer than ${String.format('%,d', params.min_mapped_reads as long)} uniquely mapped reads were not used."
+        }
     }
     if (!params.skip_gene_prediction) {
         if (params.evidence == 'rnaprot') {

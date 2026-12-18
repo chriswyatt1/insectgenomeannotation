@@ -124,7 +124,7 @@ custom_data:
       stacking: "normal"
   rnaseq_libraries:
     section_name: "RNA-seq libraries"
-    description: "Reads of each RNA-seq library that map to its genome, and whether the library is used for gene prediction. Public runs with too few mapped reads are not used."
+    description: "Reads of each RNA-seq library that map to its genome, and whether the library is used for gene prediction. Public runs with too few reads that map to one place only are not used."
     file_format: "tsv"
     plot_type: "table"
     pconfig:
@@ -138,6 +138,10 @@ custom_data:
         title: "Layout"
       mapped_reads:
         title: "Mapped reads"
+        format: "{:,.0f}"
+      unique_reads:
+        title: "Uniquely mapped"
+        description: "Reads that map to one place only"
         format: "{:,.0f}"
       used:
         title: "Used"

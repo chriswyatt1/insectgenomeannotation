@@ -452,7 +452,7 @@
                 "multiqc_hisat2.txt:md5,1b0f4f729aa03242051080c7d72b3bcc",
                 "multiqc_quast.txt:md5,957011769ed4608937c6429826080e33",
                 "multiqc_repeats_summary_plot.txt:md5,2c48a25e7c6125fad51b9da78ca0c2b9",
-                "multiqc_rnaseq_libraries_table.txt:md5,2b619a9a5db25a5203f7dc0d1d6e5132",
+                "multiqc_rnaseq_libraries_table.txt:md5,01a0d1a335beaf126203435225aab5d1",
                 "multiqc_samtools_flagstat.txt:md5,f8767be5b41a833ccfdcc7c5da521e35",
                 "multiqc_trimmomatic.txt:md5,373e501c007303c7b308ea73839d34eb",
                 "quast_num_contigs.txt:md5,698a7fdd7c0a2f632b662096e42859b7",
@@ -484,10 +484,10 @@
                 "apis_mellifera.apis_rnaseq.hisat2.summary.log:md5,d4aba5c8800a5e1292dc67998cac209d",
                 "apis_mellifera.apis_rnaseq.sorted.flagstat:md5,17556a8ed4063f9c8193c7a7776b3925",
                 "apis_mellifera.apis_rnaseq.sorted.stats:md5,5dd31795b8c3d5855ffa18ee02519059",
-                "rnaseq_libraries.tsv:md5,15a93baeffeac58f3c76f0e0eb2e79f7"
+                "rnaseq_libraries.tsv:md5,791e113df55a6953cd45e1059bd217a2"
             ]
         ],
-        "timestamp": "2026-12-15T08:03:17.523164",
+        "timestamp": "2026-12-17T17:54:52.271737",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

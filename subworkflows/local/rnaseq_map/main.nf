@@ -53,6 +53,7 @@ workflow RNASEQ_MAP {
     emit:
     bam           = FASTQ_ALIGN_HISAT2.out.bam      // channel: [ val(meta), path(bam) ]
     flagstat      = FASTQ_ALIGN_HISAT2.out.flagstat // channel: [ val(meta), path(flagstat) ]
+    summary       = FASTQ_ALIGN_HISAT2.out.summary  // channel: [ val(meta), path(log) ]
     multiqc_files = channel.empty()                 // channel: path(file)
         .mix(TRIMMOMATIC.out.out_log.map { _meta, log -> log })
         .mix(FASTQC.out.zip.map { _meta, zip -> zip }.flatten()) // paired-end libraries have two files
