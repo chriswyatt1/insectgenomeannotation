@@ -18,18 +18,20 @@ nextflow_process {
                 input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/selectrnaseqruns/tests/bombus.runinfo.csv", checkIfExists: true), 'Bombus terrestris' ]
                 input[1] = 3
                 input[2] = 7
-                input[3] = 5000000
-                input[4] = 'standard'
+                input[3] = 1
+                input[4] = 5000000
+                input[5] = 'standard'
                 """
             }
         }
 
         then {
-            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample
+            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample, round
             def runs = path(process.out.tsv[0][1]).readLines().drop(1).collect { line -> line.split('\t') }
             assertAll(
                 { assert process.success },
                 { assert runs.collect { run -> run[0] } == ['annotation'] * 3 + ['reserve'] * 7 },
+                { assert runs.collect { run -> run[9] } == ['0'] * 3 + ['1'] * 7 },
                 { assert runs.every { run -> run[7] == 'Bombus terrestris' && run[6] == 'RNA-Seq' } },
                 { assert runs.every { run -> run[2] == 'PAIRED' } },
                 { assert runs.collect { run -> run[3] as int } == runs.collect { run -> run[3] as int }.sort { length -> -length } },
@@ -46,14 +48,15 @@ nextflow_process {
                 input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/selectrnaseqruns/tests/bombus.runinfo.csv", checkIfExists: true), 'Bombus terrestris' ]
                 input[1] = 3
                 input[2] = 7
-                input[3] = 5000000
-                input[4] = 'original'
+                input[3] = 1
+                input[4] = 5000000
+                input[5] = 'original'
                 """
             }
         }
 
         then {
-            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample
+            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample, round
             def runs = path(process.out.tsv[0][1]).readLines().drop(1).collect { line -> line.split('\t') }
             assertAll(
                 { assert process.success },
@@ -69,6 +72,33 @@ nextflow_process {
         }
     }
 
+    test("standard - reserve runs in rounds") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/selectrnaseqruns/tests/bombus.runinfo.csv", checkIfExists: true), 'Bombus terrestris' ]
+                input[1] = 3
+                input[2] = 2
+                input[3] = 3
+                input[4] = 5000000
+                input[5] = 'standard'
+                """
+            }
+        }
+
+        then {
+            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample, round
+            def runs = path(process.out.tsv[0][1]).readLines().drop(1).collect { line -> line.split('\t') }
+            assertAll(
+                { assert process.success },
+                // Three rounds of two reserve runs, in the same order as with one round
+                { assert runs.collect { run -> "${run[0]} ${run[9]}" as String } == ['annotation 0'] * 3 + ['reserve 1'] * 2 + ['reserve 2'] * 2 + ['reserve 3'] * 2 },
+                { assert runs.collect { run -> run[3] as int } == runs.collect { run -> run[3] as int }.sort { length -> -length } }
+            )
+        }
+    }
+
     test("standard - uses the genus if there are no runs for the species") {
 
         when {
@@ -77,14 +107,15 @@ nextflow_process {
                 input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/selectrnaseqruns/tests/bombus.runinfo.csv", checkIfExists: true), 'Bombus hypnorum' ]
                 input[1] = 2
                 input[2] = 1
-                input[3] = 5000000
-                input[4] = 'standard'
+                input[3] = 1
+                input[4] = 5000000
+                input[5] = 'standard'
                 """
             }
         }
 
         then {
-            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample
+            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample, round
             def runs = path(process.out.tsv[0][1]).readLines().drop(1).collect { line -> line.split('\t') }
             assertAll(
                 { assert process.success },
@@ -102,14 +133,15 @@ nextflow_process {
                 input[0] = [ [ id:'test' ], file("\${baseDir}/modules/local/selectrnaseqruns/tests/empty.runinfo.csv", checkIfExists: true), 'Bombus terrestris' ]
                 input[1] = 3
                 input[2] = 7
-                input[3] = 5000000
-                input[4] = 'standard'
+                input[3] = 1
+                input[4] = 5000000
+                input[5] = 'standard'
                 """
             }
         }
 
         then {
-            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample
+            // Columns: role, Run, LibraryLayout, avgLength, spots, Platform, LibraryStrategy, ScientificName, BioSample, round
             def runs = path(process.out.tsv[0][1]).readLines().drop(1).collect { line -> line.split('\t') }
             assertAll(
                 { assert process.success },

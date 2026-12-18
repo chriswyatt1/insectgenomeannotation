@@ -8,7 +8,8 @@ Choose public RNA-seq runs to use for annotating the genome of a species.
 
 The input is the 'runinfo' table of the NCBI Sequence Read Archive (SRA) for the genus.
 Runs from the species are used if there are any, and runs from the rest of the genus if not.
-The best runs are used for annotation, and the next best are kept in reserve.
+The best runs are used for annotation, and the next best are kept in reserve, in rounds of
+--reserve runs. Each round is only used if the runs before it don't have enough reads.
 
 There are two modes:
 
@@ -19,7 +20,8 @@ There are two modes:
             original script.
 
 Output:
-  <prefix>.tsv  chosen runs, best first. 'role' is 'annotation' or 'reserve'
+  <prefix>.tsv  chosen runs, best first. 'role' is 'annotation' or 'reserve', and 'round' is 0 for
+                annotation runs and 1 or more for reserve runs
 
 Usage:
   select_rnaseq_runs.py --runinfo runinfo.csv --species "Apis mellifera" --prefix sample
@@ -106,7 +108,8 @@ def main():
     parser.add_argument("--runinfo", required=True, help="SRA runinfo table, in CSV format")
     parser.add_argument("--species", required=True, help="Scientific name of the species")
     parser.add_argument("--runs", type=int, default=3, help="Number of runs to use for annotation (default: 3)")
-    parser.add_argument("--reserve", type=int, default=7, help="Number of runs to keep in reserve (default: 7)")
+    parser.add_argument("--reserve", type=int, default=7, help="Number of runs in each round of reserve runs (default: 7)")
+    parser.add_argument("--rounds", type=int, default=1, help="Number of rounds of reserve runs (default: 1)")
     parser.add_argument("--min-reads", type=int, default=0, help="Skip runs with fewer reads. Only for 'standard' (default: 0)")
     parser.add_argument("--mode", choices=["standard", "original"], default="standard", help="See above (default: standard)")
     parser.add_argument("--prefix", required=True, help="Prefix of the output file")
@@ -118,9 +121,13 @@ def main():
         runs = select_original(args.runinfo, args.species)
 
     with open(f"{args.prefix}.tsv", "w") as output:
-        print("role", *COLUMNS, sep="\t", file=output)
-        for i, run in enumerate(runs[: args.runs + args.reserve]):
-            print("annotation" if i < args.runs else "reserve", *(run[column] for column in COLUMNS), sep="\t", file=output)
+        print("role", *COLUMNS, "round", sep="\t", file=output)
+        for i, run in enumerate(runs[: args.runs + args.reserve * args.rounds]):
+            if i < args.runs:
+                role, round_number = "annotation", 0
+            else:
+                role, round_number = "reserve", (i - args.runs) // args.reserve + 1
+            print(role, *(run[column] for column in COLUMNS), round_number, sep="\t", file=output)
 
 
 if __name__ == "__main__":

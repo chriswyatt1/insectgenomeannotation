@@ -11,6 +11,7 @@ process SELECTRNASEQRUNS {
     tuple val(meta), path(runinfo), val(species)
     val runs
     val reserve_runs
+    val reserve_rounds
     val min_reads
     val mode
 
@@ -30,6 +31,7 @@ process SELECTRNASEQRUNS {
         --species "${species}" \\
         --runs ${runs} \\
         --reserve ${reserve_runs} \\
+        --rounds ${reserve_rounds} \\
         --min-reads ${min_reads} \\
         --mode ${mode} \\
         --prefix ${prefix} \\
@@ -39,6 +41,6 @@ process SELECTRNASEQRUNS {
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
     """
-    printf 'role\\tRun\\tLibraryLayout\\nannotation\\tSRR0000001\\tPAIRED\\nreserve\\tSRR0000002\\tSINGLE\\n' > ${prefix}.tsv
+    printf 'role\\tRun\\tLibraryLayout\\tround\\nannotation\\tSRR0000001\\tPAIRED\\t0\\nreserve\\tSRR0000002\\tSINGLE\\t1\\n' > ${prefix}.tsv
     """
 }

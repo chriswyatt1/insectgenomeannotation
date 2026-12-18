@@ -5,7 +5,7 @@ nextflow_function {
 
     tag "subworkflows"
     tag "subworkflows_local"
-    tag "rnaseq_evidence"
+    tag "rnaseq_round"
 
     // In each summary: 3,980 pairs map concordantly once and 8 discordantly once, and 4 mates or single reads map once.
     // So 2 × (3,980 + 8) + 4 = 7,980 reads map to one place only

@@ -14,7 +14,8 @@ workflow RNASEQ_INPUT {
     val_skip_sra_search   // boolean: don't look for public runs
     val_add_public_rnaseq // boolean: also look for public runs for genomes that have their own libraries
     val_runs              // integer: number of public runs to use for each genome
-    val_reserve_runs      // integer: number of public runs to keep in reserve for each genome
+    val_reserve_runs      // integer: number of public runs in each round of reserve runs
+    val_reserve_rounds    // integer: number of rounds of reserve runs. 'original' only has one
     val_min_reads         // integer: skip public runs with fewer reads
     val_compat_mode       // string:  'standard' or 'original'
 
@@ -30,7 +31,7 @@ workflow RNASEQ_INPUT {
 
     def ch_fastq = ch_own.fastq.map { genome, reads, _accession ->
         def name = reads[0].name.replaceFirst(/\.f(ast)?q\.gz$/, '').replaceFirst(/_R?1(_001)?$/, '')
-        [ [ id: "${genome}.${name}", genome: genome, single_end: reads.size() == 1, role: 'annotation', own: true ], reads ]
+        [ [ id: "${genome}.${name}", genome: genome, single_end: reads.size() == 1, role: 'annotation', round: 0, own: true ], reads ]
     }
 
     //
@@ -51,7 +52,7 @@ workflow RNASEQ_INPUT {
             by: 0
         )
         .map { accession, genome, layout ->
-            [ [ id: "${genome}.${accession}", genome: genome, single_end: layout == 'SINGLE', role: 'annotation', own: true ], accession ]
+            [ [ id: "${genome}.${accession}", genome: genome, single_end: layout == 'SINGLE', role: 'annotation', round: 0, own: true ], accession ]
         }
 
     //
@@ -85,6 +86,7 @@ workflow RNASEQ_INPUT {
             .map { _genus, meta, csv -> [ meta, csv, meta.species ] },
         val_runs,
         val_reserve_runs,
+        val_compat_mode == 'original' ? 1 : val_reserve_rounds,
         val_min_reads,
         val_compat_mode
     )
@@ -92,7 +94,7 @@ workflow RNASEQ_INPUT {
     def ch_public_runs = SELECTRNASEQRUNS.out.tsv
         .splitCsv(header: true, sep: '\t')
         .map { meta, run ->
-            [ [ id: "${meta.id}.${run.Run}", genome: meta.id, single_end: run.LibraryLayout == 'SINGLE', role: run.role, own: false ], run.Run ]
+            [ [ id: "${meta.id}.${run.Run}", genome: meta.id, single_end: run.LibraryLayout == 'SINGLE', role: run.role, round: run.round as Integer, own: false ], run.Run ]
         }
 
     // A run that the user chose can also be one of the public runs, and should only be used once
@@ -103,8 +105,8 @@ workflow RNASEQ_INPUT {
         .map { _id, metas, accessions -> [ metas.find { meta -> meta.own } ?: metas[0], accessions[0] ] }
 
     emit:
-    fastq    = ch_fastq                        // channel: [ val(meta), [ path(reads) ] ]; meta has id, genome, single_end, role and own
-    runs     = ch_runs                         // channel: [ val(meta), val(accession) ]; role is 'annotation' or 'reserve'
+    fastq    = ch_fastq                        // channel: [ val(meta), [ path(reads) ] ]; meta has id, genome, single_end, role, round and own
+    runs     = ch_runs                         // channel: [ val(meta), val(accession) ]; role is 'annotation' or 'reserve', and round is 0 for annotation
     selected = SELECTRNASEQRUNS.out.tsv        // channel: [ val(meta), path(tsv) ]; public runs chosen for each genome
 }
 

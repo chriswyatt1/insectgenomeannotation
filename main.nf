@@ -56,6 +56,7 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
         params.add_public_rnaseq,
         params.sra_runs,
         params.sra_reserve_runs,
+        params.sra_reserve_rounds,
         params.min_mapped_reads,
         params.skip_gene_prediction,
         params.evidence,

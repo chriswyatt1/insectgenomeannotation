@@ -35,7 +35,11 @@ input:
   - val_reserve_runs:
       type: integer
       description: |
-        Number of public runs to keep in reserve for each genome
+        Number of public runs in each round of reserve runs
+  - val_reserve_rounds:
+      type: integer
+      description: |
+        Number of rounds of reserve runs. 'original' only has one
   - val_min_reads:
       type: integer
       description: |
@@ -48,13 +52,14 @@ output:
   - fastq:
       type: file
       description: |
-        The user's own reads. meta has id, genome, single_end and role
+        The user's own reads. meta has id, genome, single_end, role, round and own
         Structure: [ val(meta), [ path(reads) ] ]
       pattern: "*.{fastq,fq}.gz"
   - runs:
       type: string
       description: |
-        Accessions of runs to download. meta.role is 'annotation' or 'reserve'
+        Accessions of runs to download. meta.role is 'annotation' or 'reserve', and meta.round is 0 for annotation runs
+        and 1 or more for reserve runs
         Structure: [ val(meta), val(accession) ]
   - selected:
       type: file

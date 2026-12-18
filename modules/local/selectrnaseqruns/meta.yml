@@ -32,7 +32,10 @@ input:
       description: Number of runs to use for annotation
   - reserve_runs:
       type: integer
-      description: Number of runs to keep in reserve
+      description: Number of runs in each round of reserve runs
+  - reserve_rounds:
+      type: integer
+      description: Number of rounds of reserve runs
   - min_reads:
       type: integer
       description: Skip runs with fewer reads. Only used if mode is 'standard'
