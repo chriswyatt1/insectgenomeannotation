@@ -1,15 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2094" height="930" viewBox="0 0 2094 930" font-family="Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="2094" height="930" rx="16" fill="#ffffff"/>
-<text x="60" y="62" font-size="30" font-weight="bold" fill="#222">insectgenomeannotation</text>
-<text x="60" y="92" font-size="17" fill="#555">Workflow of the pipeline. Most steps can be turned off with a parameter.</text>
-<path d="M 100.0,200.0 L 1664.4,200.0 L 1964.4,500.0" fill="none" stroke="#2E86C1" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 218.0,200.0 L 323.0,305.0 L 731.0,305.0 L 926.0,500.0" fill="none" stroke="#8E44AD" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 336.0,305.0 L 401.0,370.0 L 612.0,370.0 L 677.0,305.0" fill="none" stroke="#8E44AD" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14,9"/>
-<path d="M 100.0,500.0 L 926.0,500.0" fill="none" stroke="#27AE60" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 100.0,600.0 L 826.0,600.0 L 926.0,500.0" fill="none" stroke="#E67E22" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 926.0,500.0 L 1964.4,500.0" fill="none" stroke="#C0392B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 1222.0,500.0 L 1450.0,728.0 L 1722.4,728.0 L 1950.4,510.0" fill="none" stroke="#C0392B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 100.0,740.0 L 1738.4,740.0 L 1970.4,514.0" fill="none" stroke="#B7950B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2255" height="1115" viewBox="0 0 2255 1115" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="2255" height="1115" rx="16" fill="#ffffff"/>
+<text x="60" y="62" font-size="30" font-weight="bold" text-anchor="start" fill="#222">insectgenomeannotation</text>
+<text x="60" y="92" font-size="17" text-anchor="start" fill="#555">Workflow of the pipeline. Most steps can be turned off with a parameter.</text>
+<path d="M 454.0,252.0 L 454.0,200.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 572.0,252.0 L 572.0,200.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 776.0,480.0 L 690.0,440.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 277.0,642.0 L 218.0,590.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 277.0,642.0 L 336.0,590.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 940.0,682.0 L 926.0,590.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 1221.0,538.0 L 1221.0,590.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 1398.0,538.0 L 1398.0,590.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 1563.2,538.0 L 1563.2,590.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 336.0,922.0 L 336.0,870.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 572.0,922.0 L 572.0,870.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 1551.4,792.0 L 1551.4,858.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 1681.2,792.0 L 1681.2,858.0" fill="none" stroke="#0B4F4F" stroke-width="2.5" stroke-dasharray="2,5" stroke-linecap="round"/>
+<path d="M 100.0,200.0 L 1645.2,200.0 L 2035.2,590.0" fill="none" stroke="#2E86C1" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 218.0,200.0 L 393.0,375.0 L 711.0,375.0 L 926.0,590.0" fill="none" stroke="#8E44AD" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 454.0,375.0 L 519.0,440.0 L 772.0,440.0" fill="none" stroke="#8E44AD" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14,9"/>
+<path d="M 100.0,590.0 L 926.0,590.0" fill="none" stroke="#27AE60" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 100.0,725.0 L 791.0,725.0 L 926.0,590.0" fill="none" stroke="#E67E22" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 926.0,590.0 L 2035.2,590.0" fill="none" stroke="#C0392B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 1267.0,590.0 L 1535.0,858.0 L 1753.2,858.0 L 2021.2,600.0" fill="none" stroke="#C0392B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 100.0,870.0 L 1769.2,870.0 L 2041.2,604.0" fill="none" stroke="#B7950B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 2035.2,590.0 L 2165.2,590.0" fill="none" stroke="#7F8C8D" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="87" y="187" width="26" height="26" rx="5" fill="#fff" stroke="#222" stroke-width="3.5"/>
 <text x="100" y="158" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Assemblies</text>
 <text x="100" y="176" font-size="14" text-anchor="middle" fill="#555">FASTA</text>
@@ -28,102 +42,147 @@
 <circle cx="690" cy="200" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
 <text x="690" y="158" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">minimap2</text>
 <text x="690" y="176" font-size="14" text-anchor="middle" fill="#555">duplicated regions</text>
-<circle cx="336" cy="305" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
-<text x="336" y="263" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">SeqKit</text>
-<text x="336" y="281" font-size="14" text-anchor="middle" fill="#555">unmask</text>
-<circle cx="454" cy="305" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="454" y="263" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">HiTE</text>
-<text x="454" y="281" font-size="14" text-anchor="middle" fill="#555">find TEs</text>
-<circle cx="572" cy="305" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="572" y="263" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BEDTools</text>
-<text x="572" y="281" font-size="14" text-anchor="middle" fill="#555">soft-mask</text>
-<circle cx="454" cy="370" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
-<text x="454" y="406" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RepeatModeler</text>
-<text x="454" y="424" font-size="14" text-anchor="middle" fill="#555">find repeats</text>
-<circle cx="572" cy="370" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
-<text x="572" y="406" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RepeatMasker</text>
-<text x="572" y="424" font-size="14" text-anchor="middle" fill="#555">soft-mask</text>
-<rect x="87" y="487" width="26" height="26" rx="5" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="5,3"/>
-<text x="100" y="458" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RNA-seq</text>
-<text x="100" y="476" font-size="14" text-anchor="middle" fill="#555">FASTQ or SRA</text>
-<circle cx="218" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
-<text x="218" y="458" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Entrez Direct</text>
-<text x="218" y="476" font-size="14" text-anchor="middle" fill="#555">public runs</text>
-<circle cx="336" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
-<text x="336" y="458" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">SRA Toolkit</text>
-<text x="336" y="476" font-size="14" text-anchor="middle" fill="#555">download</text>
-<circle cx="454" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="454" y="458" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Trimmomatic</text>
-<text x="454" y="476" font-size="14" text-anchor="middle" fill="#555">trim</text>
-<circle cx="572" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="572" y="458" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">FastQC</text>
-<text x="572" y="476" font-size="14" text-anchor="middle" fill="#555">quality</text>
-<circle cx="690" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="690" y="458" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">HISAT2</text>
-<text x="690" y="476" font-size="14" text-anchor="middle" fill="#555">map</text>
-<rect x="87" y="587" width="26" height="26" rx="5" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="100" y="636" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Proteins</text>
-<text x="100" y="654" font-size="14" text-anchor="middle" fill="#555">related species</text>
-<circle cx="690" cy="600" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
-<text x="690" y="636" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">ProtHint</text>
-<text x="690" y="654" font-size="14" text-anchor="middle" fill="#555">protein hints</text>
-<circle cx="1044" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="1044" y="536" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BEDTools</text>
-<text x="1044" y="554" font-size="14" text-anchor="middle" fill="#555">drop duplicates</text>
-<circle cx="1162" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="1162" y="536" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">AGAT, BUSCO</text>
-<text x="1162" y="554" font-size="14" text-anchor="middle" fill="#555">check genes</text>
-<circle cx="1339.0" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="1339.0" y="536" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BLAST+</text>
-<text x="1339.0" y="554" font-size="14" text-anchor="middle" fill="#555">Swiss-Prot</text>
-<circle cx="1492.4" cy="500" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="1492.4" y="536" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">InterProScan</text>
-<text x="1492.4" y="554" font-size="14" text-anchor="middle" fill="#555">domains, GO terms</text>
-<rect x="87" y="727" width="26" height="26" rx="5" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="5,3"/>
-<text x="100" y="698" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Annotation</text>
-<text x="100" y="716" font-size="14" text-anchor="middle" fill="#555">GFF, optional</text>
-<circle cx="218" cy="740" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="218" y="698" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">AGAT</text>
-<text x="218" y="716" font-size="14" text-anchor="middle" fill="#555">gene models</text>
-<circle cx="336" cy="740" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="336" y="698" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BUSCO</text>
-<text x="336" y="716" font-size="14" text-anchor="middle" fill="#555">completeness</text>
-<circle cx="454" cy="740" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="454" y="698" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BEDTools</text>
-<text x="454" y="716" font-size="14" text-anchor="middle" fill="#555">remove TEs</text>
-<circle cx="572" cy="740" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="572" y="698" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">InterProScan</text>
-<text x="572" y="716" font-size="14" text-anchor="middle" fill="#555">domains, GO terms</text>
-<rect x="1526.6" y="714" width="26" height="40" rx="13" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="1539.6" y="780" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">eggNOG-mapper</text>
-<text x="1539.6" y="798" font-size="14" text-anchor="middle" fill="#555">GO terms</text>
-<rect x="1656.4" y="714" width="26" height="40" rx="13" fill="#fff" stroke="#222" stroke-width="3.5"/>
-<text x="1669.4" y="780" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">GO summary</text>
-<text x="1669.4" y="798" font-size="14" text-anchor="middle" fill="#555">combine terms</text>
-<circle cx="926" cy="500" r="18" fill="#fff" stroke="#222" stroke-width="4"/>
-<text x="950" y="458" font-size="16" font-weight="bold" fill="#222">BRAKER3</text>
-<text x="950" y="476" font-size="14" fill="#555">predict genes</text>
-<circle cx="1964.4" cy="500" r="26" fill="#fff" stroke="#222" stroke-width="4.5"/>
-<text x="2000.4" y="498" font-size="16" font-weight="bold" fill="#222">MultiQC</text>
-<text x="2000.4" y="516" font-size="14" fill="#555">report</text>
-<line x1="60" y1="842" x2="104" y2="842" stroke="#2E86C1" stroke-width="9" stroke-linecap="round"/>
-<text x="116" y="847" font-size="15" fill="#222">Assembly checks</text>
-<line x1="291" y1="842" x2="335" y2="842" stroke="#8E44AD" stroke-width="9" stroke-linecap="round"/>
-<text x="347" y="847" font-size="15" fill="#222">Repeats</text>
-<line x1="450" y1="842" x2="494" y2="842" stroke="#27AE60" stroke-width="9" stroke-linecap="round"/>
-<text x="506" y="847" font-size="15" fill="#222">RNA-seq</text>
-<line x1="609" y1="842" x2="653" y2="842" stroke="#E67E22" stroke-width="9" stroke-linecap="round"/>
-<text x="665" y="847" font-size="15" fill="#222">Proteins</text>
-<line x1="777" y1="842" x2="821" y2="842" stroke="#C0392B" stroke-width="9" stroke-linecap="round"/>
-<text x="833" y="847" font-size="15" fill="#222">Predicted genes</text>
-<line x1="1008" y1="842" x2="1052" y2="842" stroke="#B7950B" stroke-width="9" stroke-linecap="round"/>
-<text x="1064" y="847" font-size="15" fill="#222">Supplied annotation</text>
-<rect x="60" y="873" width="22" height="22" rx="4" fill="#fff" stroke="#222" stroke-width="3"/>
-<text x="92" y="889" font-size="15" fill="#222">Input</text>
-<circle cx="171" cy="884" r="10" fill="#fff" stroke="#222" stroke-width="3"/>
-<text x="192" y="889" font-size="15" fill="#222">Step</text>
-<circle cx="271" cy="884" r="10" fill="#fff" stroke="#222" stroke-width="3" stroke-dasharray="4,3"/>
-<text x="292" y="889" font-size="15" fill="#222">Optional step, or depends on the parameters</text>
-<line x1="680" y1="884" x2="724" y2="884" stroke="#8E44AD" stroke-width="9" stroke-dasharray="14,9" stroke-linecap="round"/>
-<text x="736" y="889" font-size="15" fill="#222">Alternative route</text>
+<circle cx="454" cy="375" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
+<text x="454" y="333" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">SeqKit</text>
+<text x="454" y="351" font-size="14" text-anchor="middle" fill="#555">unmask</text>
+<circle cx="572" cy="375" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="572" y="333" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">HiTE</text>
+<text x="572" y="351" font-size="14" text-anchor="middle" fill="#555">find TEs</text>
+<circle cx="690" cy="375" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="690" y="333" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BEDTools</text>
+<text x="690" y="351" font-size="14" text-anchor="middle" fill="#555">soft-mask</text>
+<circle cx="572" cy="440" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
+<text x="572" y="476" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RepeatModeler</text>
+<text x="572" y="494" font-size="14" text-anchor="middle" fill="#555">find repeats</text>
+<circle cx="690" cy="440" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
+<text x="690" y="476" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RepeatMasker</text>
+<text x="690" y="494" font-size="14" text-anchor="middle" fill="#555">soft-mask</text>
+<rect x="87" y="577" width="26" height="26" rx="5" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="5,3"/>
+<text x="100" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RNA-seq</text>
+<text x="100" y="566" font-size="14" text-anchor="middle" fill="#555">FASTQ or SRA</text>
+<circle cx="218" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
+<text x="218" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Entrez Direct</text>
+<text x="218" y="566" font-size="14" text-anchor="middle" fill="#555">public runs</text>
+<circle cx="336" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
+<text x="336" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">SRA Toolkit</text>
+<text x="336" y="566" font-size="14" text-anchor="middle" fill="#555">download</text>
+<circle cx="454" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="454" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Trimmomatic</text>
+<text x="454" y="566" font-size="14" text-anchor="middle" fill="#555">trim</text>
+<circle cx="572" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="572" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">FastQC</text>
+<text x="572" y="566" font-size="14" text-anchor="middle" fill="#555">quality</text>
+<circle cx="690" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="690" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">HISAT2</text>
+<text x="690" y="566" font-size="14" text-anchor="middle" fill="#555">map, choose libraries</text>
+<circle cx="690" cy="725" r="11" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="4,3"/>
+<text x="690" y="761" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">ProtHint</text>
+<text x="690" y="779" font-size="14" text-anchor="middle" fill="#555">if there is no RNA-seq</text>
+<circle cx="1079.4" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="1079" y="626" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BEDTools</text>
+<text x="1079" y="644" font-size="14" text-anchor="middle" fill="#555">drop duplicates</text>
+<circle cx="1221.0" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="1221" y="626" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">AGAT, BUSCO</text>
+<text x="1221" y="644" font-size="14" text-anchor="middle" fill="#555">check genes</text>
+<circle cx="1398" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="1398" y="626" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BLAST+</text>
+<text x="1398" y="644" font-size="14" text-anchor="middle" fill="#555">similar proteins</text>
+<circle cx="1563.2" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="1563" y="626" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">InterProScan</text>
+<text x="1563" y="644" font-size="14" text-anchor="middle" fill="#555">domains, GO terms</text>
+<rect x="87" y="857" width="26" height="26" rx="5" fill="#fff" stroke="#222" stroke-width="3.5" stroke-dasharray="5,3"/>
+<text x="100" y="828" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Annotation</text>
+<text x="100" y="846" font-size="14" text-anchor="middle" fill="#555">GFF, optional</text>
+<circle cx="218" cy="870" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="218" y="828" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">AGAT</text>
+<text x="218" y="846" font-size="14" text-anchor="middle" fill="#555">gene models</text>
+<circle cx="336" cy="870" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="336" y="828" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BUSCO</text>
+<text x="336" y="846" font-size="14" text-anchor="middle" fill="#555">completeness</text>
+<circle cx="454" cy="870" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="454" y="828" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">BEDTools</text>
+<text x="454" y="846" font-size="14" text-anchor="middle" fill="#555">remove TEs</text>
+<circle cx="572" cy="870" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="572" y="828" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">InterProScan</text>
+<text x="572" y="846" font-size="14" text-anchor="middle" fill="#555">domains, GO terms</text>
+<circle cx="2165.2" cy="590" r="11" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="2165" y="548" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Run summary</text>
+<text x="2165" y="566" font-size="14" text-anchor="middle" fill="#555">Word document</text>
+<rect x="1538.4" y="844" width="26" height="40" rx="13" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="1551" y="910" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">eggNOG-mapper</text>
+<text x="1551" y="928" font-size="14" text-anchor="middle" fill="#555">GO terms</text>
+<rect x="1668.2" y="844" width="26" height="40" rx="13" fill="#fff" stroke="#222" stroke-width="3.5"/>
+<text x="1681" y="910" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">GO summary</text>
+<text x="1681" y="928" font-size="14" text-anchor="middle" fill="#555">combine terms</text>
+<circle cx="926" cy="590" r="18" fill="#fff" stroke="#222" stroke-width="4"/>
+<text x="950" y="548" font-size="16" font-weight="bold" text-anchor="start" fill="#222">BRAKER3</text>
+<text x="950" y="566" font-size="14" text-anchor="start" fill="#555">predict genes</text>
+<circle cx="2035.1999999999998" cy="590" r="26" fill="#fff" stroke="#222" stroke-width="4.5"/>
+<text x="2039" y="530" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">MultiQC</text>
+<text x="2039" y="548" font-size="14" text-anchor="middle" fill="#555">report</text>
+<path d="M 439.0,243.0 V 261.0 A 15.0,5 0 0 0 469.0,261.0 V 243.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="454" cy="243.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="454" y="285" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">BUSCO lineage</text>
+<text x="454" y="301" font-size="13" text-anchor="middle" fill="#555">280 MB</text>
+<path d="M 557.0,243.0 V 261.0 A 15.0,5 0 0 0 587.0,261.0 V 243.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="572" cy="243.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="572" y="285" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">FCS-GX</text>
+<text x="572" y="301" font-size="13" text-anchor="middle" fill="#555">500 GB</text>
+<path d="M 761.0,471.0 V 489.0 A 15.0,5 0 0 0 791.0,489.0 V 471.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="776" cy="471.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="776" y="513" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">Known repeats</text>
+<text x="776" y="529" font-size="13" text-anchor="middle" fill="#555">optional</text>
+<path d="M 262.0,633.0 V 651.0 A 15.0,5 0 0 0 292.0,651.0 V 633.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="277.0" cy="633.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="277" y="675" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">NCBI SRA</text>
+<text x="277" y="691" font-size="13" text-anchor="middle" fill="#555">up to 38 runs</text>
+<path d="M 85.0,716.0 V 734.0 A 15.0,5 0 0 0 115.0,734.0 V 716.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="100" cy="716.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="100" y="758" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">Proteins</text>
+<text x="100" y="774" font-size="13" text-anchor="middle" fill="#555">such as OrthoDB, 4.7 GB</text>
+<path d="M 925.0,673.0 V 691.0 A 15.0,5 0 0 0 955.0,691.0 V 673.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="940" cy="673.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="964" y="680" font-size="14" font-weight="bold" text-anchor="start" fill="#0B4F4F">BUSCO lineage</text>
+<text x="964" y="696" font-size="13" text-anchor="start" fill="#555">280 MB</text>
+<path d="M 1206.0,529.0 V 547.0 A 15.0,5 0 0 0 1236.0,547.0 V 529.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1221.0" cy="529.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="1221" y="500" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">BUSCO lineage</text>
+<text x="1221" y="516" font-size="13" text-anchor="middle" fill="#555">280 MB</text>
+<path d="M 1383.0,529.0 V 547.0 A 15.0,5 0 0 0 1413.0,547.0 V 529.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1398" cy="529.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="1398" y="500" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">Swiss-Prot</text>
+<text x="1398" y="516" font-size="13" text-anchor="middle" fill="#555">90 MB</text>
+<path d="M 1548.2,529.0 V 547.0 A 15.0,5 0 0 0 1578.2,547.0 V 529.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1563.2" cy="529.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="1563" y="500" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">InterPro</text>
+<text x="1563" y="516" font-size="13" text-anchor="middle" fill="#555">34 GB</text>
+<path d="M 321.0,913.0 V 931.0 A 15.0,5 0 0 0 351.0,931.0 V 913.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="336" cy="913.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="336" y="955" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">BUSCO lineage</text>
+<text x="336" y="971" font-size="13" text-anchor="middle" fill="#555">280 MB</text>
+<path d="M 557.0,913.0 V 931.0 A 15.0,5 0 0 0 587.0,931.0 V 913.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="572" cy="913.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="572" y="955" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">InterPro</text>
+<text x="572" y="971" font-size="13" text-anchor="middle" fill="#555">34 GB</text>
+<path d="M 1536.4,783.0 V 801.0 A 15.0,5 0 0 0 1566.4,801.0 V 783.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1551.4" cy="783.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="1551" y="754" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">eggNOG</text>
+<text x="1551" y="770" font-size="13" text-anchor="middle" fill="#555">48 GB</text>
+<path d="M 1666.2,783.0 V 801.0 A 15.0,5 0 0 0 1696.2,801.0 V 783.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1681.2" cy="783.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="1681" y="754" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">Gene Ontology</text>
+<text x="1681" y="770" font-size="13" text-anchor="middle" fill="#555">30 MB</text>
+<line x1="60" y1="1020" x2="104" y2="1020" stroke="#2E86C1" stroke-width="9" stroke-linecap="round"/>
+<text x="116" y="1025" font-size="15" text-anchor="start" fill="#222">Assembly checks</text>
+<line x1="291" y1="1020" x2="335" y2="1020" stroke="#8E44AD" stroke-width="9" stroke-linecap="round"/>
+<text x="347" y="1025" font-size="15" text-anchor="start" fill="#222">Repeats</text>
+<line x1="450" y1="1020" x2="494" y2="1020" stroke="#27AE60" stroke-width="9" stroke-linecap="round"/>
+<text x="506" y="1025" font-size="15" text-anchor="start" fill="#222">RNA-seq</text>
+<line x1="609" y1="1020" x2="653" y2="1020" stroke="#E67E22" stroke-width="9" stroke-linecap="round"/>
+<text x="665" y="1025" font-size="15" text-anchor="start" fill="#222">Proteins</text>
+<line x1="777" y1="1020" x2="821" y2="1020" stroke="#C0392B" stroke-width="9" stroke-linecap="round"/>
+<text x="833" y="1025" font-size="15" text-anchor="start" fill="#222">Predicted genes</text>
+<line x1="1008" y1="1020" x2="1052" y2="1020" stroke="#B7950B" stroke-width="9" stroke-linecap="round"/>
+<text x="1064" y="1025" font-size="15" text-anchor="start" fill="#222">Supplied annotation</text>
+<line x1="1275" y1="1020" x2="1319" y2="1020" stroke="#7F8C8D" stroke-width="9" stroke-linecap="round"/>
+<text x="1331" y="1025" font-size="15" text-anchor="start" fill="#222">Reports</text>
+<rect x="60" y="1055" width="22" height="22" rx="4" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="92" y="1071" font-size="15" text-anchor="start" fill="#222">Input</text>
+<circle cx="171" cy="1066" r="10" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="192" y="1071" font-size="15" text-anchor="start" fill="#222">Step</text>
+<circle cx="271" cy="1066" r="10" fill="#fff" stroke="#222" stroke-width="3" stroke-dasharray="4,3"/>
+<text x="292" y="1071" font-size="15" text-anchor="start" fill="#222">Optional step, or depends on the parameters</text>
+<line x1="620" y1="1066" x2="664" y2="1066" stroke="#8E44AD" stroke-width="9" stroke-dasharray="14,9" stroke-linecap="round"/>
+<text x="676" y="1071" font-size="15" text-anchor="start" fill="#222">Alternative route</text>
+<path d="M 830.0,1057.0 V 1075.0 A 15.0,5 0 0 0 860.0,1075.0 V 1057.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="845" cy="1057.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
+<text x="870" y="1071" font-size="15" text-anchor="start" fill="#222">Database that you give</text>
+<path d="M 1060.0,1057.0 V 1075.0 A 15.0,5 0 0 0 1090.0,1075.0 V 1057.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1075" cy="1057.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
+<text x="1100" y="1071" font-size="15" text-anchor="start" fill="#222">Database that is downloaded if you don't give it</text>
 </svg>

@@ -28,13 +28,15 @@ This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) temp
 
 ![Workflow of the pipeline](docs/images/metro_map.svg)
 
+Dark symbols are databases that you give, and light ones are downloaded if you don't give them. The [usage documentation](docs/usage.md#databases) says where to get each one, and which to start with.
+
 1. Index each assembly ([SAMtools](https://www.htslib.org/)), and check its statistics ([QUAST](https://github.com/ablab/quast)) and completeness ([BUSCO](https://busco.ezlab.org/)).
 2. Report contamination ([FCS-GX](https://github.com/ncbi/fcs)). Only if you give its database.
 3. Find long regions that are present twice in an assembly ([minimap2](https://github.com/lh3/minimap2)), and check completeness with one copy hidden ([BUSCO](https://busco.ezlab.org/)).
 4. Find transposable elements and soft-mask them ([HiTE](https://github.com/CSU-KangHu/HiTE), or [RepeatModeler](https://github.com/Dfam-consortium/RepeatModeler) and [RepeatMasker](https://www.repeatmasker.org/)).
 5. Check any annotation supplied with an assembly ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/)), and remove the proteins of transposable elements from it ([BEDTools](https://github.com/arq5x/bedtools2)).
 6. Choose public RNA-seq runs for each species ([Entrez Direct](https://www.ncbi.nlm.nih.gov/books/NBK179288/)), or use your own reads. Download ([SRA Toolkit](https://github.com/ncbi/sra-tools)), trim ([Trimmomatic](https://github.com/usadellab/Trimmomatic)), check ([FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)) and map them ([HISAT2](https://daehwankimlab.github.io/hisat2/)), and leave out libraries with too few mapped reads.
-7. Predict genes from the RNA-seq alignments and proteins of related species ([BRAKER3](https://github.com/Gaius-Augustus/BRAKER)), or from proteins only ([ProtHint](https://github.com/gatech-genemark/ProtHint)).
+7. Predict genes from the RNA-seq alignments and proteins of related species ([BRAKER3](https://github.com/Gaius-Augustus/BRAKER)), or from proteins only ([ProtHint](https://github.com/gatech-genemark/ProtHint)) for genomes without RNA-seq. The results show which genomes have less evidence.
 8. Remove predicted genes in the hidden copies of duplicated regions ([BEDTools](https://github.com/arq5x/bedtools2), [AGAT](https://github.com/NBISweden/AGAT)), and check the genes that are left ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/)).
 9. Find the functions of the predicted proteins ([BLAST+](https://blast.ncbi.nlm.nih.gov/) against [Swiss-Prot](https://www.uniprot.org/), [InterProScan](https://github.com/ebi-pf-team/interproscan)), and add them to the annotation ([AGAT](https://github.com/NBISweden/AGAT)).
 10. Find GO terms for the supplied and predicted proteins ([eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) and InterProScan), and show which of them each term comes from.
