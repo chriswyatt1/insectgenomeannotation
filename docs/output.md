@@ -162,7 +162,7 @@ Turn the whole step off with `--skip_repeats`.
 
 - `rnaseq/`
   - `*.public_runs.tsv`: Public RNA-seq runs chosen for each genome, best first. `role` is `annotation` for the first choices, or `reserve`, and `round` is the round of reserve runs (0 for the first choices).
-  - `rnaseq_libraries.tsv`: Number of mapped reads of each library, how many of them map to one place only, and whether the library is used.
+  - `rnaseq_libraries.tsv`: Number of mapped reads of each library, how many of them map to one place only, whether that is enough, and whether the library is used.
   - `fastqc/`: Quality of the trimmed reads.
   - `hisat2/`: Alignment summaries. The alignments themselves are not saved, as they are very large.
 
@@ -175,6 +175,7 @@ Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmoma
 <details markdown="1">
 <summary>Output files</summary>
 
+- `gene_prediction/evidence.tsv`: [The evidence for each genome](usage.md#genomes-with-less-evidence), and why some have less.
 - `gene_prediction/<sample>/`
   - `braker.gff3` and `braker.gtf`: Predicted genes.
   - `braker.aa`: Proteins of the predicted genes.
@@ -268,24 +269,25 @@ These GO terms are not added to the annotation file. The ones in `*.annotation.f
 
 [MultiQC](http://multiqc.info) makes one HTML report with the results of every genome. Its sections follow the order of the pipeline, and only steps that ran have a section:
 
-| Section            | Shows                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| QUAST              | Size and contiguity of each assembly                                                 |
-| BUSCO              | Completeness of assemblies and annotations, with and without duplicated regions      |
-| Contamination      | Percentage of each assembly that FCS-GX would remove                                 |
-| Duplicated regions | Number and length of the hidden copies                                               |
-| Repeats            | Percentage of each assembly in each type of repeat                                   |
-| FastQC             | Quality of the RNA-seq reads                                                         |
-| Trimmomatic        | Reads removed by trimming                                                            |
-| HISAT2             | Reads that map to the genome                                                         |
-| Samtools           | Mapped reads in each library                                                         |
-| RNA-seq libraries  | Libraries used for gene prediction, and those left out                               |
-| Gene structure     | Number of genes, and genes with one exon or that overlap others, for each annotation |
-| Protein functions  | Predicted genes with a match in Swiss-Prot or InterPro                               |
-| GO terms           | Genes with GO terms from eggNOG, for supplied and predicted annotations              |
-| Methods            | A description of the steps that ran, with the tools to cite and their references     |
-| Software versions  | Version of each tool                                                                 |
-| Workflow summary   | Parameters of the run                                                                |
+| Section                      | Shows                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| QUAST                        | Size and contiguity of each assembly                                                 |
+| BUSCO                        | Completeness of assemblies and annotations, with and without duplicated regions      |
+| Contamination                | Percentage of each assembly that FCS-GX would remove                                 |
+| Duplicated regions           | Number and length of the hidden copies                                               |
+| Repeats                      | Percentage of each assembly in each type of repeat                                   |
+| FastQC                       | Quality of the RNA-seq reads                                                         |
+| Trimmomatic                  | Reads removed by trimming                                                            |
+| HISAT2                       | Reads that map to the genome                                                         |
+| Samtools                     | Mapped reads in each library                                                         |
+| RNA-seq libraries            | Libraries used for gene prediction, and those left out                               |
+| Evidence for gene prediction | What the genes of each genome are based on, and why some genomes have less evidence  |
+| Gene structure               | Number of genes, and genes with one exon or that overlap others, for each annotation |
+| Protein functions            | Predicted genes with a match in Swiss-Prot or InterPro                               |
+| GO terms                     | Genes with GO terms from eggNOG, for supplied and predicted annotations              |
+| Methods                      | A description of the steps that ran, with the tools to cite and their references     |
+| Software versions            | Version of each tool                                                                 |
+| Workflow summary             | Parameters of the run                                                                |
 
 Names in the report are those in the samplesheet. Annotations supplied in the samplesheet are shown as `<sample>.supplied`, or `<sample>.supplied_without_tes` after removing the proteins of transposable elements, and annotations made by the pipeline as `<sample>.predicted`. Assemblies with one copy of each duplicated region hidden are shown as `<sample>.without_duplicates`. The tables in the report are also in `multiqc_data/`.
 

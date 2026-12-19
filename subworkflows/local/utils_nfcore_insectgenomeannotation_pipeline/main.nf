@@ -134,6 +134,7 @@ workflow PIPELINE_COMPLETION {
 
     take:
     monochrome_logs // boolean: Disable ANSI colour codes in log output
+    evidence_table  //  string: Path to the table of the evidence for each genome, or null if there isn't one
 
     main:
 
@@ -143,6 +144,9 @@ workflow PIPELINE_COMPLETION {
     workflow.onComplete {
 
         completionSummary(monochrome_logs)
+
+        // The first warning about this can be days earlier
+        remindOfEvidence(evidence_table)
 
     }
 
@@ -156,6 +160,28 @@ workflow PIPELINE_COMPLETION {
     FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
+
+//
+// Warn at the end of a run that some genomes have less evidence. 'workflow' and 'log' work here, but not in onComplete itself
+//
+def remindOfEvidence(evidence_table) {
+    def reminder = workflow.success ? evidenceReminder(evidence_table) : ''
+    if (reminder) {
+        log.warn(reminder)
+    }
+}
+
+//
+// Say how many genomes have less evidence for their genes than the others, or nothing if they all have the same
+//
+def evidenceReminder(evidence_table) {
+    def table = evidence_table ? file(evidence_table) : null
+    if (!table?.exists()) {
+        return ''
+    }
+    def less = table.readLines().drop(1).count { line -> line.tokenize('\t')[1] != 'RNA-seq and proteins' }
+    return less ? "${less} of the genomes ${less == 1 ? 'has' : 'have'} less evidence than RNA-seq and proteins. See ${table} or the report before you compare them." : ''
+}
 
 //
 // Check parameters that depend on each other, which the schema can't do
@@ -206,9 +232,11 @@ def getSamplesheetFile(path, samplesheet) {
 
 //
 // The steps that ran, as sentences for the methods description. Each {tool} is replaced by its name and citation from
-// toolReferences()
+// toolReferences(). 'genomes' has the evidence that each genome had, from RNASEQ_EVIDENCE
 //
-def methodsSteps() {
+def methodsSteps(genomes) {
+    def with_rnaseq = genomes.findAll { genome -> genome.libraries }
+    def proteins_only = genomes.findAll { genome -> !genome.libraries }
     def steps = [ 'Assemblies were indexed with {samtools}.' ]
     if (!params.skip_quast) {
         steps << 'Assembly statistics were calculated with {quast}.'
@@ -241,19 +269,29 @@ def methodsSteps() {
         }
     }
     if (params.evidence == 'rnaprot') {
-        if (!params.skip_sra_search) {
+        def public_runs = genomes.any { genome -> genome.public_runs }
+        if (public_runs) {
             steps << 'Public RNA-seq runs were found with {entrezdirect} and downloaded with the {sratools}.'
         }
-        steps << 'RNA-seq reads were trimmed with {trimmomatic}, checked with {fastqc} and mapped with {hisat2}.'
-        if (!params.skip_sra_search && params.compat_mode != 'original') {
-            steps << "Public runs with fewer than ${String.format('%,d', params.min_mapped_reads as long)} uniquely mapped reads were not used."
+        if (with_rnaseq) {
+            steps << 'RNA-seq reads were trimmed with {trimmomatic}, checked with {fastqc} and mapped with {hisat2}.'
+        }
+        if (public_runs && params.compat_mode != 'original') {
+            steps << "Public runs with fewer than ${String.format('%,d', params.min_mapped_reads as long)} uniquely mapped reads were only used for genomes that had fewer than ${params.sra_runs} better ones."
         }
     }
     if (!params.skip_gene_prediction) {
-        if (params.evidence == 'rnaprot') {
+        if (with_rnaseq) {
             steps << 'Genes were predicted with {braker3}, using the RNA-seq alignments and proteins from related species.'
-        } else {
-            steps << 'Genes were predicted with {braker3}, using hints made with {prothint} from proteins of related species.'
+        }
+        if (proteins_only) {
+            steps << (with_rnaseq
+                ? "There was no usable RNA-seq for ${proteins_only.collect { genome -> genome.genome }.join(', ')}, so genes were predicted from proteins only, using hints made with {prothint}."
+                : 'Genes were predicted with {braker3}, using hints made with {prothint} from proteins of related species.')
+        }
+        def less = with_rnaseq.findAll { genome -> !genome.full }
+        if (less) {
+            steps << "The RNA-seq was not equivalent for every genome: ${less.collect { genome -> "${genome.genome} (${genome.note})" }.join('; ')}."
         }
         if (!params.skip_duplicates) {
             steps << 'Predicted genes in the hidden copies of duplicated regions were removed with {bedtools} and {agat}.'
@@ -317,23 +355,23 @@ def toolReferences() {
 //
 // Generate methods description for MultiQC
 //
-def toolCitationText() {
+def toolCitationText(genomes) {
     def references = toolReferences()
-    return methodsSteps()
+    return methodsSteps(genomes)
         .collect { sentence -> sentence.replaceAll(/\{(\w+)\}/) { _match, tool -> "${references[tool][0]} (${references[tool][1]})" } }
         .join(' ')
 }
 
-def toolBibliographyText() {
+def toolBibliographyText(genomes) {
     def references = toolReferences()
-    def tools = methodsSteps().collectMany { sentence -> (sentence =~ /\{(\w+)\}/).collect { match -> match[1] } }.unique()
+    def tools = methodsSteps(genomes).collectMany { sentence -> (sentence =~ /\{(\w+)\}/).collect { match -> match[1] } }.unique()
     return references
         .findAll { tool, _reference -> tool in tools }
         .collect { _tool, reference -> "<li>${reference[2]}</li>" }
         .join(' ')
 }
 
-def methodsDescriptionText(mqc_methods_yaml) {
+def methodsDescriptionText(mqc_methods_yaml, genomes) {
     // Convert  to a named map so can be used as with familiar NXF ${workflow} variable syntax in the MultiQC YML file
     def meta = [:]
     meta.workflow = workflow.toMap()
@@ -354,8 +392,8 @@ def methodsDescriptionText(mqc_methods_yaml) {
     meta["nodoi_text"] = meta.manifest_map.doi ? "" : "<li>If available, make sure to update the text to include the Zenodo DOI of version of the pipeline used. </li>"
 
     // Tool references, for the steps that ran
-    meta["tool_citations"] = toolCitationText()
-    meta["tool_bibliography"] = toolBibliographyText()
+    meta["tool_citations"] = toolCitationText(genomes)
+    meta["tool_bibliography"] = toolBibliographyText(genomes)
 
 
     def methods_text = mqc_methods_yaml.text

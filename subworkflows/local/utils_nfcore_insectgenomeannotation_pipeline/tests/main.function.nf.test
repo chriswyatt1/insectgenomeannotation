@@ -1,0 +1,124 @@
+nextflow_function {
+
+    name "Test Functions"
+    script "../main.nf"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "utils_nfcore_insectgenomeannotation_pipeline"
+
+    // methodsSteps() describes what happened to each genome, and not only the settings
+
+    test("methodsSteps - genomes with different evidence") {
+
+        function "methodsSteps"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+            }
+            function {
+                """
+                input[0] = [ [ genome: 'apis', libraries: 3, full: true, note: '', public_runs: true ], [ genome: 'bombus', libraries: 4, full: false, note: '1 of the 3 libraries it needs has enough reads so all 4 are used', public_runs: true ], [ genome: 'osmia', libraries: 0, full: false, note: 'no RNA-seq found', public_runs: false ] ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assertAll(
+                { assert function.result.any { step -> step.startsWith('Public RNA-seq runs were found') } },
+                { assert function.result.any { step -> step.contains('using the RNA-seq alignments and proteins') } },
+                { assert function.result.contains('There was no usable RNA-seq for osmia, so genes were predicted from proteins only, using hints made with {prothint}.') },
+                { assert function.result.contains('The RNA-seq was not equivalent for every genome: bombus (1 of the 3 libraries it needs has enough reads so all 4 are used).') }
+            )
+        }
+    }
+
+    test("methodsSteps - no RNA-seq for any genome") {
+
+        function "methodsSteps"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+            }
+            function {
+                """
+                input[0] = [ [ genome: 'osmia', libraries: 0, full: false, note: 'no RNA-seq found', public_runs: false ] ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assertAll(
+                { assert !function.result.any { step -> step.contains('RNA-seq') } },
+                { assert function.result.contains('Genes were predicted with {braker3}, using hints made with {prothint} from proteins of related species.') }
+            )
+        }
+    }
+
+    test("methodsSteps - the user's own reads") {
+
+        function "methodsSteps"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+            }
+            function {
+                """
+                input[0] = [ [ genome: 'own', libraries: 1, full: true, note: '', public_runs: false ] ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assertAll(
+                { assert function.result.any { step -> step.startsWith('RNA-seq reads were trimmed') } },
+                { assert !function.result.any { step -> step.contains('Public') || step.contains('{prothint}') || step.contains('not equivalent') } }
+            )
+        }
+    }
+
+    test("evidenceReminder - two genomes with less evidence") {
+
+        function "evidenceReminder"
+
+        when {
+            function {
+                """
+                input[0] = "${projectDir}/subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline/tests/evidence.tsv"
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.startsWith('2 of the genomes have less evidence than RNA-seq and proteins.')
+        }
+    }
+
+    test("evidenceReminder - no table") {
+
+        function "evidenceReminder"
+
+        when {
+            function {
+                """
+                input[0] = null
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == ''
+        }
+    }
+}

@@ -212,6 +212,7 @@ workflow INSECTGENOMEANNOTATION {
     // RNA-seq reads, unless only proteins are used as evidence
     //
     def ch_rnaseq_bam = channel.empty()
+    def ch_evidence = PREPARE_GENOME.out.fasta.map { meta, _fasta -> proteinEvidence(meta.id) }
     if (evidence == 'rnaprot') {
         //
         // SUBWORKFLOW: Choose the RNA-seq libraries for each genome
@@ -243,22 +244,42 @@ workflow INSECTGENOMEANNOTATION {
 
         // List the libraries with their number of mapped reads, for the user and for the MultiQC report
         def ch_rnaseq_libraries = RNASEQ_EVIDENCE.out.libraries
-            .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.unique_reads, library.used ? 'yes' : 'no' ].join('\t') }
+            .map { meta, library -> [ meta.id, meta.genome, meta.single_end ? 'single-end' : 'paired-end', library.reads, library.unique_reads, library.enough_reads ? 'yes' : 'no', library.used ? 'yes' : 'no' ].join('\t') }
             .collectFile(
                 storeDir: "${outdir}/rnaseq",
                 name: 'rnaseq_libraries.tsv',
-                seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'unique_reads', 'used' ].join('\t'),
+                seed: [ 'library', 'genome', 'layout', 'mapped_reads', 'unique_reads', 'enough_reads', 'used' ].join('\t'),
                 sort: true,
                 newLine: true
             )
         ch_multiqc_files = ch_multiqc_files.mix(ch_rnaseq_libraries)
         ch_rnaseq_bam = RNASEQ_EVIDENCE.out.bam
+        ch_evidence = RNASEQ_EVIDENCE.out.evidence
     }
 
     //
     // SUBWORKFLOW: Predict genes
     //
     if (!skip_gene_prediction) {
+        // Show which genomes have less evidence than the others, as their genes can't be compared in the same way
+        ch_evidence
+            .filter { genome -> evidence == 'rnaprot' && !genome.full }
+            .toSortedList { a, b -> a.genome <=> b.genome }
+            .filter { genomes -> genomes }
+            .subscribe { genomes -> log.warn(evidenceWarning(genomes)) }
+
+        ch_multiqc_files = ch_multiqc_files.mix(
+            ch_evidence
+                .map { genome -> [ genome.genome, genome.label, genome.libraries, genome.enough_reads, genome.unique_reads, genome.note ].join('\t') }
+                .collectFile(
+                    storeDir: "${outdir}/gene_prediction",
+                    name: 'evidence.tsv',
+                    seed: [ 'genome', 'evidence', 'rnaseq_libraries', 'enough_reads', 'unique_reads', 'note' ].join('\t'),
+                    sort: true,
+                    newLine: true
+                )
+        )
+
         GENE_PREDICTION (
             ch_genome_for_genes,
             ch_rnaseq_bam,
@@ -378,7 +399,9 @@ workflow INSECTGENOMEANNOTATION {
     def ch_multiqc_custom_methods_description = multiqc_methods_description
         ? file(multiqc_methods_description, checkIfExists: true)
         : file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true)
-    def ch_methods_description = channel.value(methodsDescriptionText(ch_multiqc_custom_methods_description))
+    def ch_methods_description = ch_evidence
+        .toSortedList { a, b -> a.genome <=> b.genome }
+        .map { genomes -> methodsDescriptionText(ch_multiqc_custom_methods_description, genomes) }
     ch_multiqc_files = ch_multiqc_files.mix(ch_methods_description.collectFile(name: 'methods_description_mqc.yaml', sort: true))
     MULTIQC(
         ch_multiqc_files.flatten().collect().map { files ->
@@ -414,6 +437,21 @@ def duplicatesSummary(meta, bed, sizes) {
     def assembly_bp = sizes.readLines().findAll { line -> line.trim() }.sum(0L) { line -> line.tokenize('\t')[1].toLong() }
     def hidden_pct = assembly_bp ? String.format('%.2f', 100 * hidden_bp / assembly_bp) : '0.00'
     return [ meta.id, regions.size(), hidden_bp, assembly_bp, hidden_pct ].join('\t')
+}
+
+//
+// Evidence for the genes of a genome when RNA-seq is turned off, in the same form as from RNASEQ_EVIDENCE
+//
+def proteinEvidence(genome) {
+    return [ genome: genome, label: 'Proteins only', full: false, libraries: 0, enough_reads: 0, unique_reads: 0L, public_runs: false, note: 'RNA-seq is turned off' ]
+}
+
+//
+// Warning that lists the genomes with less evidence than the others
+//
+def evidenceWarning(genomes) {
+    return "These genomes have less evidence for their genes. They are still annotated, but don't compare them with the others in the same way:\n" +
+        genomes.collect { genome -> "  - ${genome.genome}: ${genome.label} (${genome.note})" }.join('\n')
 }
 
 /*

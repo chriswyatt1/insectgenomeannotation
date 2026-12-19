@@ -61,7 +61,11 @@ nextflow_workflow {
                 { assert libraries['apis_mellifera.paired'].used && libraries['apis_mellifera.single'].used },
                 // Both libraries are grouped for their genome. The reads from the wrong species don't map, so that library isn't used
                 { assert libraries['bombus_terrestris.wrong_species'].reads < 100 },
-                { assert workflow.out.bam.collect { genome, bams -> "${genome} ${bams.size()}" as String }.contains('apis_mellifera 2') }
+                { assert workflow.out.bam.collect { genome, bams -> "${genome} ${bams.size()}" as String }.contains('apis_mellifera 2') },
+                // Neither genome has a library with 1,000,000 reads. Both are described, so that they can be told apart
+                { assert workflow.out.evidence.collect { evidence -> "${evidence.genome}: ${evidence.label}" as String }.sort() == [
+                    'apis_mellifera: Little RNA-seq and proteins', 'bombus_terrestris: Proteins only'
+                ] }
             )
         }
     }
@@ -98,7 +102,13 @@ nextflow_workflow {
             assert workflow.success
             assertAll(
                 { assert libraries == [ 'one.SRR1 false', 'one.SRR2 false', 'one.SRR3 false', 'one.SRR6 false', 'one.SRR7 false', 'two.SRR4 false', 'two.SRR5 false' ] },
-                { assert workflow.out.bam.size() == 0 }
+                { assert workflow.out.bam.size() == 0 },
+                // Genomes without any RNA-seq are described too
+                { assert workflow.out.evidence.collect { evidence -> "${evidence.genome}: ${evidence.label}, ${evidence.note}" as String }.sort() == [
+                    'no_rnaseq: Proteins only, no RNA-seq found',
+                    'one: Proteins only, no reads of its RNA-seq libraries map to one place',
+                    'two: Proteins only, no reads of its RNA-seq libraries map to one place'
+                ] }
             )
         }
     }

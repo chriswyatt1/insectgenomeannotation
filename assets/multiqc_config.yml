@@ -24,6 +24,8 @@ report_section_order:
     order: 920
   rnaseq_libraries:
     order: 910
+  evidence:
+    order: 905
   gene_structure:
     order: 900
   protein_functions:
@@ -124,7 +126,7 @@ custom_data:
       stacking: "normal"
   rnaseq_libraries:
     section_name: "RNA-seq libraries"
-    description: "Reads of each RNA-seq library that map to its genome, and whether the library is used for gene prediction. Public runs with too few reads that map to one place only are not used."
+    description: "Reads of each RNA-seq library that map to its genome, and whether the library is used for gene prediction. Public runs with too few reads that map to one place only are only used if the genome doesn't have enough better ones."
     file_format: "tsv"
     plot_type: "table"
     pconfig:
@@ -143,8 +145,43 @@ custom_data:
         title: "Uniquely mapped"
         description: "Reads that map to one place only"
         format: "{:,.0f}"
+      enough_reads:
+        title: "Enough reads"
       used:
         title: "Used"
+  evidence:
+    section_name: "Evidence for gene prediction"
+    description: "What the genes of each genome are based on. Genomes with less evidence are annotated too, but their genes are likely to be less complete and less accurate. Differences between them and the other genomes can come from the evidence rather than from the biology."
+    file_format: "tsv"
+    plot_type: "table"
+    pconfig:
+      id: "evidence_table"
+      title: "Gene prediction: evidence"
+      col1_header: "Genome"
+    headers:
+      evidence:
+        title: "Evidence"
+        cond_formatting_rules:
+          pass:
+            - s_eq: "RNA-seq and proteins"
+          warn:
+            - s_contains: "Little"
+            - s_contains: "another species"
+          fail:
+            - s_eq: "Proteins only"
+      rnaseq_libraries:
+        title: "Libraries used"
+        format: "{:,.0f}"
+      enough_reads:
+        title: "With enough reads"
+        description: "Libraries with enough reads that map to one place only"
+        format: "{:,.0f}"
+      unique_reads:
+        title: "Uniquely mapped"
+        description: "Reads of all the libraries used that map to one place only"
+        format: "{:,.0f}"
+      note:
+        title: "Why"
   gene_structure:
     section_name: "Gene structure"
     description: "Genes with one exon, and genes that overlap others. Many of these can be a sign of a poor annotation. Annotations supplied in the samplesheet are shown as 'supplied', and those made by the pipeline as 'predicted'."
@@ -260,6 +297,8 @@ sp:
     fn: "gene_structure.tsv"
   rnaseq_libraries:
     fn: "rnaseq_libraries.tsv"
+  evidence:
+    fn: "evidence.tsv"
   duplicated_regions:
     fn: "duplicated_regions_summary.tsv"
   repeats_summary:

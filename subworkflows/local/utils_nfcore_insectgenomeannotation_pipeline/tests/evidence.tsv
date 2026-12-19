@@ -1,0 +1,4 @@
+genome	evidence	rnaseq_libraries	enough_reads	unique_reads	note
+apis_mellifera	RNA-seq and proteins	3	3	61200345
+bombus_terrestris	Little RNA-seq and proteins	4	1	12400210	1 of the 3 libraries it needs has enough reads so all 4 are used
+osmia_bicornis	Proteins only	0	0	0	no RNA-seq found
