@@ -94,7 +94,7 @@ workflow RNASEQ_INPUT {
     def ch_public_runs = SELECTRNASEQRUNS.out.tsv
         .splitCsv(header: true, sep: '\t')
         .map { meta, run ->
-            [ [ id: "${meta.id}.${run.Run}", genome: meta.id, single_end: run.LibraryLayout == 'SINGLE', role: run.role, round: run.round as Integer, own: false ], run.Run ]
+            [ [ id: "${meta.id}.${run.Run}", genome: meta.id, single_end: run.LibraryLayout == 'SINGLE', role: run.role, round: run.round as Integer, own: false, other_species: otherSpecies(meta.species, run.ScientificName) ], run.Run ]
         }
 
     // A run that the user chose can also be one of the public runs, and should only be used once
@@ -108,6 +108,13 @@ workflow RNASEQ_INPUT {
     fastq    = ch_fastq                        // channel: [ val(meta), [ path(reads) ] ]; meta has id, genome, single_end, role, round and own
     runs     = ch_runs                         // channel: [ val(meta), val(accession) ]; role is 'annotation' or 'reserve', and round is 0 for annotation
     selected = SELECTRNASEQRUNS.out.tsv        // channel: [ val(meta), path(tsv) ]; public runs chosen for each genome
+}
+
+//
+// Name of the species that a run is from, if it isn't the species of the genome. Subspecies are the same species
+//
+def otherSpecies(species, run_species) {
+    return run_species && run_species.tokenize(' ').take(2) != species.tokenize(' ').take(2) ? run_species : null
 }
 
 //

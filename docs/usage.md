@@ -120,7 +120,7 @@ It chooses Illumina and other short-read RNA-seq runs with at least 5 million re
 
 Reads are trimmed with Trimmomatic and mapped to their genome with HISAT2.
 
-- **Public runs** need at least 5 million reads that map to one place only (`--min_mapped_reads`). Reads that map to several places, such as those from repeats, don't count. If fewer than three runs (`--sra_runs`) have enough, the pipeline also downloads the next round of reserve runs, and repeats this until there are enough or the rounds run out.
+- **Public runs** need at least 5 million reads that map to one place only (`--min_mapped_reads`). Reads that map to several places, such as those from repeats, don't count. If fewer than three runs (`--sra_runs`) have enough, the pipeline also downloads the next round of reserve runs, and repeats this until there are enough or the rounds run out. If there are still too few, it uses every run with reads that map to one place, as a little RNA-seq is better than none.
 - **Your own libraries** are always used, unless none of their reads map to one place. Check the number of mapped reads in the report.
 
 A public run that can't be downloaded doesn't stop the pipeline.
@@ -133,6 +133,21 @@ This step can take days for a large genome. BRAKER3 doesn't support conda, so us
 
 > [!WARNING]
 > BRAKER3 uses ProtHint and other GeneMark software, which have [their own licence](https://github.com/gatech-genemark/ProtHint/blob/master/LICENSE). ProtHint can only be used for non-commercial research by non-profit institutions. Check that you are allowed to use it. The MIT licence of this pipeline doesn't cover the tools that it runs.
+
+### Genomes with less evidence
+
+Every genome is annotated, even if there is little or no RNA-seq for it. Genes that are predicted from less evidence are likely to be less complete and less accurate, so be careful when you compare these genomes with the others: the differences can come from the evidence rather than from the biology.
+
+The report, the methods text and `gene_prediction/evidence.tsv` show the evidence for each genome:
+
+| Evidence                                                                                   | Meaning                                                                                                   |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| RNA-seq and proteins                                                                       | The genome has enough good libraries: three public runs (`--sra_runs`), or one library if you chose them. |
+| Little RNA-seq and proteins                                                                | There are fewer good libraries than that, so every library is used.                                       |
+| RNA-seq of another species and proteins, or little RNA-seq of another species and proteins | There are no public runs for the species, so they are from the same genus.                                |
+| Proteins only                                                                              | There is no RNA-seq, or none of its reads map to one place.                                               |
+
+To give every genome the same evidence, use `--evidence prot`, which ignores RNA-seq for all of them.
 
 ### Proteins
 
@@ -246,14 +261,14 @@ process {
 
 This pipeline is based on [scripts](https://github.com/Alex-cdea/Gene_annotation_source_drives_artefacts_in_comparative_genomics) that were written for a manuscript. Some steps have two versions. To compare your results with the original scripts, use `--compat_mode original`.
 
-| Step                             | `standard` (default)                                                                                                    | `original`                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Duplicated regions               | Keeps the copy on the longer sequence.                                                                                  | Takes every second alignment, and keeps the first region in it.                                                       |
-| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked.                    | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline.                          |
-| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                                                | Removes sequences where about half of the letters or more are A, C, G or T.                                           |
-| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                                       | Uses any type of library, in the order that the scripts sort them.                                                    |
-| RNA-seq libraries with few reads | Public runs need `--min_mapped_reads` uniquely mapped reads. Rounds of reserve runs are used while too few have enough. | Uses every library that was mapped. One round of reserve runs is used if there are fewer than `--sra_runs` libraries. |
-| Strand of the RNA-seq reads      | Treats libraries as unstranded.                                                                                         | Treats libraries as stranded (`RF`).                                                                                  |
+| Step                             | `standard` (default)                                                                                                                                          | `original`                                                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Duplicated regions               | Keeps the copy on the longer sequence.                                                                                                                        | Takes every second alignment, and keeps the first region in it.                                                       |
+| Masking                          | Removes any masking that the assembly already has, so only repeats found by the pipeline are masked.                                                          | Keeps the masking that the assembly already has, and adds the repeats found by the pipeline.                          |
+| DNA sequences among the proteins | Removes sequences where at least 95% of the letters are A, C, G, T or N.                                                                                      | Removes sequences where about half of the letters or more are A, C, G or T.                                           |
+| Choosing RNA-seq runs            | Only uses short-read RNA-seq. Paired-end runs come first, then the longest reads.                                                                             | Uses any type of library, in the order that the scripts sort them.                                                    |
+| RNA-seq libraries with few reads | Public runs need `--min_mapped_reads` uniquely mapped reads. Rounds of reserve runs are used while too few have enough, and then every run with mapped reads. | Uses every library that was mapped. One round of reserve runs is used if there are fewer than `--sra_runs` libraries. |
+| Strand of the RNA-seq reads      | Treats libraries as unstranded.                                                                                                                               | Treats libraries as stranded (`RF`).                                                                                  |
 
 ## Running the pipeline
 

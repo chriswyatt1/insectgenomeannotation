@@ -117,6 +117,7 @@ workflow {
     //
     PIPELINE_COMPLETION (
         params.monochrome_logs,
+        params.skip_gene_prediction || params.evidence != 'rnaprot' ? null : "${params.outdir}/gene_prediction/evidence.tsv"
     )
 }
 
