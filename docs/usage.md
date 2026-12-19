@@ -42,6 +42,23 @@ The name of a sequence is the part of its FASTA header before the first space. E
 
 Any style of name works, such as those from NCBI, Ensembl or an assembler. Some tools change or refuse names that have characters other than letters, numbers, `_`, `-` and `.`, or more than 50 characters. If a genome has any of these, the pipeline gives its sequences short names (`seq1`, `seq2` and so on) while it finds repeats and predicts genes, and puts the original names back in the results. If a result has a name that is not in the genome, the pipeline stops.
 
+## Databases
+
+Some steps compare your genomes with databases. Download the large ones once, and use the same copy for every run. Your cluster may already have them, so ask before you download them again.
+
+| Database                                                                     | Used for              | Size                    | If you don't give it                    | To start with                                                                     |
+| ---------------------------------------------------------------------------- | --------------------- | ----------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| [Proteins of related species](#proteins) (`--protein_db`)                    | Predicting genes      | 4.7 GB                  | The pipeline stops                      | Arthropod proteins from OrthoDB 12                                                |
+| [BUSCO lineage](#genome-quality-checks) (`--busco_db`)                       | Checking completeness | 30 to 500 MB            | Downloaded in every run                 | `insecta_odb12`, or the order of your species, such as `hymenoptera_odb12`        |
+| [Swiss-Prot](#swiss-prot-and-interproscan-databases) (`--swissprot_db`)      | Functions of proteins | 90 MB                   | Downloaded in every run                 | All of Swiss-Prot                                                                 |
+| [InterProScan](#swiss-prot-and-interproscan-databases) (`--interproscan_db`) | Domains and families  | 34 GB (6.5 GB download) | The pipeline stops, and says what to do | All its databases, or Pfam only (`--interproscan_applications Pfam`) to save time |
+| [eggNOG](#eggnog-database) (`--eggnog_db`)                                   | GO terms              | 48 GB (12 GB download)  | The pipeline stops, and says what to do | Version 5.0.2, which is the only one that works                                   |
+| [FCS-GX](#contamination) (`--fcsgx_db`)                                      | Finding contamination | 500 GB                  | This step is left out                   | Leave it out, unless your genome could be contaminated                            |
+
+For a first run without the two that the pipeline stops for, add `--skip_interproscan --skip_eggnog`. You can add them later with `-resume`, without running the other steps again.
+
+To let the pipeline download InterProScan and eggNOG, add `--download_databases`. It downloads them in every run, unless you [keep them](#keeping-downloaded-databases).
+
 ## Genome quality checks
 
 BUSCO needs a lineage, which is a set of genes expected in your species. The default is `insecta_odb12`. Choose a closer one if you can, as it will have more genes and give a more precise result, for example:
@@ -186,9 +203,7 @@ The pipeline looks for the functions of the predicted proteins in two ways:
 
 The results are added to the annotation, in a separate file. Every transcript is searched, not only the longest one of each gene.
 
-### Databases
-
-By default, the pipeline downloads the databases in every run. If you run it more than once, download them yourself, or [keep the ones that it downloads](#keeping-downloaded-databases).
+### Swiss-Prot and InterProScan databases
 
 **Swiss-Prot** is small (90 MB), but changes about every eight weeks. Keep a copy to use the same release for every run:
 
@@ -226,9 +241,9 @@ Both go through the same steps, so you can compare them. Turn this off with `--s
 
 The pipeline also counts the genes that have each GO term. The names of the terms come from the current release of the [Gene Ontology](https://geneontology.org), or from your own copy with `--go_obo`. Turn this off with `--skip_go_summary`.
 
-### Database
+### eggNOG database
 
-The database is a download of 12 GB, which unpacks to about 48 GB. By default, the pipeline downloads it in every run. If you run it more than once, [keep the one that it downloads](#keeping-downloaded-databases), or download it yourself:
+The database is a download of 12 GB, which unpacks to about 48 GB:
 
 ```bash
 mkdir eggnog_5.0.2
@@ -250,7 +265,7 @@ If a task has more than 40 GB of memory, eggNOG-mapper loads the whole database 
 
 ## Keeping downloaded databases
 
-The InterProScan and eggNOG databases are large. Instead of downloading them yourself, you can let the pipeline download them once and keep them for later runs. Save this as `databases.config`, with a folder of your choice, and add `-c databases.config` to every run:
+The InterProScan and eggNOG databases are large. Instead of downloading them yourself, you can let the pipeline download them once and keep them for later runs. Save this as `databases.config`, with a folder of your choice, and add `-c databases.config --download_databases` to every run. It only downloads them if they aren't in these folders:
 
 ```groovy
 process {
