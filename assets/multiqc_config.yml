@@ -151,7 +151,7 @@ custom_data:
         title: "Used"
   evidence:
     section_name: "Evidence for gene prediction"
-    description: "What the genes of each genome are based on. Genomes with less evidence are annotated too, but their genes are likely to be less complete and less accurate. Differences between them and the other genomes can come from the evidence rather than from the biology."
+    description: "What the genes of each genome are based on, and whether the genome could be annotated. Genomes with less evidence are annotated too, but their genes are likely to be less complete and less accurate. Differences between them and the other genomes can come from the evidence rather than from the biology."
     file_format: "tsv"
     plot_type: "table"
     pconfig:
@@ -159,6 +159,13 @@ custom_data:
       title: "Gene prediction: evidence"
       col1_header: "Genome"
     headers:
+      annotated:
+        title: "Annotated"
+        cond_formatting_rules:
+          pass:
+            - s_eq: "yes"
+          fail:
+            - s_eq: "no"
       evidence:
         title: "Evidence"
         cond_formatting_rules:

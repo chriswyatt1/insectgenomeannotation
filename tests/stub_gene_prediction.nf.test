@@ -36,9 +36,9 @@ nextflow_pipeline {
                 { assert path("$outputDir/gene_prediction/apis_mellifera/braker.gff3").exists() },
                 // Stubs have no mapped reads, so both genomes are annotated from proteins only, and the table says why
                 { assert path("$outputDir/gene_prediction/evidence.tsv").readLines() == [
-                    'genome\tevidence\trnaseq_libraries\tenough_reads\tunique_reads\tnote',
-                    'apis_mellifera\tProteins only\t0\t0\t0\tno reads of its RNA-seq libraries map to one place',
-                    'bombus_terrestris\tProteins only\t0\t0\t0\tno RNA-seq found'
+                    'genome\tannotated\tevidence\trnaseq_libraries\tenough_reads\tunique_reads\tnote',
+                    'apis_mellifera\tyes\tProteins only\t0\t0\t0\tno reads of its RNA-seq libraries map to one place',
+                    'bombus_terrestris\tyes\tProteins only\t0\t0\t0\tno RNA-seq found'
                 ] },
                 { assert path("$outputDir/gene_prediction/bombus_terrestris/braker.gff3").exists() },
                 { assert annotation.any { file -> file == 'annotation/apis_mellifera.annotation.gff' } },

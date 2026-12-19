@@ -149,6 +149,12 @@ The report, the methods text and `gene_prediction/evidence.tsv` show the evidenc
 
 To give every genome the same evidence, use `--evidence prot`, which ignores RNA-seq for all of them.
 
+### Genomes without an annotation
+
+If ProtHint or BRAKER3 fails for a genome, the pipeline carries on with the others. The report and `gene_prediction/evidence.tsv` show which genomes have no annotation and which step failed, and the pipeline says so again at the end. It only stops if this happens for every genome.
+
+To find the reason, search `.nextflow.log` for the name of the step and the genome, such as `BRAKER3 (apis_mellifera)`. It has the folder of the task, with the error in `.command.err`. BRAKER3 often fails if a genome is small or in many short pieces, or if there is too little evidence to train it. To try again once you have fixed the problem, run the same command with `-resume`.
+
 ### Proteins
 
 You need to provide proteins from related species with `--protein_db`. BRAKER3 works best with a large set that has many species for each gene family. A good choice is the set of arthropod proteins from OrthoDB, [prepared by the BRAKER authors](https://bioinf.uni-greifswald.de/bioinf/partitioned_odb12/) (4.7 GB):
