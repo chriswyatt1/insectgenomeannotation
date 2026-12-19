@@ -143,7 +143,7 @@ For genomes without RNA-seq reads, the pipeline first aligns the proteins with [
 
 ### Conserved genes
 
-BRAKER3 uses BUSCO genes to find more conserved genes, and to choose the best of its gene sets. Choose the lineage with `--braker_busco_lineage`. This version of BRAKER3 only works with `odb10` lineages, so it is separate from `--busco_lineage`. The default is `insecta_odb10`.
+BRAKER3 uses BUSCO genes to find more conserved genes, and to choose the best of its gene sets. Choose the lineage with `--braker_busco_lineage`. This version of BRAKER3 only works with `odb12` lineages, so it is separate from `--busco_lineage`, which also takes others. The default is `insecta_odb12`.
 
 BRAKER3 downloads this lineage while it runs. If your compute nodes have no internet access, use `--skip_braker_busco`.
 

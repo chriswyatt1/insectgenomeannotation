@@ -35,5 +35,6 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 ### `Dependencies`
 
 - [#13](https://github.com/chriswyatt1/insectgenomeannotation/pull/13) Update the nf-core MultiQC module and the `utils_nfcore_pipeline` and `utils_nextflow_pipeline` subworkflows
+- [#16](https://github.com/chriswyatt1/insectgenomeannotation/pull/16) Update BRAKER3 from 3.0.7.5 to 3.1.5, which uses `odb12` lineages, and run it in CI
 
 ### `Deprecated`
