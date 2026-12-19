@@ -103,6 +103,14 @@ workflow PIPELINE_INITIALISATION {
         .set { ch_samplesheet }
 
     //
+    // Ask before downloading databases that could fill the user's disk. Stubs don't download anything
+    //
+    def missing = missingDatabases(samplesheetToList(input, "${projectDir}/assets/schema_input.json").any { row -> row[2] })
+    if (missing && !params.download_databases && !workflow.stubRun) {
+        error(databaseInstructions(missing))
+    }
+
+    //
     // Create channel from the user's own RNA-seq libraries provided through params.rnaseq_input
     //
     def ch_rnaseq = channel.empty()
@@ -184,6 +192,32 @@ def evidenceReminder(evidence_table) {
 }
 
 //
+// Large databases that this run needs, but that the user hasn't given. Smaller ones are downloaded without asking
+//
+def missingDatabases(has_annotations) {
+    def missing = []
+    if (!params.skip_interproscan && !params.interproscan_db && !params.skip_gene_prediction) {
+        missing << "InterProScan 5.59-91.0, to find protein domains: 6.5 GB, or 34 GB and 89,000 files after unpacking.\n    Give its folder with '--interproscan_db', or leave this step out with '--skip_interproscan'."
+    }
+    def has_proteins = (has_annotations && !params.skip_input_gff_qc) || (!params.skip_gene_prediction && !params.skip_annotation_qc)
+    if (!params.skip_eggnog && !params.eggnog_db && has_proteins) {
+        missing << "eggNOG 5.0.2, to find GO terms: 12 GB, or 48 GB after unpacking.\n    Give its folder with '--eggnog_db', or leave this step out with '--skip_eggnog'."
+    }
+    return missing
+}
+
+//
+// Tell the user how to get the databases that are missing
+//
+def databaseInstructions(missing) {
+    return "This run needs large databases that you haven't given:\n\n" +
+        missing.collect { database -> "  - ${database}" }.join('\n') +
+        "\n\nIt is best to download them once, and use the same copy for every run. Your cluster may already have them. See\n" +
+        "${workflow.manifest.homePage}/blob/${workflow.revision ?: 'dev'}/docs/usage.md#databases\n\n" +
+        "To let the pipeline download them for this run, add '--download_databases'."
+}
+
+//
 // Check parameters that depend on each other, which the schema can't do
 //
 def validateInputParameters() {
@@ -194,12 +228,12 @@ def validateInputParameters() {
         error("Gene prediction needs a file of proteins from related species. Please set '--protein_db', or use '--skip_gene_prediction'. The usage documentation suggests where to get one.")
     }
     if (!params.skip_gene_prediction && !params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/35.0").exists()) {
-        error("'--interproscan_db' must be the 'data' folder of InterProScan 5.59-91.0, but ${params.interproscan_db} doesn't have the databases of that version. If you don't set it, the pipeline downloads them.")
+        error("'--interproscan_db' must be the 'data' folder of InterProScan 5.59-91.0, but ${params.interproscan_db} doesn't have the databases of that version. The usage documentation says how to download them.")
     }
     if (!params.skip_eggnog && params.eggnog_db) {
         def missing = [ 'eggnog.db', 'eggnog_proteins.dmnd' ].findAll { name -> !file("${params.eggnog_db}/${name}").exists() }
         if (missing) {
-            error("'--eggnog_db' must be a folder with the eggNOG 5.0.2 database, but ${params.eggnog_db} doesn't have ${missing.join(' or ')}. If you don't set it, the pipeline downloads the database.")
+            error("'--eggnog_db' must be a folder with the eggNOG 5.0.2 database, but ${params.eggnog_db} doesn't have ${missing.join(' or ')}. The usage documentation says how to download the database.")
         }
     }
     if (!params.skip_eggnog && !params.skip_gene_prediction && params.skip_annotation_qc) {

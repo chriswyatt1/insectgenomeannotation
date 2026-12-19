@@ -121,4 +121,126 @@ nextflow_function {
             assert function.result == ''
         }
     }
+
+    test("missingDatabases - both are needed for predicted genes") {
+
+        function "missingDatabases"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+                eggnog_db            = null
+                interproscan_db      = null
+            }
+            function {
+                """
+                input[0] = false
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.collect { database -> database.tokenize(' ')[0] } == [ 'InterProScan', 'eggNOG' ]
+        }
+    }
+
+    test("missingDatabases - only eggNOG is needed for supplied annotations") {
+
+        function "missingDatabases"
+
+        when {
+            params {
+                skip_gene_prediction = true
+                protein_db           = "proteins.fasta"
+                eggnog_db            = null
+                interproscan_db      = null
+            }
+            function {
+                """
+                input[0] = true
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.collect { database -> database.tokenize(' ')[0] } == [ 'eggNOG' ]
+        }
+    }
+
+    test("missingDatabases - none are needed without any annotation") {
+
+        function "missingDatabases"
+
+        when {
+            params {
+                skip_gene_prediction = true
+                protein_db           = "proteins.fasta"
+                eggnog_db            = null
+                interproscan_db      = null
+            }
+            function {
+                """
+                input[0] = false
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.collect { database -> database.tokenize(' ')[0] } == []
+        }
+    }
+
+    test("missingDatabases - none are missing if the user gives them") {
+
+        function "missingDatabases"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+                eggnog_db            = "eggnog"
+                interproscan_db      = "interproscan"
+            }
+            function {
+                """
+                input[0] = true
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.collect { database -> database.tokenize(' ')[0] } == []
+        }
+    }
+
+    test("missingDatabases - none are needed if the steps are left out") {
+
+        function "missingDatabases"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+                eggnog_db            = null
+                interproscan_db      = null
+                skip_eggnog          = true
+                skip_interproscan    = true
+            }
+            function {
+                """
+                input[0] = true
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.collect { database -> database.tokenize(' ')[0] } == []
+        }
+    }
 }

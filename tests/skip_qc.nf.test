@@ -32,4 +32,26 @@ nextflow_pipeline {
             )
         }
     }
+
+    test("-profile test, stop if a large database is missing") {
+
+        when {
+            params {
+                outdir    = "$outputDir"
+                eggnog_db = null
+            }
+        }
+
+        then {
+            def output = (workflow.stdout + workflow.stderr).toString()
+            assert workflow.failed
+            assertAll(
+                { assert output.contains("This run needs large databases that you haven't given") },
+                { assert output.contains("eggNOG 5.0.2, to find GO terms: 12 GB, or 48 GB after unpacking") },
+                { assert output.contains("add '--download_databases'") },
+                // Nothing has started, so nothing is downloaded
+                { assert workflow.trace.tasks().size() == 0 }
+            )
+        }
+    }
 }

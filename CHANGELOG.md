@@ -33,6 +33,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#8](https://github.com/chriswyatt1/insectgenomeannotation/pull/8) Credit the annotation method to Alex-cdea, and say that the pipeline is in development
 - [#12](https://github.com/chriswyatt1/insectgenomeannotation/pull/12) Try the BUSCO lineage download again if it fails, and run all tests when `conf/modules.config`, `conf/base.config` or the RNA-seq samplesheet schema changes
 - [#17](https://github.com/chriswyatt1/insectgenomeannotation/pull/17) Keep the original sequence names in the results of BRAKER3 and the repeat tools, and work with genomes that have very long names or names with characters such as `|`
+- [#21](https://github.com/chriswyatt1/insectgenomeannotation/pull/21) Stop and give instructions if the large databases of InterProScan or eggNOG are missing, instead of downloading them, unless `--download_databases` is used
 
 ### `Dependencies`
 
