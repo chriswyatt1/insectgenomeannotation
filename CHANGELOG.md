@@ -26,6 +26,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#11](https://github.com/chriswyatt1/insectgenomeannotation/pull/11) Add a workflow figure and a list of the steps to the README
 - [#14](https://github.com/chriswyatt1/insectgenomeannotation/pull/14) Count the RNA-seq reads that map to one place only, to decide whether a public run has enough reads, and show them in the report
 - [#15](https://github.com/chriswyatt1/insectgenomeannotation/pull/15) Use up to five rounds of reserve RNA-seq runs (`--sra_reserve_rounds`) for genomes that still have too few good libraries
+- [#19](https://github.com/chriswyatt1/insectgenomeannotation/pull/19) Show which genomes have less evidence for their genes than the others, and why, and use every RNA-seq library of genomes that have too few good ones
 
 ### `Fixed`
 

@@ -77,7 +77,7 @@ workflow RNASEQ_ROUND {
         .map { genome, counts -> [ genome, counts.sum() ] }
 
     emit:
-    libraries     = ch_libraries               // channel: [ val(meta), path(bam), val(library) ]; library has reads, unique_reads and used
+    libraries     = ch_libraries               // channel: [ val(meta), path(bam), val(library) ]; library has reads, unique_reads, enough_reads and used
     good          = ch_good_after              // channel: [ val(genome), val(count) ]; only genomes with good libraries
     multiqc_files = channel.empty()            // channel: path(file)
         .mix(TRIMMOMATIC.out.out_log.map { _meta, log -> log })
@@ -96,7 +96,7 @@ def checkLibrary(meta, bam, flagstat, summary, min_reads, compat_mode) {
     def reads = match ? match[0][1] as long : 0
     def unique_reads = uniqueReads(summary.text)
     def used = compat_mode == 'original' || unique_reads >= (meta.own ? 1 : min_reads)
-    return [ meta, bam, [ reads: reads, unique_reads: unique_reads, used: used ] ]
+    return [ meta, bam, [ reads: reads, unique_reads: unique_reads, enough_reads: unique_reads >= min_reads, used: used ] ]
 }
 
 //
