@@ -1,0 +1,4 @@
+Sample	genes	coding_genes	single_exon_genes	single_exon_pct	overlapping_genes
+apis_mellifera.supplied	12398	9935	1300	10.5	2100
+apis_mellifera.predicted	11804	11804	1705	14.44	950
+osmia_bicornis.predicted	15210	15210	4300	28.3	1500

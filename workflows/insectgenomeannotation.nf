@@ -21,10 +21,12 @@ include { INTERPROSCAN_BATCHES as INTERPROSCAN_SUPPLIED } from '../subworkflows/
 include { GO_TERMS                                      } from '../subworkflows/local/go_terms'
 include { BUSCO_DOWNLOAD                                } from '../modules/nf-core/busco/download/main'
 include { MULTIQC                                       } from '../modules/nf-core/multiqc/main'
+include { RUNSUMMARY                                    } from '../modules/local/runsummary/main'
 include { paramsSummaryMap                              } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc                          } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML                        } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText                        } from '../subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline'
+include { runDetails                                    } from '../subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -68,6 +70,7 @@ workflow INSECTGENOMEANNOTATION {
     skip_eggnog
     eggnog_db
     skip_go_summary
+    skip_run_summary
     go_obo
     compat_mode
     multiqc_config
@@ -442,7 +445,8 @@ workflow INSECTGENOMEANNOTATION {
     def ch_methods_description = ch_evidence
         .toSortedList { a, b -> a.genome <=> b.genome }
         .map { genomes -> methodsDescriptionText(ch_multiqc_custom_methods_description, genomes) }
-    ch_multiqc_files = ch_multiqc_files.mix(ch_methods_description.collectFile(name: 'methods_description_mqc.yaml', sort: true))
+    def ch_methods_file = ch_methods_description.collectFile(name: 'methods_description_mqc.yaml', sort: true)
+    ch_multiqc_files = ch_multiqc_files.mix(ch_methods_file)
     MULTIQC(
         ch_multiqc_files.flatten().collect().map { files ->
             [
@@ -457,7 +461,27 @@ workflow INSECTGENOMEANNOTATION {
             ]
         }
     )
-    emit:multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
+
+    //
+    // MODULE: Word document that shows what happened to each genome. It uses the tables of the report
+    //
+    if (!skip_run_summary) {
+        def ch_run = ch_evidence
+            .toSortedList { a, b -> a.genome <=> b.genome }
+            .map { genomes -> runDetails(genomes, ch_summary_params) }
+            .collectFile(name: 'run.json')
+
+        RUNSUMMARY (
+            MULTIQC.out.data
+                .combine(ch_run)
+                .combine(ch_methods_file)
+                .combine(ch_collated_versions)
+                .map { _meta, data, run, methods, versions -> [ [ id: 'run_summary' ], run, data, methods, versions ] }
+        )
+    }
+
+    emit:
+    multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
 }
 

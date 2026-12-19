@@ -35,6 +35,11 @@
                     "help_text": "These need about 82 GB after unpacking, so the pipeline stops if it needs one that you haven't given, unless you set this. It is better to download them once and use the same copy for every run, with `--interproscan_db` and `--eggnog_db`. See the usage documentation.",
                     "fa_icon": "fas fa-download"
                 },
+                "skip_run_summary": {
+                    "type": "boolean",
+                    "description": "Don't make the Word document that shows what the pipeline did for each genome.",
+                    "fa_icon": "fas fa-forward"
+                },
                 "multiqc_title": {
                     "type": "string",
                     "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",

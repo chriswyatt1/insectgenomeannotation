@@ -1,0 +1,2 @@
+Sample	SINE	LINE	Rolling_Circle	Non_Repeat
+apis_mellifera	0.0	3.0	2.0	95.0

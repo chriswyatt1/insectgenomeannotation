@@ -70,6 +70,7 @@ workflow CHRISWYATT1_INSECTGENOMEANNOTATION {
         params.skip_eggnog,
         params.eggnog_db,
         params.skip_go_summary,
+        params.skip_run_summary,
         params.go_obo,
         params.compat_mode,
         params.multiqc_config,

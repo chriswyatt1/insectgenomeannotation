@@ -1,0 +1,5 @@
+Sample	lineage_dataset	complete	complete_single_copy	complete_duplicated	fragmented	missing	total
+apis_mellifera	hymenoptera_odb12	5920.0	5890.0	30.0	20.0	51.0	5991.0
+apis_mellifera.supplied	hymenoptera_odb12	5960.0	5935.0	25.0	8.0	23.0	5991.0
+apis_mellifera.predicted	hymenoptera_odb12	5901.0	5860.0	41.0	30.0	60.0	5991.0
+osmia_bicornis.predicted	hymenoptera_odb12	5102.0	5022.0	80.0	310.0	579.0	5991.0

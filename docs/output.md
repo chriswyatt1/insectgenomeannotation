@@ -22,6 +22,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Final annotation](#final-annotation) - The annotation to use, and checks on it
 - [Protein functions](#protein-functions) - Similar proteins, domains and GO terms
 - [GO terms](#go-terms) - GO terms from eggNOG, for supplied and predicted genes
+- [Run summary](#run-summary) - Word document that shows what happened to each genome
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -273,6 +274,25 @@ This file has the most specific terms that each tool found. If one tool finds a 
 These numbers include the more general terms above each GO term (`is_a` and `part_of` in the Gene Ontology), so the terms with the most genes are usually very general.
 
 The GO terms from eggNOG are not added to the annotation file. The ones in `*.annotation.functions.gff` come from InterProScan, for every transcript.
+
+### Run summary
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `run_summary/`
+  - `run_summary.docx`: Word document that shows what the pipeline did for each genome.
+
+</details>
+
+This document is made from the results and not from the settings, so it shows what really happened. It has:
+
+- the genomes that need care first: those without an annotation, and those with [less evidence](usage.md#genomes-with-less-evidence) than the others
+- an overview of all genomes, and what happened to each one in every step that ran
+- the steps that were turned off
+- the methods text and references, the command, the parameters that were changed, and the software versions
+
+Your home folder is written as `~`, as its name is often a user name. Check the command and the parameters for other folder names before you share the document. The numbers come from the MultiQC report, so with your own `--multiqc_config` some can be missing. Turn this off with `--skip_run_summary`.
 
 ### MultiQC
 

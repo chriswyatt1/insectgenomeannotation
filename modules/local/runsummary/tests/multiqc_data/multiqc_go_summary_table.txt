@@ -1,0 +1,2 @@
+Sample	genes	eggnog_genes	eggnog_pct	go_genes	go_pct	both_genes	eggnog_only_genes	interproscan_only_genes	go_terms
+apis_mellifera.predicted	11804	9500	80.5	7600	64.4	5200	1500	900	14210

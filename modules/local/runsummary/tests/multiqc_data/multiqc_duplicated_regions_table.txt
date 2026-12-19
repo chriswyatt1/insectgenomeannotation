@@ -1,0 +1,3 @@
+Sample	regions	hidden_bp	assembly_bp	hidden_pct
+apis_mellifera	0	0	225250884	0.0
+osmia_bicornis	1	42000	218000000	0.02

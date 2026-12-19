@@ -17,3 +17,4 @@ pipeline_info/*.{html,json,txt,yml}
 quast/**/*.{html,pdf,log,tex}
 quast/**/{aux,basic_stats,icarus_viewers}/*
 rnaseq/fastqc/*_fastqc.{html,zip}
+run_summary/*.docx

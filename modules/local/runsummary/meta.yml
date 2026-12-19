@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "runsummary"
+description: Write a Word document that shows what the pipeline did for each genome
+keywords:
+  - report
+  - summary
+  - word
+tools:
+  - "run_summary":
+      description: "Script that turns the tables of the MultiQC report into a Word document, with one section for each genome"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - run:
+        type: file
+        description: Details of the run, and the evidence for each genome, in JSON format
+        pattern: "*.json"
+        ontologies: []
+    - multiqc_data:
+        type: directory
+        description: Folder with the data of the MultiQC report
+        pattern: "*_data"
+        ontologies: []
+    - methods:
+        type: file
+        description: Methods text for the MultiQC report
+        pattern: "*.yaml"
+        ontologies: []
+    - versions:
+        type: file
+        description: Software versions of each step
+        pattern: "*.yml"
+        ontologies: []
+output:
+  docx:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.docx":
+          type: file
+          description: Word document
+          pattern: "*.docx"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

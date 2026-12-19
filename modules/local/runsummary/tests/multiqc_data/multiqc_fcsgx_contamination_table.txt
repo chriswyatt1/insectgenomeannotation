@@ -1,0 +1,2 @@
+Sample	contaminant_pct	non_contaminant_pct	contaminant_bp	genome_bp
+vespa_crabro	0.12	99.88	250800	209000000

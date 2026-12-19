@@ -1,0 +1,9 @@
+BRAKER3:
+  augustus: 3.6.0
+  braker3: 3.0.8
+BUSCO_GENOME:
+  busco: 6.1.0
+BUSCO_PROTEINS:
+  busco: 6.1.0
+SAMTOOLS_SORT:
+  samtools: "1.20"

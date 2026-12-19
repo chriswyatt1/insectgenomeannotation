@@ -412,7 +412,9 @@
                 "rnaseq/hisat2/apis_mellifera.apis_rnaseq.hisat2.summary.log",
                 "rnaseq/hisat2/apis_mellifera.apis_rnaseq.sorted.flagstat",
                 "rnaseq/hisat2/apis_mellifera.apis_rnaseq.sorted.stats",
-                "rnaseq/rnaseq_libraries.tsv"
+                "rnaseq/rnaseq_libraries.tsv",
+                "run_summary",
+                "run_summary/run_summary.docx"
             ],
             [
                 "full_table.tsv:md5,d6eca2d670b2385d2e71d153a0df940c",
@@ -495,7 +497,7 @@
                 "rnaseq_libraries.tsv:md5,66447863fcaa09460de39f89c40d5164"
             ]
         ],
-        "timestamp": "2026-12-19T20:44:26.279674",
+        "timestamp": "2026-12-19T21:12:37.269891",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

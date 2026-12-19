@@ -406,6 +406,59 @@ def toolReferences() {
 }
 
 //
+// Steps that the user turned off, or that need something that wasn't given, with the parameter that does this
+//
+def stepsNotRun() {
+    def predict = !params.skip_gene_prediction
+    def steps = [
+        [ params.skip_quast, 'Assembly statistics with QUAST', '--skip_quast' ],
+        [ params.skip_busco, 'Completeness with BUSCO', '--skip_busco' ],
+        [ !params.fcsgx_db, 'Finding contamination with FCS-GX', '--fcsgx_db is not set' ],
+        [ params.skip_duplicates, 'Finding duplicated regions', '--skip_duplicates' ],
+        [ params.skip_repeats, 'Finding and masking repeats', '--skip_repeats' ],
+        [ params.skip_input_gff_qc, 'Checking supplied annotations', '--skip_input_gff_qc' ],
+        [ !params.skip_repeats && !params.skip_input_gff_qc && params.skip_te_proteins, 'Removing proteins of transposable elements from supplied annotations', '--skip_te_proteins' ],
+        [ params.evidence != 'rnaprot', 'Using RNA-seq', "--evidence ${params.evidence}" ],
+        [ params.evidence == 'rnaprot' && params.skip_sra_search, 'Looking for public RNA-seq', '--skip_sra_search' ],
+        [ !predict, 'Predicting genes', '--skip_gene_prediction' ],
+        [ predict && params.skip_braker_busco, 'Using BUSCO genes to predict genes', '--skip_braker_busco' ],
+        [ predict && params.skip_annotation_qc, 'Checking predicted genes', '--skip_annotation_qc' ],
+        [ predict && params.skip_swissprot, 'Comparing proteins with Swiss-Prot', '--skip_swissprot' ],
+        [ params.skip_interproscan, 'Finding protein domains with InterProScan', '--skip_interproscan' ],
+        [ params.skip_eggnog, 'Finding GO terms with eggNOG-mapper', '--skip_eggnog' ],
+        [ params.skip_go_summary, 'Combining and counting GO terms', '--skip_go_summary' ],
+    ]
+    return steps.findAll { step -> step[0] }.collect { step -> [ step: step[1], option: step[2] ] }
+}
+
+//
+// Details of the run for the Word document, as JSON. 'genomes' has the evidence that each genome had. The parameters don't
+// include the group from Nextflow itself, which has the names of the user and their folders
+//
+def runDetails(genomes, summary_params) {
+    def details = [
+        pipeline: workflow.manifest.name,
+        version: workflow.manifest.version,
+        commit: workflow.commitId ?: '',
+        nextflow: workflow.nextflow.version.toString(),
+        started: workflow.start.toString(),
+        profile: workflow.profile,
+        containers: workflow.containerEngine ?: '',
+        command: workflow.commandLine,
+        home: workflow.homeDir.toString(),
+        in_development: workflow.manifest.version.contains('dev'),
+        genes_predicted: !params.skip_gene_prediction,
+        genomes: genomes,
+        not_run: stepsNotRun(),
+        parameters: summary_params
+            .findAll { group, _values -> group != 'Core Nextflow options' }
+            .collectMany { _group, values -> values.collect { name, value -> [ name, value.toString() ] } }
+            .collectEntries { entry -> entry }
+    ]
+    return groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(details))
+}
+
+//
 // Generate methods description for MultiQC
 //
 def toolCitationText(genomes) {
