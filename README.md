@@ -19,28 +19,79 @@
 
 ## Introduction
 
-**chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genome assemblies. It takes genome assemblies, and optionally RNA-seq reads, and will check assembly quality, annotate and mask repeats, predict genes with BRAKER3, and assign functions and GO terms to the predicted proteins.
+**chriswyatt1/insectgenomeannotation** is a bioinformatics pipeline that annotates insect genomes. From a genome assembly, it finds the repeats, predicts the genes, and finds their likely functions and GO terms. It does this in the same way for every genome, so that they can be compared, and shows which genomes had less evidence than the others. If a genome already has an annotation, it is checked in the same way as the new one.
 
 > [!IMPORTANT]
 > The pipeline has all of its main steps, but they haven't all been tested on a full genome yet.
 
 This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) template and uses nf-core modules and standards, but it is not part of the nf-core collection.
 
+### What you give it
+
+| Input                                                | Needed?                            | What it is used for                                                      |
+| ---------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| [Genome assemblies](#genome-assemblies)              | Yes                                | Everything                                                               |
+| [Proteins of related species](#proteins-and-rna-seq) | Yes, to predict genes              | Evidence for genes                                                       |
+| [RNA-seq reads](#proteins-and-rna-seq)               | No, but the best results need them | Evidence for genes. If you have none, the pipeline looks for public ones |
+| [An existing annotation](#an-existing-annotation)    | No                                 | Checked in the same way as the new genes, so that you can compare them   |
+
+### What it does
+
+Each line on this map is one of the inputs, or what is made from them. Dark symbols are databases that you give, and light ones are downloaded if you don't give them. The [usage documentation](docs/usage.md#databases) says where to get each one, and which to start with.
+
 ![Workflow of the pipeline](docs/images/metro_map.svg)
 
-Dark symbols are databases that you give, and light ones are downloaded if you don't give them. The [usage documentation](docs/usage.md#databases) says where to get each one, and which to start with.
+#### Genome assemblies
 
-1. Index each assembly ([SAMtools](https://www.htslib.org/)), and check its statistics ([QUAST](https://github.com/ablab/quast)) and completeness ([BUSCO](https://busco.ezlab.org/)).
-2. Report contamination ([FCS-GX](https://github.com/ncbi/fcs)). Only if you give its database.
-3. Find long regions that are present twice in an assembly ([minimap2](https://github.com/lh3/minimap2)), and check completeness with one copy hidden ([BUSCO](https://busco.ezlab.org/)).
-4. Find transposable elements and soft-mask them ([HiTE](https://github.com/CSU-KangHu/HiTE), or [RepeatModeler](https://github.com/Dfam-consortium/RepeatModeler) and [RepeatMasker](https://www.repeatmasker.org/)).
-5. Check any annotation supplied with an assembly ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/)), and remove the proteins of transposable elements from it ([BEDTools](https://github.com/arq5x/bedtools2)).
-6. Choose public RNA-seq runs for each species ([Entrez Direct](https://www.ncbi.nlm.nih.gov/books/NBK179288/)), or use your own reads. Download ([SRA Toolkit](https://github.com/ncbi/sra-tools)), trim ([Trimmomatic](https://github.com/usadellab/Trimmomatic)), check ([FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)) and map them ([HISAT2](https://daehwankimlab.github.io/hisat2/)), and leave out libraries with too few mapped reads.
-7. Predict genes from the RNA-seq alignments and proteins of related species ([BRAKER3](https://github.com/Gaius-Augustus/BRAKER)), or from proteins only ([ProtHint](https://github.com/gatech-genemark/ProtHint)) for genomes without RNA-seq. The results show which genomes have less evidence.
-8. Remove predicted genes in the hidden copies of duplicated regions ([BEDTools](https://github.com/arq5x/bedtools2), [AGAT](https://github.com/NBISweden/AGAT)), and check the genes that are left ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/)).
-9. Find the functions of the predicted proteins ([BLAST+](https://blast.ncbi.nlm.nih.gov/) against [Swiss-Prot](https://www.uniprot.org/), [InterProScan](https://github.com/ebi-pf-team/interproscan)), and add them to the annotation ([AGAT](https://github.com/NBISweden/AGAT)).
-10. Find GO terms for the supplied and predicted proteins ([eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) and InterProScan), and show which of them each term comes from.
-11. Make one report for all assemblies ([MultiQC](https://multiqc.info/)), and a Word document that shows what happened to each genome.
+Checks (blue line):
+
+- Size and contiguity ([QUAST](https://github.com/ablab/quast)), and completeness ([BUSCO](https://busco.ezlab.org/))
+- Contamination ([FCS-GX](https://github.com/ncbi/fcs)), if you give its database
+- Long regions that are present twice ([minimap2](https://github.com/lh3/minimap2)). The extra copies are hidden, and the completeness is checked again
+
+Repeats (purple line):
+
+- Find transposable elements with [HiTE](https://github.com/CSU-KangHu/HiTE), or with [RepeatModeler](https://github.com/Dfam-consortium/RepeatModeler) and [RepeatMasker](https://www.repeatmasker.org/)
+- Soft-mask them, so that they aren't predicted as genes
+
+#### Proteins and RNA-seq
+
+These are the evidence for genes. Genomes don't all have the same evidence, so the results show what each one had.
+
+RNA-seq (green line):
+
+- Use your own reads, or choose public runs of the species ([Entrez Direct](https://www.ncbi.nlm.nih.gov/books/NBK179288/), [SRA Toolkit](https://github.com/ncbi/sra-tools))
+- Trim ([Trimmomatic](https://github.com/usadellab/Trimmomatic)), check ([FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)) and map them ([HISAT2](https://daehwankimlab.github.io/hisat2/))
+- Keep the runs with enough reads, and try more runs if there are too few
+
+Proteins (orange line):
+
+- Used together with the RNA-seq, or on their own for genomes without any ([ProtHint](https://github.com/gatech-genemark/ProtHint))
+
+#### Predicted genes
+
+Where the lines meet, [BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts the genes from the masked genome and the evidence. Then (red line):
+
+- Remove genes in the extra copies of duplicated regions ([BEDTools](https://github.com/arq5x/bedtools2), [AGAT](https://github.com/NBISweden/AGAT)), and check the rest ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/))
+- Find similar proteins in [Swiss-Prot](https://www.uniprot.org/) ([BLAST+](https://blast.ncbi.nlm.nih.gov/)), and domains and families ([InterProScan](https://github.com/ebi-pf-team/interproscan)), and add them to the annotation
+- Find GO terms with [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) and InterProScan, and show for each gene which of them found what
+
+#### An existing annotation
+
+If you give one for a genome (dark yellow line):
+
+- Check its genes and completeness ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/))
+- Remove the proteins of transposable elements ([BEDTools](https://github.com/arq5x/bedtools2))
+- Find GO terms with the same tools as for predicted genes
+
+### What you get
+
+- **The new annotation** of each genome, with the functions of its genes
+- **GO terms** of every gene, and where each one comes from
+- **A report** that compares all genomes and annotations ([MultiQC](https://multiqc.info/))
+- **A Word document** that shows what happened to each genome, and which ones need care
+
+The [output documentation](docs/output.md) describes every file.
 
 Most steps can be turned off. See the [usage documentation](docs/usage.md) for the parameters.
 
