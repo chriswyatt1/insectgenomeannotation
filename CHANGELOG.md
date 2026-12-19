@@ -44,5 +44,6 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 
 - [#13](https://github.com/chriswyatt1/insectgenomeannotation/pull/13) Update the nf-core MultiQC module and the `utils_nfcore_pipeline` and `utils_nextflow_pipeline` subworkflows
 - [#16](https://github.com/chriswyatt1/insectgenomeannotation/pull/16) Update BRAKER3 from 3.0.7.5 to 3.1.5, which uses `odb12` lineages, and run it in CI
+- [#26](https://github.com/chriswyatt1/insectgenomeannotation/pull/26) Update InterProScan from 5.59-91.0 to 5.78-109.0, in the container of the InterProScan team. This step doesn't support conda any more
 
 ### `Deprecated`

@@ -44,7 +44,8 @@ nextflow_process {
                 { assert process.success },
                 { assert transcript.contains('uniprot_id=Q2V0C9') },
                 { assert transcript.contains('InterPro:IPR001926') },
-                { assert transcript.contains('GO:0005737') && transcript.contains('GO:0016765') },
+                // Each term is there once, without the database that it comes from
+                { assert transcript.contains('Ontology_term=GO:0005737,GO:0016765') && !transcript.contains('(InterPro)') },
                 { assert snapshot(process.out.gff, process.out.findAll { key, _value -> key.startsWith('versions') }).match() }
             )
         }

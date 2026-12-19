@@ -46,14 +46,14 @@ Any style of name works, such as those from NCBI, Ensembl or an assembler. Some 
 
 The [workflow figure](images/metro_map.svg) shows which steps use a database. Download the large ones once, and use the same copy for every run. Your cluster may already have them, so ask before you download them again.
 
-| Database                                                                     | Used for                       | Size                    | If you don't give it                    | To start with                                                                     |
-| ---------------------------------------------------------------------------- | ------------------------------ | ----------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
-| [Proteins of related species](#proteins) (`--protein_db`)                    | Predicting genes               | 4.7 GB                  | The pipeline stops                      | Arthropod proteins from OrthoDB 12                                                |
-| [BUSCO lineage](#genome-quality-checks) (`--busco_db`)                       | Checking completeness          | 30 to 500 MB            | Downloaded in every run                 | `insecta_odb12`, or the order of your species, such as `hymenoptera_odb12`        |
-| [Swiss-Prot](#swiss-prot-and-interproscan-databases) (`--swissprot_db`)      | Functions of proteins          | 90 MB                   | Downloaded in every run                 | All of Swiss-Prot                                                                 |
-| [InterProScan](#swiss-prot-and-interproscan-databases) (`--interproscan_db`) | Domains, families and GO terms | 34 GB (6.5 GB download) | The pipeline stops, and says what to do | All its databases, or Pfam only (`--interproscan_applications Pfam`) to save time |
-| [eggNOG](#eggnog-database) (`--eggnog_db`)                                   | GO terms                       | 48 GB (12 GB download)  | The pipeline stops, and says what to do | Version 5.0.2, which is the only one that works                                   |
-| [FCS-GX](#contamination) (`--fcsgx_db`)                                      | Finding contamination          | 500 GB                  | This step is left out                   | Leave it out, unless your genome could be contaminated                            |
+| Database                                                                     | Used for                       | Size                   | If you don't give it                    | To start with                                                                     |
+| ---------------------------------------------------------------------------- | ------------------------------ | ---------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| [Proteins of related species](#proteins) (`--protein_db`)                    | Predicting genes               | 4.7 GB                 | The pipeline stops                      | Arthropod proteins from OrthoDB 12                                                |
+| [BUSCO lineage](#genome-quality-checks) (`--busco_db`)                       | Checking completeness          | 30 to 500 MB           | Downloaded in every run                 | `insecta_odb12`, or the order of your species, such as `hymenoptera_odb12`        |
+| [Swiss-Prot](#swiss-prot-and-interproscan-databases) (`--swissprot_db`)      | Functions of proteins          | 90 MB                  | Downloaded in every run                 | All of Swiss-Prot                                                                 |
+| [InterProScan](#swiss-prot-and-interproscan-databases) (`--interproscan_db`) | Domains, families and GO terms | 52 GB (7 GB download)  | The pipeline stops, and says what to do | All its databases, or Pfam only (`--interproscan_applications Pfam`) to save time |
+| [eggNOG](#eggnog-database) (`--eggnog_db`)                                   | GO terms                       | 48 GB (12 GB download) | The pipeline stops, and says what to do | Version 5.0.2, which is the only one that works                                   |
+| [FCS-GX](#contamination) (`--fcsgx_db`)                                      | Finding contamination          | 500 GB                 | This step is left out                   | Leave it out, unless your genome could be contaminated                            |
 
 For a first run without the two that the pipeline stops for, add `--skip_interproscan --skip_eggnog`. You can add them later with `-resume`, without running the other steps again.
 
@@ -214,15 +214,18 @@ nextflow run chriswyatt1/insectgenomeannotation --swissprot_db uniprot_sprot.fas
 
 You can use any other FASTA file with names in the UniProt format, such as the Swiss-Prot proteins of some species only.
 
-**InterProScan** needs a download of 6.5 GB, which unpacks to about 34 GB and 89,000 files. Check that your quota allows this. The data must be from version 5.59-91.0, the same as the version of InterProScan in this pipeline:
+**InterProScan** needs a download of 7 GB, which takes about 52 GB and 87,000 files after unpacking and indexing. Check that your quota allows this. The data must be from version 5.78-109.0, the same as the version of InterProScan in this pipeline:
 
 ```bash
-wget --continue https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.59-91.0/interproscan-5.59-91.0-64-bit.tar.gz
-tar -xzf interproscan-5.59-91.0-64-bit.tar.gz
-cd interproscan-5.59-91.0
+wget --continue https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.78-109.0/interproscan-5.78-109.0-64-bit.tar.gz
+tar -xzf interproscan-5.78-109.0-64-bit.tar.gz
+cd interproscan-5.78-109.0
 python3 setup.py interproscan.properties
-nextflow run chriswyatt1/insectgenomeannotation --interproscan_db interproscan-5.59-91.0/data ...
+cd ..
+nextflow run chriswyatt1/insectgenomeannotation --interproscan_db interproscan-5.78-109.0/data ...
 ```
+
+The InterProScan step doesn't support conda, because Bioconda doesn't have this version. Use Docker, Singularity or Apptainer, or leave it out with `--skip_interproscan`.
 
 ### Speed
 
@@ -233,7 +236,7 @@ InterProScan is slow and only uses one CPU, so the pipeline runs it on batches o
 GO terms come from two tools, which are combined:
 
 - **[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)** finds the closest match of each protein in [eggNOG](http://eggnog5.embl.de), and takes the GO terms and other functions of its orthologs. By default, it doesn't use GO terms that are only electronic annotations. Turn this off with `--skip_eggnog`.
-- **[InterProScan](https://www.ebi.ac.uk/interpro/)** finds domains and families, and takes the GO terms that InterPro gives to them. Turn this off with `--skip_interproscan`.
+- **[InterProScan](https://www.ebi.ac.uk/interpro/)** finds domains and families, and takes the GO terms that InterPro and PANTHER give to them. Turn this off with `--skip_interproscan`.
 
 The results show for each gene, and for each of its GO terms, whether it comes from [eggNOG, InterProScan or both](output.md#go-terms). Terms that both tools find are more certain, as the tools work in different ways.
 
@@ -275,7 +278,7 @@ The InterProScan and eggNOG databases are large. Instead of downloading them you
 ```groovy
 process {
     withName: 'INTERPROSCAN_DOWNLOAD' {
-        storeDir = '/path/to/databases/interproscan_5.59-91.0'
+        storeDir = '/path/to/databases/interproscan_5.78-109.0'
     }
     withName: 'EGGNOG_DOWNLOAD' {
         storeDir = '/path/to/databases/eggnog_5.0.2'

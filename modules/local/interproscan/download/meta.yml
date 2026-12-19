@@ -19,7 +19,7 @@ tools:
 input:
   - version:
       type: string
-      description: Version of the databases. It has to be the same as the version of InterProScan, such as '5.59-91.0'
+      description: Version of the databases. It has to be the same as the version of InterProScan, such as '5.78-109.0'
 output:
   db:
     - data:

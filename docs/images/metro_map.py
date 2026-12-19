@@ -107,7 +107,7 @@ line(
 db(c(7) + 14, N + 92, "BUSCO lineage", "280 MB", False, "right", (c(7), N))
 db(c(9.5), N - 52, "BUSCO lineage", "280 MB", False, "above", (c(9.5), N))
 db(c(11), N - 52, "Swiss-Prot", "90 MB", False, "above", (c(11), N))
-db(c(12.4), N - 52, "InterPro", "34 GB", True, "above", (c(12.4), N))
+db(c(12.4), N - 52, "InterPro", "52 GB", True, "above", (c(12.4), N))
 
 # Supplied annotation
 line("supplied", [(c(0), S), (MQC[0] - (S - MQC[1]) + 14, S), (MQC[0] + 6, MQC[1] + 14)])
@@ -117,7 +117,7 @@ st(c(2), S, "BUSCO", "completeness")
 st(c(3), S, "BEDTools", "remove TEs")
 st(c(4), S, "InterProScan", "domains, GO terms")
 db(c(2), S + 52, "BUSCO lineage", "280 MB", False, "below", (c(2), S))
-db(c(4), S + 52, "InterPro", "34 GB", True, "below", (c(4), S))
+db(c(4), S + 52, "InterPro", "52 GB", True, "below", (c(4), S))
 db(EGG, S - 78, "eggNOG", "48 GB", True, "above", (EGG, S - 12))
 db(GOS, S - 78, "Gene Ontology", "30 MB", False, "above", (GOS, S - 12))
 
