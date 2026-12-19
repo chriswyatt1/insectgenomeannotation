@@ -30,6 +30,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#20](https://github.com/chriswyatt1/insectgenomeannotation/pull/20) Carry on with the other genomes if genes can't be predicted for one, and show which genomes have no annotation and which step failed
 - [#22](https://github.com/chriswyatt1/insectgenomeannotation/pull/22) Combine the GO terms from eggNOG-mapper and InterProScan, for supplied and predicted genes, and show which of them each term comes from
 - [#23](https://github.com/chriswyatt1/insectgenomeannotation/pull/23) Add a Word document that shows what the pipeline did for each genome, and which genomes need care
+- [#24](https://github.com/chriswyatt1/insectgenomeannotation/pull/24) Update the workflow figure, and show where each database is used
 
 ### `Fixed`
 

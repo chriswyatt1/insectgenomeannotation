@@ -44,7 +44,7 @@ Any style of name works, such as those from NCBI, Ensembl or an assembler. Some 
 
 ## Databases
 
-Some steps compare your genomes with databases. Download the large ones once, and use the same copy for every run. Your cluster may already have them, so ask before you download them again.
+The [workflow figure](images/metro_map.svg) shows which steps use a database. Download the large ones once, and use the same copy for every run. Your cluster may already have them, so ask before you download them again.
 
 | Database                                                                     | Used for                       | Size                    | If you don't give it                    | To start with                                                                     |
 | ---------------------------------------------------------------------------- | ------------------------------ | ----------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
