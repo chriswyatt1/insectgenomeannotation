@@ -27,9 +27,11 @@ nextflow_workflow {
             workflow {
                 """
                 input[0] = GUNZIP.out.gunzip
-                input[1] = file("${projectDir}/tests/testdata/eggnog", checkIfExists: true)
+                input[1] = GUNZIP.out.gunzip.map { meta, _fasta -> [ meta, [] ] }
                 input[2] = false
-                input[3] = file("${projectDir}/tests/testdata/go.obo", checkIfExists: true)
+                input[3] = file("${projectDir}/tests/testdata/eggnog", checkIfExists: true)
+                input[4] = false
+                input[5] = file("${projectDir}/tests/testdata/go.obo", checkIfExists: true)
                 """
             }
         }
@@ -43,7 +45,8 @@ nextflow_workflow {
                 { assert path(workflow.out.summary[0][1]).readLines()[1].startsWith("apis_mellifera\t17\t8\t47.06\t7\t41.18\t") },
                 // Every term has a name
                 { assert path(workflow.out.terms[0][1]).readLines().every { line -> line.split('\t').every { value -> value } } },
-                { assert snapshot(annotations, workflow.out.terms, workflow.out.summary).match() }
+                { assert path(workflow.out.genes[0][1]).readLines().drop(1).countBy { line -> line.split('\t')[2] } == [ eggNOG: 7, none: 10 ] },
+                { assert snapshot(annotations, workflow.out.terms, workflow.out.genes, workflow.out.summary).match() }
             )
         }
     }
@@ -59,9 +62,11 @@ nextflow_workflow {
                     [ [ id:'one.supplied' ], file("${projectDir}/tests/testdata/proteins.fasta.gz", checkIfExists: true) ],
                     [ [ id:'one.predicted' ], file("${projectDir}/tests/testdata/proteins.fasta.gz", checkIfExists: true) ]
                 )
-                input[1] = null
+                input[1] = channel.of([ [ id:'one.supplied' ], [] ], [ [ id:'one.predicted' ], [] ])
                 input[2] = false
-                input[3] = file("${projectDir}/tests/testdata/go.obo", checkIfExists: true)
+                input[3] = null
+                input[4] = false
+                input[5] = file("${projectDir}/tests/testdata/go.obo", checkIfExists: true)
                 """
             }
         }
@@ -84,9 +89,11 @@ nextflow_workflow {
             workflow {
                 """
                 input[0] = channel.empty()
-                input[1] = null
-                input[2] = true
-                input[3] = []
+                input[1] = channel.empty()
+                input[2] = false
+                input[3] = null
+                input[4] = true
+                input[5] = []
                 """
             }
         }

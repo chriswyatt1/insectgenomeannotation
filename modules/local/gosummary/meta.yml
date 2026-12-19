@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "gosummary"
-description: Count the genes that have each GO term in a table from eggNOG-mapper
+description: Show which GO terms each gene has from eggNOG-mapper, InterProScan or both, and count them
 keywords:
   - annotation
   - protein
   - gene ontology
   - eggnog
+  - interproscan
 tools:
   - "go_summary":
       description: "Script that counts the genes that have each GO term"
@@ -26,10 +27,16 @@ input:
         pattern: "*.{fa,faa,fasta}"
         ontologies:
           - edam: http://edamontology.org/format_1929
-    - annotations:
+    - eggnog:
         type: file
-        description: Table from eggNOG-mapper
+        description: Table from eggNOG-mapper, or an empty list
         pattern: "*.emapper.annotations"
+        ontologies:
+          - edam: http://edamontology.org/format_3475
+    - interproscan:
+        type: file
+        description: Table from InterProScan, made with --goterms, or an empty list
+        pattern: "*.tsv"
         ontologies:
           - edam: http://edamontology.org/format_3475
   - obo:
@@ -51,6 +58,18 @@ output:
           pattern: "*.go_terms.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475
+  genes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.gene_go_terms.tsv":
+          type: file
+          description: GO terms of each gene, and whether they come from eggNOG, InterProScan or both
+          pattern: "*.gene_go_terms.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475
   summary:
     - - meta:
           type: map
@@ -59,7 +78,7 @@ output:
             e.g. [ id:'sample1' ]
       - "${prefix}.go_summary.tsv":
           type: file
-          description: Number of genes that have a match in eggNOG, and that have GO terms
+          description: Number of genes that have GO terms, from both tools or from only one
           pattern: "*.go_summary.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475

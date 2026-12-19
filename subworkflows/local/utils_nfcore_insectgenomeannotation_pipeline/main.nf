@@ -205,10 +205,11 @@ def evidenceReminder(evidence_table) {
 //
 def missingDatabases(has_annotations) {
     def missing = []
-    if (!params.skip_interproscan && !params.interproscan_db && !params.skip_gene_prediction) {
-        missing << "InterProScan 5.59-91.0, to find protein domains: 6.5 GB, or 34 GB and 89,000 files after unpacking.\n    Give its folder with '--interproscan_db', or leave this step out with '--skip_interproscan'."
+    def has_supplied = has_annotations && !params.skip_input_gff_qc
+    if (!params.skip_interproscan && !params.interproscan_db && (!params.skip_gene_prediction || (has_supplied && !params.skip_go_summary))) {
+        missing << "InterProScan 5.59-91.0, to find protein domains and GO terms: 6.5 GB, or 34 GB and 89,000 files after unpacking.\n    Give its folder with '--interproscan_db', or leave this step out with '--skip_interproscan'."
     }
-    def has_proteins = (has_annotations && !params.skip_input_gff_qc) || (!params.skip_gene_prediction && !params.skip_annotation_qc)
+    def has_proteins = has_supplied || (!params.skip_gene_prediction && !params.skip_annotation_qc)
     if (!params.skip_eggnog && !params.eggnog_db && has_proteins) {
         missing << "eggNOG 5.0.2, to find GO terms: 12 GB, or 48 GB after unpacking.\n    Give its folder with '--eggnog_db', or leave this step out with '--skip_eggnog'."
     }
@@ -236,7 +237,7 @@ def validateInputParameters() {
     if (!params.skip_gene_prediction && !params.protein_db) {
         error("Gene prediction needs a file of proteins from related species. Please set '--protein_db', or use '--skip_gene_prediction'. The usage documentation suggests where to get one.")
     }
-    if (!params.skip_gene_prediction && !params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/35.0").exists()) {
+    if (!params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/35.0").exists()) {
         error("'--interproscan_db' must be the 'data' folder of InterProScan 5.59-91.0, but ${params.interproscan_db} doesn't have the databases of that version. The usage documentation says how to download them.")
     }
     if (!params.skip_eggnog && params.eggnog_db) {
@@ -355,8 +356,13 @@ def methodsSteps(genomes) {
     }
     if (!params.skip_eggnog) {
         steps << 'GO terms were assigned with {eggnogmapper}, using {diamond} and the database of {eggnog}.'
-        if (!params.skip_go_summary) {
-            steps << 'The terms were named and counted with {go}.'
+    }
+    if (!params.skip_go_summary) {
+        if (!params.skip_interproscan) {
+            steps << "GO terms were ${params.skip_eggnog ? '' : 'also '}taken from the {interpro} entries that {interproscan} found in the protein of the longest transcript of each gene."
+        }
+        if (!params.skip_eggnog || !params.skip_interproscan) {
+            steps << "The more general terms above each one were added from {go}, and the genes with each term were counted${params.skip_eggnog || params.skip_interproscan ? '' : ', separately for terms from both tools and from only one'}."
         }
     }
     steps << 'The report was made with {multiqc}.'

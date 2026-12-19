@@ -217,6 +217,7 @@
                 "go_terms",
                 "go_terms/apis_mellifera.supplied.emapper.annotations",
                 "go_terms/apis_mellifera.supplied.emapper.seed_orthologs",
+                "go_terms/apis_mellifera.supplied.gene_go_terms.tsv",
                 "go_terms/go_terms.tsv",
                 "input_annotation",
                 "input_annotation/apis_mellifera.longest.gff",
@@ -431,7 +432,8 @@
                 "apis_mellifera.fna.sizes:md5,c95bff5e6d594de24109408bd62acb49",
                 "bombus_terrestris.fna.fai:md5,e358001c703776a4219047b913f55b96",
                 "bombus_terrestris.fna.sizes:md5,bb2d0967cd847377ea71a4cdf0f30a66",
-                "go_terms.tsv:md5,eb23f67b66b4a8fa99a59c99b06fe17b",
+                "apis_mellifera.supplied.gene_go_terms.tsv:md5,57e1b7d9fa79de260c357b6bccf35877",
+                "go_terms.tsv:md5,02c2bbb88fa24de4b3e8d7ffa1cbf7be",
                 "apis_mellifera.longest.gff:md5,466d1b9fbf3e97e9b68ac1a03d802d87",
                 "apis_mellifera.proteins.fasta:md5,efc52ab14b33580ba8d23e5afae4b22e",
                 "apis_mellifera.proteins_without_tes.fasta:md5,9f0b915f533842cd257d4e1f68894bae",
@@ -454,7 +456,7 @@
                 "multiqc_fastqc.txt:md5,b2f71dce3a491a9787722b0bf563dda8",
                 "multiqc_gene_structure_table.txt:md5,d591395164ae9024f7229581df260822",
                 "multiqc_general_stats.txt:md5,51ffd297abe02e251588e0e78d1dccab",
-                "multiqc_go_summary_table.txt:md5,b747fff43042f8467765df3282a479de",
+                "multiqc_go_summary_table.txt:md5,6c3fa1dc88e2a5cd75d21953d9023fe6",
                 "multiqc_hisat2.txt:md5,1b0f4f729aa03242051080c7d72b3bcc",
                 "multiqc_quast.txt:md5,957011769ed4608937c6429826080e33",
                 "multiqc_repeats_summary_plot.txt:md5,2c48a25e7c6125fad51b9da78ca0c2b9",
@@ -493,7 +495,7 @@
                 "rnaseq_libraries.tsv:md5,66447863fcaa09460de39f89c40d5164"
             ]
         ],
-        "timestamp": "2026-12-19T18:40:26.665332",
+        "timestamp": "2026-12-19T20:44:26.279674",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

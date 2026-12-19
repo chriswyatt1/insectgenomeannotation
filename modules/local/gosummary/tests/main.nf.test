@@ -8,37 +8,88 @@ nextflow_process {
     tag "modules_local"
     tag "gosummary"
 
-    // Four genes. g1 also has the old ID of a term and a term that doesn't exist, g3 has a match without GO terms, and g4 has no match
-    test("GO terms") {
+    // Five genes, and a small part of the Gene Ontology:
+    //   g1  both tools find the same term, but InterProScan uses its old ID. eggNOG also has a term that doesn't exist
+    //   g2  eggNOG finds more specific terms than InterProScan. Another transcript has a domain too, which is ignored
+    //   g3  only InterProScan has GO terms, in the format of newer versions. eggNOG has a match without any
+    //   g4  a domain without GO terms, and no match in eggNOG
+    //   g5  nothing
+
+    test("GO terms from both tools") {
 
         when {
             process {
                 """
+                def folder = "${projectDir}/modules/local/gosummary/tests"
                 input[0] = [
                     [ id:'test' ],
-                    file("\${baseDir}/modules/local/gosummary/tests/proteins.fasta", checkIfExists: true),
-                    file("\${baseDir}/modules/local/gosummary/tests/test.emapper.annotations", checkIfExists: true)
+                    file("\${folder}/proteins.fasta", checkIfExists: true),
+                    file("\${folder}/test.emapper.annotations", checkIfExists: true),
+                    file("\${folder}/test.interproscan.tsv", checkIfExists: true)
                 ]
-                input[1] = file("\${baseDir}/tests/testdata/go.obo", checkIfExists: true)
+                input[1] = file("\${folder}/go.obo", checkIfExists: true)
                 """
             }
         }
 
         then {
+            assert process.success
             assertAll(
-                { assert process.success },
+                { assert path(process.out.genes[0][1]).readLines() == [
+                    "gene\tprotein\tsource\tboth\teggnog_only\tinterproscan_only",
+                    "g1\tg1-t1\tboth\tGO:0003723\tGO:9999999\t",
+                    "g2\tg2-t1\tboth\tGO:0003676,GO:0005634\tGO:0003723,GO:0005654\t",
+                    "g3\tg3-t1\tInterProScan\t\t\tGO:0003677",
+                    "g4\tg4-t1\tnone\t\t\t",
+                    "g5\tg5-t1\tnone\t\t\t"
+                ] },
+                // The more general terms are counted for both tools
                 { assert path(process.out.terms[0][1]).readLines() == [
-                    "annotation\tgo_id\tname\tnamespace\tgenes",
-                    "test\tGO:0003723\tRNA binding\tmolecular_function\t2",
-                    "test\tGO:0005634\tnucleus\tcellular_component\t1",
-                    "test\tGO:0044822\tRNA binding\tmolecular_function\t1",
-                    "test\tGO:9999999\t\t\t1"
+                    "annotation\tgo_id\tname\tnamespace\tgenes\tgenes_both\tgenes_eggnog_only\tgenes_interproscan_only",
+                    "test\tGO:0003674\tmolecular_function\tmolecular_function\t3\t2\t0\t1",
+                    "test\tGO:0003676\tnucleic acid binding\tmolecular_function\t3\t2\t0\t1",
+                    "test\tGO:0005488\tbinding\tmolecular_function\t3\t2\t0\t1",
+                    "test\tGO:0003723\tRNA binding\tmolecular_function\t2\t1\t1\t0",
+                    "test\tGO:0003677\tDNA binding\tmolecular_function\t1\t0\t0\t1",
+                    "test\tGO:0005634\tnucleus\tcellular_component\t1\t1\t0\t0",
+                    "test\tGO:0005654\tnucleoplasm\tcellular_component\t1\t0\t1\t0",
+                    "test\tGO:0031981\tnuclear lumen\tcellular_component\t1\t0\t1\t0",
+                    "test\tGO:9999999\t\t\t1\t0\t1\t0"
                 ] },
                 { assert path(process.out.summary[0][1]).readLines() == [
-                    "annotation\tgenes\teggnog_genes\teggnog_pct\tgo_genes\tgo_pct\tgo_terms",
-                    "test\t4\t3\t75.0\t2\t50.0\t4"
+                    "annotation\tgenes\teggnog_genes\teggnog_pct\tgo_genes\tgo_pct\tboth_genes\teggnog_only_genes\tinterproscan_only_genes\tgo_terms",
+                    "test\t5\t3\t60.0\t3\t60.0\t2\t0\t1\t9"
                 ] },
                 { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("GO terms from InterProScan only") {
+
+        when {
+            process {
+                """
+                def folder = "${projectDir}/modules/local/gosummary/tests"
+                input[0] = [
+                    [ id:'test' ],
+                    file("\${folder}/proteins.fasta", checkIfExists: true),
+                    [],
+                    file("\${folder}/test.interproscan.tsv", checkIfExists: true)
+                ]
+                input[1] = file("\${folder}/go.obo", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert path(process.out.genes[0][1]).readLines().drop(1).collect { line -> line.split('\t')[2] } == [ 'InterProScan', 'InterProScan', 'InterProScan', 'none', 'none' ] },
+                { assert path(process.out.summary[0][1]).readLines() == [
+                    "annotation\tgenes\tgo_genes\tgo_pct\tboth_genes\teggnog_only_genes\tinterproscan_only_genes\tgo_terms",
+                    "test\t5\t3\t60.0\t0\t0\t3\t6"
+                ] }
             )
         }
     }
@@ -50,21 +101,16 @@ nextflow_process {
         when {
             process {
                 """
-                input[0] = [
-                    [ id:'test' ],
-                    file("\${baseDir}/modules/local/gosummary/tests/proteins.fasta", checkIfExists: true),
-                    file("\${baseDir}/modules/local/gosummary/tests/test.emapper.annotations", checkIfExists: true)
-                ]
-                input[1] = file("\${baseDir}/tests/testdata/go.obo", checkIfExists: true)
+                def folder = "${projectDir}/modules/local/gosummary/tests"
+                input[0] = [ [ id:'test' ], file("\${folder}/proteins.fasta", checkIfExists: true), [], [] ]
+                input[1] = file("\${folder}/go.obo", checkIfExists: true)
                 """
             }
         }
 
         then {
-            assertAll(
-                { assert process.success },
-                { assert snapshot(process.out).match() }
-            )
+            assert process.success
+            assert snapshot(process.out).match()
         }
     }
 }

@@ -264,7 +264,7 @@ custom_data:
         format: "{:,.0f}"
   go_summary:
     section_name: "GO terms"
-    description: "Genes with a match in <a href='http://eggnog5.embl.de' target='_blank'>eggNOG</a>, and genes that get GO terms from it. Annotations supplied in the samplesheet are shown as 'supplied', and those made by the pipeline as 'predicted'."
+    description: "Genes with GO terms, and whether these come from <a href='http://eggnog5.embl.de' target='_blank'>eggNOG</a>, from <a href='https://www.ebi.ac.uk/interpro/' target='_blank'>InterProScan</a> or from both. The terms of each gene are in the files that end with 'gene_go_terms.tsv'. Annotations supplied in the samplesheet are shown as 'supplied', and those made by the pipeline as 'predicted'."
     file_format: "tsv"
     plot_type: "table"
     pconfig:
@@ -291,6 +291,18 @@ custom_data:
         max: 100
         min: 0
         format: "{:,.1f}"
+      both_genes:
+        title: "From both"
+        description: "Genes with GO terms from both eggNOG and InterProScan"
+        format: "{:,.0f}"
+      eggnog_only_genes:
+        title: "Only eggNOG"
+        description: "Genes with GO terms from eggNOG and not from InterProScan"
+        format: "{:,.0f}"
+      interproscan_only_genes:
+        title: "Only InterProScan"
+        description: "Genes with GO terms from InterProScan and not from eggNOG"
+        format: "{:,.0f}"
       go_terms:
         title: "Different GO terms"
         format: "{:,.0f}"

@@ -37,7 +37,7 @@ This is a custom pipeline. It is built with the [nf-core](https://nf-co.re) temp
 7. Predict genes from the RNA-seq alignments and proteins of related species ([BRAKER3](https://github.com/Gaius-Augustus/BRAKER)), or from proteins only ([ProtHint](https://github.com/gatech-genemark/ProtHint)).
 8. Remove predicted genes in the hidden copies of duplicated regions ([BEDTools](https://github.com/arq5x/bedtools2), [AGAT](https://github.com/NBISweden/AGAT)), and check the genes that are left ([AGAT](https://github.com/NBISweden/AGAT), [BUSCO](https://busco.ezlab.org/)).
 9. Find the functions of the predicted proteins ([BLAST+](https://blast.ncbi.nlm.nih.gov/) against [Swiss-Prot](https://www.uniprot.org/), [InterProScan](https://github.com/ebi-pf-team/interproscan)), and add them to the annotation ([AGAT](https://github.com/NBISweden/AGAT)).
-10. Find GO terms for the supplied and predicted proteins ([eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)), and count them.
+10. Find GO terms for the supplied and predicted proteins ([eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) and InterProScan), and show which of them each term comes from.
 11. Make one report for all assemblies ([MultiQC](https://multiqc.info/)).
 
 Most steps can be turned off. See the [usage documentation](docs/usage.md) for the parameters.

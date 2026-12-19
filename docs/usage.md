@@ -46,14 +46,14 @@ Any style of name works, such as those from NCBI, Ensembl or an assembler. Some 
 
 Some steps compare your genomes with databases. Download the large ones once, and use the same copy for every run. Your cluster may already have them, so ask before you download them again.
 
-| Database                                                                     | Used for              | Size                    | If you don't give it                    | To start with                                                                     |
-| ---------------------------------------------------------------------------- | --------------------- | ----------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
-| [Proteins of related species](#proteins) (`--protein_db`)                    | Predicting genes      | 4.7 GB                  | The pipeline stops                      | Arthropod proteins from OrthoDB 12                                                |
-| [BUSCO lineage](#genome-quality-checks) (`--busco_db`)                       | Checking completeness | 30 to 500 MB            | Downloaded in every run                 | `insecta_odb12`, or the order of your species, such as `hymenoptera_odb12`        |
-| [Swiss-Prot](#swiss-prot-and-interproscan-databases) (`--swissprot_db`)      | Functions of proteins | 90 MB                   | Downloaded in every run                 | All of Swiss-Prot                                                                 |
-| [InterProScan](#swiss-prot-and-interproscan-databases) (`--interproscan_db`) | Domains and families  | 34 GB (6.5 GB download) | The pipeline stops, and says what to do | All its databases, or Pfam only (`--interproscan_applications Pfam`) to save time |
-| [eggNOG](#eggnog-database) (`--eggnog_db`)                                   | GO terms              | 48 GB (12 GB download)  | The pipeline stops, and says what to do | Version 5.0.2, which is the only one that works                                   |
-| [FCS-GX](#contamination) (`--fcsgx_db`)                                      | Finding contamination | 500 GB                  | This step is left out                   | Leave it out, unless your genome could be contaminated                            |
+| Database                                                                     | Used for                       | Size                    | If you don't give it                    | To start with                                                                     |
+| ---------------------------------------------------------------------------- | ------------------------------ | ----------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| [Proteins of related species](#proteins) (`--protein_db`)                    | Predicting genes               | 4.7 GB                  | The pipeline stops                      | Arthropod proteins from OrthoDB 12                                                |
+| [BUSCO lineage](#genome-quality-checks) (`--busco_db`)                       | Checking completeness          | 30 to 500 MB            | Downloaded in every run                 | `insecta_odb12`, or the order of your species, such as `hymenoptera_odb12`        |
+| [Swiss-Prot](#swiss-prot-and-interproscan-databases) (`--swissprot_db`)      | Functions of proteins          | 90 MB                   | Downloaded in every run                 | All of Swiss-Prot                                                                 |
+| [InterProScan](#swiss-prot-and-interproscan-databases) (`--interproscan_db`) | Domains, families and GO terms | 34 GB (6.5 GB download) | The pipeline stops, and says what to do | All its databases, or Pfam only (`--interproscan_applications Pfam`) to save time |
+| [eggNOG](#eggnog-database) (`--eggnog_db`)                                   | GO terms                       | 48 GB (12 GB download)  | The pipeline stops, and says what to do | Version 5.0.2, which is the only one that works                                   |
+| [FCS-GX](#contamination) (`--fcsgx_db`)                                      | Finding contamination          | 500 GB                  | This step is left out                   | Leave it out, unless your genome could be contaminated                            |
 
 For a first run without the two that the pipeline stops for, add `--skip_interproscan --skip_eggnog`. You can add them later with `-resume`, without running the other steps again.
 
@@ -199,7 +199,7 @@ BRAKER3 downloads this lineage while it runs. If your compute nodes have no inte
 The pipeline looks for the functions of the predicted proteins in two ways:
 
 - **Swiss-Prot** has proteins with known functions, checked by experts. [BLAST](https://blast.ncbi.nlm.nih.gov/doc/blast-help/) finds the most similar one for each protein. Turn this off with `--skip_swissprot`.
-- **[InterProScan](https://www.ebi.ac.uk/interpro/)** finds domains and families, and the GO terms that belong to them. Turn this off with `--skip_interproscan`.
+- **[InterProScan](https://www.ebi.ac.uk/interpro/)** finds domains and families, and the GO terms that belong to them. These are also used for the [GO terms](#go-terms). Turn this off with `--skip_interproscan`.
 
 The results are added to the annotation, in a separate file. Every transcript is searched, not only the longest one of each gene.
 
@@ -230,16 +230,21 @@ InterProScan is slow and only uses one CPU, so the pipeline runs it on batches o
 
 ## GO terms
 
-[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) finds the closest match of each protein in [eggNOG](http://eggnog5.embl.de), and takes the GO terms and other functions of its orthologs. By default, it doesn't use GO terms that are only electronic annotations.
+GO terms come from two tools, which are combined:
+
+- **[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)** finds the closest match of each protein in [eggNOG](http://eggnog5.embl.de), and takes the GO terms and other functions of its orthologs. By default, it doesn't use GO terms that are only electronic annotations. Turn this off with `--skip_eggnog`.
+- **[InterProScan](https://www.ebi.ac.uk/interpro/)** finds domains and families, and takes the GO terms that InterPro gives to them. Turn this off with `--skip_interproscan`.
+
+The results show for each gene, and for each of its GO terms, whether it comes from [eggNOG, InterProScan or both](output.md#go-terms). Terms that both tools find are more certain, as the tools work in different ways.
 
 This runs on the protein of the longest transcript of each gene, for both kinds of annotation:
 
 - **Supplied annotations**, without the proteins that come from transposable elements. These need the checks on supplied annotations, so there are no GO terms with `--skip_input_gff_qc`.
 - **Predicted genes**, after removing those in duplicated regions. These need the checks on predicted genes, so there are no GO terms with `--skip_annotation_qc`.
 
-Both go through the same steps, so you can compare them. Turn this off with `--skip_eggnog`.
+Both go through the same steps and tools, so you can compare them. For supplied annotations, this means that InterProScan runs for them too, which can take many hours. To leave this out, use `--skip_interproscan`, or `--skip_go_summary` to only run it for predicted genes.
 
-The pipeline also counts the genes that have each GO term. The names of the terms come from the current release of the [Gene Ontology](https://geneontology.org), or from your own copy with `--go_obo`. Turn this off with `--skip_go_summary`.
+The pipeline also counts the genes that have each GO term. The names of the terms, and the links between them, come from the current release of the [Gene Ontology](https://geneontology.org), or from your own copy with `--go_obo`. Turn this off with `--skip_go_summary`.
 
 ### eggNOG database
 

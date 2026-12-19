@@ -1,0 +1,50 @@
+format-version: 1.2
+data-version: releases/2026-07-26
+ontology: go
+
+[Term]
+id: GO:0003674
+name: molecular_function
+namespace: molecular_function
+
+[Term]
+id: GO:0003676
+name: nucleic acid binding
+namespace: molecular_function
+is_a: GO:0005488 ! binding
+
+[Term]
+id: GO:0003677
+name: DNA binding
+namespace: molecular_function
+is_a: GO:0003676 ! nucleic acid binding
+
+[Term]
+id: GO:0003723
+name: RNA binding
+namespace: molecular_function
+alt_id: GO:0044822
+is_a: GO:0003676 ! nucleic acid binding
+
+[Term]
+id: GO:0005488
+name: binding
+namespace: molecular_function
+is_a: GO:0003674 ! molecular_function
+
+[Term]
+id: GO:0005634
+name: nucleus
+namespace: cellular_component
+
+[Term]
+id: GO:0005654
+name: nucleoplasm
+namespace: cellular_component
+relationship: part_of GO:0031981 ! nuclear lumen
+
+[Term]
+id: GO:0031981
+name: nuclear lumen
+namespace: cellular_component
+relationship: part_of GO:0005634 ! nucleus

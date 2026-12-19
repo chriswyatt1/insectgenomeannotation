@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "interproscan_batches"
+description: Find protein domains, families and GO terms with InterProScan, on batches of proteins
+keywords:
+  - annotation
+  - protein domains
+  - go terms
+components:
+  - interproscan
+  - find/concatenate
+input:
+  - ch_proteins:
+      type: file
+      description: |
+        Proteins of an annotation
+        Structure: [ val(meta), path(fasta) ]
+      pattern: "*.{fa,faa,fasta}"
+  - ch_db:
+      type: directory
+      description: The data folder of InterProScan, or [] for the small sample that comes with it
+  - val_batch_size:
+      type: integer
+      description: Number of proteins in each InterProScan task
+output:
+  - tsv:
+      type: file
+      description: |
+        Domains, families and GO terms of every protein
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.interproscan.tsv"
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

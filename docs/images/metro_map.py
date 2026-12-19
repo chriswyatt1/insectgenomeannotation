@@ -78,7 +78,7 @@ line("predicted", [(c(7), N), MQC])
 st(c(8), N, "BEDTools", "drop duplicates", "below")
 st(c(9), N, "AGAT, BUSCO", "check genes", "below")
 st(c(10.5), N, "BLAST+", "Swiss-Prot", "below")
-st(c(11.8), N, "InterProScan", "domains", "below")
+st(c(11.8), N, "InterProScan", "domains, GO terms", "below")
 go_from = c(9) + 60
 line("predicted", [(go_from, N), (go_from + (S - 12 - N), S - 12), (MQC[0] - (S - 12 - MQC[1]) - 14, S - 12), (MQC[0] - 14, MQC[1] + 10)])
 
@@ -88,6 +88,7 @@ st(c(0), S, "Annotation", "GFF, optional", "above", "input-optional")
 st(c(1), S, "AGAT", "gene models")
 st(c(2), S, "BUSCO", "completeness")
 st(c(3), S, "BEDTools", "remove TEs")
+st(c(4), S, "InterProScan", "domains, GO terms")
 
 W, H = int(MQC[0] + 130), 930
 
@@ -121,7 +122,7 @@ for x, y, title, sub, where, style in stations:
     svg.append(f'<text x="{x}" y="{sy}" font-size="14" text-anchor="middle" fill="#555">{escape(sub)}</text>')
 
 # Shared stations of the supplied and predicted lines
-for x, title, sub in [(EGG, "eggNOG-mapper", "GO terms"), (GOS, "GO summary", "count terms")]:
+for x, title, sub in [(EGG, "eggNOG-mapper", "GO terms"), (GOS, "GO summary", "combine terms")]:
     svg.append(f'<rect x="{x - 13}" y="{S - 12 - 14}" width="26" height="{12 + 28}" rx="13" fill="#fff" stroke="#222" stroke-width="3.5"/>')
     svg.append(f'<text x="{x}" y="{S + 40}" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">{escape(title)}</text>')
     svg.append(f'<text x="{x}" y="{S + 58}" font-size="14" text-anchor="middle" fill="#555">{escape(sub)}</text>')
