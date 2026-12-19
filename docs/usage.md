@@ -36,6 +36,12 @@ Files can be full paths or URLs. Relative paths start from the folder that conta
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
+### Sequence names
+
+The name of a sequence is the part of its FASTA header before the first space. Each name can only be used once in a genome, and the annotation needs to use the same names.
+
+Any style of name works, such as those from NCBI, Ensembl or an assembler. Some tools change or refuse names that have characters other than letters, numbers, `_`, `-` and `.`, or more than 50 characters. If a genome has any of these, the pipeline gives its sequences short names (`seq1`, `seq2` and so on) while it finds repeats and predicts genes, and puts the original names back in the results. If a result has a name that is not in the genome, the pipeline stops.
+
 ## Genome quality checks
 
 BUSCO needs a lineage, which is a set of genes expected in your species. The default is `insecta_odb12`. Choose a closer one if you can, as it will have more genes and give a more precise result, for example:
@@ -143,7 +149,7 @@ For genomes without RNA-seq reads, the pipeline first aligns the proteins with [
 
 ### Conserved genes
 
-BRAKER3 uses BUSCO genes to find more conserved genes, and to choose the best of its gene sets. Choose the lineage with `--braker_busco_lineage`. This version of BRAKER3 only works with `odb10` lineages, so it is separate from `--busco_lineage`. The default is `insecta_odb10`.
+BRAKER3 uses BUSCO genes to find more conserved genes, and to choose the best of its gene sets. Choose the lineage with `--braker_busco_lineage`. This version of BRAKER3 only works with `odb12` lineages, so it is separate from `--busco_lineage`, which also takes others. The default is `insecta_odb12`.
 
 BRAKER3 downloads this lineage while it runs. If your compute nodes have no internet access, use `--skip_braker_busco`.
 

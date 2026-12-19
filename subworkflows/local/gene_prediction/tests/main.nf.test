@@ -36,8 +36,8 @@ nextflow_workflow {
             def genomes = { out -> out.collect { meta, _file -> meta.id as String }.sort() }
             assert workflow.success
             assertAll(
-                // Uncompress the proteins, run ProtHint for bombus_terrestris only, and run BRAKER3 for both genomes
-                { assert workflow.trace.succeeded().size() == 4 },
+                // Uncompress the proteins, run ProtHint for bombus_terrestris only, and for both genomes check the names, run BRAKER3 and restore the names
+                { assert workflow.trace.succeeded().size() == 8 },
                 { assert genomes(workflow.out.gtf) == [ 'apis_mellifera', 'bombus_terrestris' ] },
                 { assert genomes(workflow.out.gff3) == [ 'apis_mellifera', 'bombus_terrestris' ] },
                 { assert genomes(workflow.out.proteins) == [ 'apis_mellifera', 'bombus_terrestris' ] },

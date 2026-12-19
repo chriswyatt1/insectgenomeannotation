@@ -4,7 +4,7 @@ process PROTHINT {
     label 'process_long'
 
     // ProtHint is part of the BRAKER3 container. Use the same version as the BRAKER3 module
-    container "docker.io/teambraker/braker3:v3.0.7.5"
+    container "docker.io/teambraker/braker3:v3.1.5"
 
     input:
     tuple val(meta), path(fasta)

@@ -1,0 +1,2 @@
+##gff-version 3
+seq5	RepeatMasker	dispersed_repeat	16749	17531	 2.3	+	.	ID=1;Target "Motif:test_repeat_1" 1 783

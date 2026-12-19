@@ -31,9 +31,11 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 
 - [#8](https://github.com/chriswyatt1/insectgenomeannotation/pull/8) Credit the annotation method to Alex-cdea, and say that the pipeline is in development
 - [#12](https://github.com/chriswyatt1/insectgenomeannotation/pull/12) Try the BUSCO lineage download again if it fails, and run all tests when `conf/modules.config`, `conf/base.config` or the RNA-seq samplesheet schema changes
+- [#17](https://github.com/chriswyatt1/insectgenomeannotation/pull/17) Keep the original sequence names in the results of BRAKER3 and the repeat tools, and work with genomes that have very long names or names with characters such as `|`
 
 ### `Dependencies`
 
 - [#13](https://github.com/chriswyatt1/insectgenomeannotation/pull/13) Update the nf-core MultiQC module and the `utils_nfcore_pipeline` and `utils_nextflow_pipeline` subworkflows
+- [#16](https://github.com/chriswyatt1/insectgenomeannotation/pull/16) Update BRAKER3 from 3.0.7.5 to 3.1.5, which uses `odb12` lineages, and run it in CI
 
 ### `Deprecated`

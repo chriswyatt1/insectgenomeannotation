@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "sequencenames_shorten"
+description: Give the sequences of a genome short names, if any of their names could cause problems in other tools
+keywords:
+  - genome
+  - sequence names
+  - rename
+tools:
+  - "sequence_names":
+      description: "Script that gives the sequences of a genome short names, and puts the original names back in the results"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - fasta:
+        type: file
+        description: Genome in FASTA format
+        pattern: "*.{fa,fna,fasta}"
+        ontologies: []
+output:
+  fasta:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "short/${fasta}":
+          type: file
+          description: Genome with short names, or with its own names if none of them could cause problems
+          pattern: "short/*"
+          ontologies: []
+  names:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "${prefix}.sequence_names.tsv":
+          type: file
+          description: Table of the short and original names
+          pattern: "${prefix}.sequence_names.tsv"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+  - "@Alex-cdea"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool

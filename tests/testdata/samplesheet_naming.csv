@@ -1,0 +1,3 @@
+sample,fasta,species,taxid,gff
+naming,naming.fna.gz,Apis mellifera,7460,naming.gff.gz
+apis_mellifera,apis_mellifera.fna.gz,Apis mellifera,7460,apis_mellifera.gff.gz

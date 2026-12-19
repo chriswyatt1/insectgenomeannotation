@@ -1,0 +1,107 @@
+{
+    "GFF, GTF, FASTA and RepeatMasker files": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "repeats.gff:md5,78439904df9b3a8e9c85dad87d618902"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "genes.gff3:md5,9e60b36fe6ff7ca103a75ee6870b282e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "genes.gtf:md5,b2c6e2e0021afb365621331cc23d5ae5"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "genome.masked:md5,f5db301685cd935998dc93bb7a8d04f7"
+                    ]
+                ],
+                "4": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "repeats.out:md5,01627a94b6d592e52d283f4ef1d8f040"
+                    ]
+                ],
+                "5": [
+                    [
+                        "SEQUENCENAMES_RESTORE",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "gff": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "repeats.gff:md5,78439904df9b3a8e9c85dad87d618902"
+                    ]
+                ],
+                "gff3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "genes.gff3:md5,9e60b36fe6ff7ca103a75ee6870b282e"
+                    ]
+                ],
+                "gtf": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "genes.gtf:md5,b2c6e2e0021afb365621331cc23d5ae5"
+                    ]
+                ],
+                "masked": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "genome.masked:md5,f5db301685cd935998dc93bb7a8d04f7"
+                    ]
+                ],
+                "out": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "repeats.out:md5,01627a94b6d592e52d283f4ef1d8f040"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SEQUENCENAMES_RESTORE",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T16:32:33.196185",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

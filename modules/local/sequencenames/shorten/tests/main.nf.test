@@ -1,0 +1,101 @@
+nextflow_process {
+
+    name "Test Process SEQUENCENAMES_SHORTEN"
+    script "../main.nf"
+    process "SEQUENCENAMES_SHORTEN"
+
+    tag "modules"
+    tag "modules_local"
+    tag "sequencenames"
+    tag "sequencenames/shorten"
+
+    test("names that other tools change or refuse") {
+
+        setup {
+            run("GUNZIP") {
+                script "../../../../nf-core/gunzip/main.nf"
+                process {
+                    """
+                    input[0] = [ [ id:'naming' ], file("${projectDir}/tests/testdata/naming.fna.gz", checkIfExists: true) ]
+                    """
+                }
+            }
+        }
+
+        when {
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def names = path(process.out.names[0][1]).readLines().drop(1).collect { row -> row.split('\t', -1) }
+            assertAll(
+                { assert path(process.out.fasta[0][1]).readLines().findAll { line -> line.startsWith('>') } == (1..10).collect { i -> ">seq${i}" as String } },
+                { assert names.collect { row -> row[0] } == (1..10).collect { i -> "seq${i}" as String } },
+                { assert names.collect { row -> row[1] } == [
+                    'NC_037641.1', '4', 'HiC_scaffold_3', 'chr04_unloc_4', 'scaffold5|size18200', 'lcl|scaffold_6', 'gi|123456789|ref|NW_003789012.1|',
+                    'scaffold_8:1-8820', 'Apis_mellifera_DH4_hap1_HiC_scaffold_9_arrow_arrow_pilon_pilon', 'tig00000010'
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("ordinary names stay the same, and the input is not changed") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert path(process.out.fasta[0][1]).md5 == path("${projectDir}/tests/testdata/bombus_terrestris.fna").md5 },
+                { assert path("${projectDir}/tests/testdata/bombus_terrestris.fna").readLines().size() > 1000 },
+                { assert path(process.out.names[0][1]).readLines()[1].startsWith('NC_063271.1_region\tNC_063271.1_region\tBombus terrestris') }
+            )
+        }
+    }
+
+    test("stop if two sequences have the same name") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of('>one first\\nACGT\\n>one second\\nACGT\\n').collectFile(name: 'repeated.fasta').map { fasta -> [ [ id:'repeated' ], fasta ] }
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+            assert (process.stdout + process.stderr).toString().contains('names that are used for more than one sequence')
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'bombus_terrestris' ], file("${projectDir}/tests/testdata/bombus_terrestris.fna", checkIfExists: true) ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+    }
+}

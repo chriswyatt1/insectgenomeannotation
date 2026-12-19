@@ -1,0 +1,4 @@
+   SW   perc perc perc  query               position in query     matching      repeat       position in repeat
+score   div. del. ins.  sequence            begin end    (left)   repeat        class/family begin  end    (left)  ID
+
+ 6197    2.3  0.0  0.0  seq5                16749 17531   (669) + test_repeat_1 DNA/test        1    783    (0)   1

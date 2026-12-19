@@ -1,0 +1,63 @@
+nextflow_process {
+
+    name "Test Process SEQUENCENAMES_RESTORE"
+    script "../main.nf"
+    process "SEQUENCENAMES_RESTORE"
+
+    tag "modules"
+    tag "modules_local"
+    tag "sequencenames"
+    tag "sequencenames/restore"
+
+    // names.tsv has some rows of the table for naming.fna.gz. The other files are small examples of each format
+
+    test("GFF, GTF, FASTA and RepeatMasker files") {
+
+        when {
+            process {
+                """
+                def folder = "${projectDir}/modules/local/sequencenames/restore/tests"
+                input[0] = [
+                    [ id:'test' ],
+                    [ 'genes.gff3', 'genes.gtf', 'repeats.gff', 'repeats.out', 'genome.masked' ].collect { name -> file("\${folder}/\${name}", checkIfExists: true) },
+                    file("\${folder}/names.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            def lines = { out -> path(out[0][1]).readLines() }
+            assert process.success
+            assertAll(
+                { assert lines(process.out.gff3)[1] == '##sequence-region scaffold5|size18200 1 18200' },
+                { assert lines(process.out.gff3)[2].startsWith('scaffold5|size18200\tAUGUSTUS\tgene\t') },
+                // Only the sequence name changes. A gene that is called 'seq5' keeps its name
+                { assert lines(process.out.gff3)[2].endsWith('\tID=seq5') },
+                { assert lines(process.out.gtf)[0].startsWith('NC_037641.1\t') },
+                { assert lines(process.out.gff)[1].startsWith('scaffold5|size18200\tRepeatMasker\t') },
+                { assert lines(process.out.out).last().contains(' scaffold5|size18200 ') },
+                // The rest of the FASTA header comes back too
+                { assert lines(process.out.masked)[0] == '>NC_037641.1 Apis mellifera strain DH4 linkage group LG4' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("stop if a name is not in the genome") {
+
+        when {
+            process {
+                """
+                def folder = "${projectDir}/modules/local/sequencenames/restore/tests"
+                input[0] = [ [ id:'test' ], file("\${folder}/unknown.gff3", checkIfExists: true), file("\${folder}/names.tsv", checkIfExists: true) ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+            assert (process.stdout + process.stderr).toString().contains('unknown.gff3 has 1 sequence names that are not in the genome')
+        }
+    }
+}

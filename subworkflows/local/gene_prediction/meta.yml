@@ -7,8 +7,11 @@ keywords:
   - braker3
 components:
   - gunzip
+  - sequencenames/shorten
+  - sequencenames/bam
   - prothint
   - braker3
+  - sequencenames/restore
 input:
   - ch_fasta:
       type: file

@@ -234,10 +234,10 @@
                 },
                 "braker_busco_lineage": {
                     "type": "string",
-                    "default": "insecta_odb10",
-                    "pattern": "^\\S+_odb10$",
+                    "default": "insecta_odb12",
+                    "pattern": "^\\S+_odb12$",
                     "description": "BUSCO lineage that BRAKER3 uses to find more conserved genes.",
-                    "help_text": "This version of BRAKER3 only works with `odb10` lineages, so it can't use `busco_lineage`. Choose the closest one to your species, such as `hymenoptera_odb10`.",
+                    "help_text": "This version of BRAKER3 only works with `odb12` lineages. Choose the closest one to your species, such as `hymenoptera_odb12`.",
                     "fa_icon": "fas fa-sitemap"
                 },
                 "skip_braker_busco": {

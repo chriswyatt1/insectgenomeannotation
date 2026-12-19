@@ -185,7 +185,7 @@ Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmoma
 
 </details>
 
-[BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts protein-coding genes. These are the direct results of BRAKER3. Use the [final annotation](#final-annotation) instead for most purposes.
+[BRAKER3](https://github.com/Gaius-Augustus/BRAKER) predicts protein-coding genes. These are the direct results of BRAKER3. Use the [final annotation](#final-annotation) instead for most purposes. If the genome has [unusual sequence names](usage.md#sequence-names), `braker.log` has the short names that were used while BRAKER3 ran, and the other files have the original names.
 
 ### Final annotation
 

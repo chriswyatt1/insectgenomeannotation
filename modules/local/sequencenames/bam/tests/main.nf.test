@@ -1,0 +1,93 @@
+nextflow_process {
+
+    name "Test Process SEQUENCENAMES_BAM"
+    script "../main.nf"
+    process "SEQUENCENAMES_BAM"
+
+    tag "modules"
+    tag "modules_local"
+    tag "sequencenames"
+    tag "sequencenames/bam"
+
+    setup {
+        run("GUNZIP") {
+            script "../../../../nf-core/gunzip/main.nf"
+            process {
+                """
+                input[0] = [ [ id:'naming' ], file("${projectDir}/tests/testdata/naming.fna.gz", checkIfExists: true) ]
+                """
+            }
+        }
+        run("HISAT2_BUILD") {
+            script "../../../../nf-core/hisat2/build/main.nf"
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip.map { meta, fasta -> [ meta, fasta, [], [] ] }
+                input[1] = []
+                """
+            }
+        }
+        run("HISAT2_ALIGN") {
+            script "../../../../nf-core/hisat2/align/main.nf"
+            process {
+                """
+                input[0] = [
+                    [ id:'naming.apis_rnaseq', single_end:false ],
+                    [
+                        file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                        file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                    ]
+                ]
+                input[1] = HISAT2_BUILD.out.index
+                input[2] = [ [:], [] ]
+                input[3] = false
+                """
+            }
+        }
+        run("SAMTOOLS_SORT") {
+            script "../../../../nf-core/samtools/sort/main.nf"
+            process {
+                """
+                input[0] = HISAT2_ALIGN.out.bam
+                input[1] = [ [:], [], [] ]
+                input[2] = ''
+                """
+            }
+        }
+        run("SEQUENCENAMES_SHORTEN") {
+            script "../../shorten/main.nf"
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip
+                """
+            }
+        }
+    }
+
+    test("the header has the short names and the same lengths") {
+
+        when {
+            process {
+                """
+                input[0] = SAMTOOLS_SORT.out.bam
+                    .map { _meta, bam -> [ [ id:'naming' ], bam ] }
+                    .join(SEQUENCENAMES_SHORTEN.out.names)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            // The header is at the start of the BAM file, which is compressed like a gzip file
+            def start = new byte[3000]
+            new java.util.zip.GZIPInputStream(path(process.out.bam[0][1]).newInputStream()).withCloseable { stream -> stream.readNBytes(start, 0, 3000) }
+            def sequences = (new String(start, 'ISO-8859-1') =~ /@SQ\tSN:(\S+)\tLN:(\d+)/).collect { match -> "${match[1]} ${match[2]}" as String }
+            assertAll(
+                { assert sequences == [
+                    'seq1 16000', 'seq2 31800', 'seq3 12200', 'seq4 15500', 'seq5 18200', 'seq6 10400', 'seq7 20080', 'seq8 8820', 'seq9 7300', 'seq10 9700'
+                ] },
+                { assert path(process.out.bam[0][1]).fileName.toString() == 'naming.apis_rnaseq.bam' }
+            )
+        }
+    }
+}

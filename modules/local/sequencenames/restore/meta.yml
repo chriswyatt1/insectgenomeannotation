@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "sequencenames_restore"
+description: Put the original sequence names back in results, and check that every name is in the genome
+keywords:
+  - genome
+  - sequence names
+  - rename
+tools:
+  - "sequence_names":
+      description: "Script that gives the sequences of a genome short names, and puts the original names back in the results"
+      homepage: "https://github.com/chriswyatt1/insectgenomeannotation"
+      documentation: "https://github.com/chriswyatt1/insectgenomeannotation"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - files:
+        type: file
+        description: Results with short names
+        pattern: "*.{gff,gff3,gtf,masked,out}"
+        ontologies: []
+    - names:
+        type: file
+        description: Table of the short and original names
+        pattern: "*.sequence_names.tsv"
+        ontologies: []
+output:
+  gff:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "restored/*.gff":
+          type: file
+          description: Features in GFF format
+          pattern: "restored/*.gff"
+          ontologies: []
+  gff3:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "restored/*.gff3":
+          type: file
+          description: Features in GFF3 format
+          pattern: "restored/*.gff3"
+          ontologies: []
+  gtf:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "restored/*.gtf":
+          type: file
+          description: Features in GTF format
+          pattern: "restored/*.gtf"
+          ontologies: []
+  masked:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "restored/*.masked":
+          type: file
+          description: Masked genome in FASTA format
+          pattern: "restored/*.masked"
+          ontologies: []
+  out:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "restored/*.out":
+          type: file
+          description: Table of repeats from RepeatMasker
+          pattern: "restored/*.out"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+  - "@Alex-cdea"
+maintainers:
+  - "@chriswyatt1"
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version | sed "s/Python //g"':
+          type: eval
+          description: The expression to obtain the version of the tool
