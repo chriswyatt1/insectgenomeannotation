@@ -35,7 +35,7 @@ nextflow_pipeline {
                     'apis_mellifera\tyes\tProteins only\t0\t0\t0\tno reads of its RNA-seq libraries map to one place',
                     'bombus_terrestris\tno\tProteins only\t0\t0\t0\tBRAKER3 failed so there is no annotation; no RNA-seq found'
                 ] },
-                { assert workflow.stdout.toString().contains('Genes could not be predicted for bombus_terrestris, so it has no annotation.') }
+                { assert (workflow.stdout + workflow.stderr).toString().contains('Genes could not be predicted for bombus_terrestris, so it has no annotation.') }
             )
         }
     }
