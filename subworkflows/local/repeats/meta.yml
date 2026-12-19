@@ -8,11 +8,13 @@ keywords:
   - masking
 components:
   - seqkit/seq
+  - sequencenames/shorten
   - hite
   - repeatmodeler/builddatabase
   - repeatmodeler/repeatmodeler
   - find/concatenate
   - repeatmasker/repeatmasker
+  - sequencenames/restore
   - gawk
   - bedtools/maskfasta
   - table/te

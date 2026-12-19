@@ -1,0 +1,85 @@
+nextflow_process {
+
+    name "Test Process BRAKER3 without short names (temporary)"
+    script "../../../../modules/nf-core/braker3/main.nf"
+    process "BRAKER3"
+    config "./braker3.config"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "gene_prediction"
+    tag "sequencenames"
+    tag "braker3"
+
+    // naming.fna.gz is the Apis mellifera region in ten pieces, each with a different style of name
+    setup {
+        run("GUNZIP") {
+            script "../../../../modules/nf-core/gunzip/main.nf"
+            process {
+                """
+                input[0] = [ [ id:'naming' ], file("${projectDir}/tests/testdata/naming.fna.gz", checkIfExists: true) ]
+                """
+            }
+        }
+        run("HISAT2_BUILD") {
+            script "../../../../modules/nf-core/hisat2/build/main.nf"
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip.map { meta, fasta -> [ meta, fasta, [], [] ] }
+                input[1] = []
+                """
+            }
+        }
+        run("HISAT2_ALIGN") {
+            script "../../../../modules/nf-core/hisat2/align/main.nf"
+            process {
+                """
+                input[0] = [
+                    [ id:'naming.apis_rnaseq', single_end:false ],
+                    [
+                        file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                        file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                    ]
+                ]
+                input[1] = HISAT2_BUILD.out.index
+                input[2] = [ [:], [] ]
+                input[3] = false
+                """
+            }
+        }
+        run("SAMTOOLS_SORT") {
+            script "../../../../modules/nf-core/samtools/sort/main.nf"
+            process {
+                """
+                input[0] = HISAT2_ALIGN.out.bam
+                input[1] = [ [:], [], [] ]
+                input[2] = ''
+                """
+            }
+        }
+    }
+
+    test("temporary: names without the fix") {
+
+        when {
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip
+                input[1] = SAMTOOLS_SORT.out.bam.map { _meta, bam -> bam }
+                input[2] = []
+                input[3] = []
+                input[4] = []
+                input[5] = []
+                """
+            }
+        }
+
+        then {
+            def names = { out -> path(out[0][1]).readLines().findAll { line -> line && !line.startsWith('#') }.collect { line -> line.split('\t')[0] }.countBy { it } }
+            println "TEMPORARY success: ${process.success}"
+            println "TEMPORARY genes on: ${names(process.out.gff3)}"
+            println "TEMPORARY hints on: ${names(process.out.hintsfile)}"
+            assert process.success
+        }
+    }
+}

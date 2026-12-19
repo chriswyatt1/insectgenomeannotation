@@ -70,6 +70,9 @@
                 "REPEATMASKER_REPEATMASKER": {
                     "repeatmasker": "4.1.5"
                 },
+                "RESTORE_REPEATS": {
+                    "python": "3.9.5"
+                },
                 "SAMTOOLS_FAIDX": {
                     "samtools": 1.25
                 },
@@ -90,6 +93,9 @@
                 },
                 "SEQKIT_UNMASK": {
                     "seqkit": "2.13.0"
+                },
+                "SHORTEN_REPEATS": {
+                    "python": "3.9.5"
                 },
                 "TABLE_TE": {
                     "python": "3.9.5"
@@ -487,7 +493,7 @@
                 "rnaseq_libraries.tsv:md5,791e113df55a6953cd45e1059bd217a2"
             ]
         ],
-        "timestamp": "2026-12-17T17:54:52.271737",
+        "timestamp": "2026-12-19T16:35:21.274058",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

@@ -1,0 +1,43 @@
+nextflow_pipeline {
+
+    name "Test pipeline with many styles of names"
+    script "../main.nf"
+    tag "pipeline"
+
+    // naming.fna.gz is the Apis mellifera region in ten pieces. Each piece has a different style of sequence name, and its genes
+    // are labelled in a different way. The results should be the same as for the region in one piece
+    test("-profile test, with many styles of sequence names and GFF labels") {
+
+        when {
+            params {
+                outdir       = "$outputDir"
+                input        = "${projectDir}/tests/testdata/samplesheet_naming.csv"
+                rnaseq_input = "${projectDir}/tests/testdata/samplesheet_rnaseq_naming.csv"
+                skip_quast   = true
+            }
+        }
+
+        then {
+            def rows = { name -> path("$outputDir/multiqc/multiqc_data/${name}.txt").readLines().drop(1).collectEntries { line -> def f = line.split('\t') as List; [ f[0], f.drop(1) ] } }
+            def proteins = { name -> path("$outputDir/input_annotation/${name}.fasta").text.split('>').drop(1).collect { record -> record.readLines().drop(1).join('') }.sort() }
+            def names = { file -> path(file).readLines().findAll { line -> line && !line.startsWith('#') }.collect { line -> line.split('\t')[0] }.unique() }
+            def genome = path("$outputDir/repeats/naming.softmasked.fa").readLines().findAll { line -> line.startsWith('>') }
+            assert workflow.success
+            assertAll(
+                { assert workflow.trace.failed().size() == 0 },
+                { assert removeNextflowVersion("$outputDir/pipeline_info/insectgenomeannotation_software_mqc_versions.yml").keySet().containsAll([ 'SHORTEN_REPEATS', 'RESTORE_REPEATS' ]) },
+                // The same genes, whatever the GFF file calls them
+                { assert rows('multiqc_gene_structure_table')['naming.supplied'] == rows('multiqc_gene_structure_table')['apis_mellifera.supplied'] },
+                { assert proteins('naming.proteins').size() == 17 },
+                { assert proteins('naming.proteins') == proteins('apis_mellifera.proteins') },
+                { assert proteins('naming.proteins_without_tes') == proteins('apis_mellifera.proteins_without_tes') },
+                { assert rows('multiqc_go_summary_table')['naming.supplied'] == rows('multiqc_go_summary_table')['apis_mellifera.supplied'] },
+                { assert rows('multiqc_busco')['naming.supplied'] == rows('multiqc_busco')['apis_mellifera.supplied'] },
+                // The same repeats, on the original sequence names
+                { assert rows('multiqc_repeats_summary_plot')['naming'] == rows('multiqc_repeats_summary_plot')['apis_mellifera'] },
+                { assert names("$outputDir/repeats/naming.gff") == [ 'scaffold5|size18200' ] },
+                { assert genome == path("${projectDir}/tests/testdata/naming.fna.gz").linesGzip.findAll { line -> line.startsWith('>') } }
+            )
+        }
+    }
+}

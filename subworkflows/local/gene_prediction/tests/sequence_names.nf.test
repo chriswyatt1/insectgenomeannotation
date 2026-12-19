@@ -1,0 +1,122 @@
+nextflow_process {
+
+    name "Test Process BRAKER3 with many styles of sequence names"
+    script "../../../../modules/local/sequencenames/restore/main.nf"
+    process "SEQUENCENAMES_RESTORE"
+    config "./braker3.config"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "gene_prediction"
+    tag "sequencenames"
+    tag "braker3"
+
+    // naming.fna.gz is the Apis mellifera region in ten pieces, each with a different style of name
+    setup {
+        run("GUNZIP") {
+            script "../../../../modules/nf-core/gunzip/main.nf"
+            process {
+                """
+                input[0] = [ [ id:'naming' ], file("${projectDir}/tests/testdata/naming.fna.gz", checkIfExists: true) ]
+                """
+            }
+        }
+        run("HISAT2_BUILD") {
+            script "../../../../modules/nf-core/hisat2/build/main.nf"
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip.map { meta, fasta -> [ meta, fasta, [], [] ] }
+                input[1] = []
+                """
+            }
+        }
+        run("HISAT2_ALIGN") {
+            script "../../../../modules/nf-core/hisat2/align/main.nf"
+            process {
+                """
+                input[0] = [
+                    [ id:'naming.apis_rnaseq', single_end:false ],
+                    [
+                        file("${projectDir}/tests/testdata/apis_rnaseq_1.fastq.gz", checkIfExists: true),
+                        file("${projectDir}/tests/testdata/apis_rnaseq_2.fastq.gz", checkIfExists: true)
+                    ]
+                ]
+                input[1] = HISAT2_BUILD.out.index
+                input[2] = [ [:], [] ]
+                input[3] = false
+                """
+            }
+        }
+        run("SAMTOOLS_SORT") {
+            script "../../../../modules/nf-core/samtools/sort/main.nf"
+            process {
+                """
+                input[0] = HISAT2_ALIGN.out.bam
+                input[1] = [ [:], [], [] ]
+                input[2] = ''
+                """
+            }
+        }
+        run("SEQUENCENAMES_SHORTEN") {
+            script "../../../../modules/local/sequencenames/shorten/main.nf"
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip
+                """
+            }
+        }
+        run("SEQUENCENAMES_BAM") {
+            script "../../../../modules/local/sequencenames/bam/main.nf"
+            process {
+                """
+                input[0] = SAMTOOLS_SORT.out.bam
+                    .map { _meta, bam -> [ [ id:'naming' ], bam ] }
+                    .join(SEQUENCENAMES_SHORTEN.out.names)
+                """
+            }
+        }
+        run("BRAKER3") {
+            script "../../../../modules/nf-core/braker3/main.nf"
+            process {
+                """
+                input[0] = SEQUENCENAMES_SHORTEN.out.fasta
+                input[1] = SEQUENCENAMES_BAM.out.bam.map { _meta, bam -> bam }
+                input[2] = []
+                input[3] = []
+                input[4] = []
+                input[5] = []
+                """
+            }
+        }
+    }
+
+    test("the genes and hints have the names of the genome") {
+
+        when {
+            process {
+                """
+                input[0] = BRAKER3.out.gtf
+                    .join(BRAKER3.out.gff3)
+                    .join(BRAKER3.out.hintsfile)
+                    .map { meta, gtf, gff3, hints -> [ meta, [ gtf, gff3, hints ] ] }
+                    .join(SEQUENCENAMES_SHORTEN.out.names)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def names = { out -> path(out[0][1]).readLines().findAll { line -> line && !line.startsWith('#') }.collect { line -> line.split('\t')[0] }.unique().sort() }
+            def genome = path("${projectDir}/tests/testdata/naming.fna.gz").linesGzip.findAll { line -> line.startsWith('>') }.collect { line -> line.substring(1).split(' ')[0] }.sort()
+            println "genes on: ${names(process.out.gff3)}"
+            println "hints on: ${names(process.out.gff)}"
+            assertAll(
+                // There are reads from genes on all ten sequences, so a lost or changed name would be missing here
+                { assert names(process.out.gff) == genome },
+                { assert names(process.out.gff3).size() >= 8 },
+                { assert genome.containsAll(names(process.out.gff3)) },
+                { assert names(process.out.gtf) == names(process.out.gff3) }
+            )
+        }
+    }
+}

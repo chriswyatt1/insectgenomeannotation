@@ -1,0 +1,116 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.fna:md5,b4b87829420c38c9a6faea0b3cdb4472"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.sequence_names.tsv:md5,3aefe21a31480bd8fc99455b55649651"
+                    ]
+                ],
+                "2": [
+                    [
+                        "SEQUENCENAMES_SHORTEN",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.fna:md5,b4b87829420c38c9a6faea0b3cdb4472"
+                    ]
+                ],
+                "names": [
+                    [
+                        {
+                            "id": "bombus_terrestris"
+                        },
+                        "bombus_terrestris.sequence_names.tsv:md5,3aefe21a31480bd8fc99455b55649651"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SEQUENCENAMES_SHORTEN",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T16:01:10.428353",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "names that other tools change or refuse": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "naming"
+                        },
+                        "naming.fna:md5,fe429fcae7a8481c38b3dae5c886b733"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "naming"
+                        },
+                        "naming.sequence_names.tsv:md5,eb5e5b21e419d90a8c102a34a2baf910"
+                    ]
+                ],
+                "2": [
+                    [
+                        "SEQUENCENAMES_SHORTEN",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "naming"
+                        },
+                        "naming.fna:md5,fe429fcae7a8481c38b3dae5c886b733"
+                    ]
+                ],
+                "names": [
+                    [
+                        {
+                            "id": "naming"
+                        },
+                        "naming.sequence_names.tsv:md5,eb5e5b21e419d90a8c102a34a2baf910"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SEQUENCENAMES_SHORTEN",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T16:00:19.034198",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

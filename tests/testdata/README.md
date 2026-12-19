@@ -15,6 +15,25 @@ The regions were chosen because they contain conserved genes. With `eukaryota_od
 
 The two samples are deliberately different. _Apis mellifera_ has gzipped files and an annotation, and _Bombus terrestris_ has an uncompressed genome and no annotation.
 
+## Genome with many styles of names
+
+`naming.fna.gz` is the _Apis mellifera_ region above, cut between genes into ten sequences. Each has a different style of name, and `naming.gff.gz` labels its genes in a different way. The results should be the same as for the region in one piece. `samplesheet_naming.csv` and `samplesheet_rnaseq_naming.csv` use both, so that they can be compared.
+
+| Sequence                                                         | Style of the name                     | Style of the GFF labels                                          |
+| ---------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------- |
+| `NC_037641.1`                                                    | RefSeq, with a description            | RefSeq: `gene-`, `rna-` and `cds-`                               |
+| `4`                                                              | Ensembl, with a description           | Ensembl: `gene:`, `transcript:` and `CDS:`                       |
+| `HiC_scaffold_3`                                                 | 3D-DNA                                | BRAKER, with `transcript` features, after AGAT                   |
+| `chr04_unloc_4`                                                  | Chromosome with an unlocalised contig | BRAKER, with `mRNA` features and a `;` at the end                |
+| `scaffold5\|size18200`                                           | SSPACE                                | EVidenceModeler and PASA: the ID of a CDS isn't the first label  |
+| `lcl\|scaffold_6`                                                | NCBI local ID                         | MAKER, with AED scores                                           |
+| `gi\|123456789\|ref\|NW_003789012.1\|`                           | Older NCBI                            | Older RefSeq: `gene1`, `rna1` and `cds1`                         |
+| `scaffold_8:1-8820`                                              | Region made with SAMtools             | AGAT: `nbis-gene-1`                                              |
+| `Apis_mellifera_DH4_hap1_HiC_scaffold_9_arrow_arrow_pilon_pilon` | 62 characters, after polishing        | StringTie: `MSTRG.1`, with `transcript` features                 |
+| `tig00000010`                                                    | Canu, with a description              | Only `ID` and `Parent`, and no ID for exons and coding sequences |
+
+The gene names are made up, except those in the RefSeq styles.
+
 ## Genome with duplicated regions
 
 `duplicated_regions.fna.gz` is made from pieces of the two regions above. It has three duplicates of 30 kb, where the second copy (marked `'`) has 1% of its bases changed at random.
