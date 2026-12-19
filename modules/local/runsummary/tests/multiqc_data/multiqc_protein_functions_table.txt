@@ -1,0 +1,2 @@
+Sample	genes	swissprot_genes	swissprot_pct	no_function_genes
+apis_mellifera	11804	8300	70.31	1900

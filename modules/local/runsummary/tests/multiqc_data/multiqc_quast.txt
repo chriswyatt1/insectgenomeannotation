@@ -1,0 +1,4 @@
+Sample	# contigs	Total length	GC (%)	N50
+apis_mellifera	177.0	225250884.0	32.5	13619445.0
+osmia_bicornis	1.0	218000000.0	39.2	218000000.0
+vespa_crabro	24.0	209000000.0	34.9	9800000.0

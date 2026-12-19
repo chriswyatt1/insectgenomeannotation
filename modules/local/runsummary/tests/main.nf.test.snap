@@ -1,0 +1,84 @@
+{
+    "what happened to each genome - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "run_summary"
+                        },
+                        "run_summary.docx:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RUNSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "docx": [
+                    [
+                        {
+                            "id": "run_summary"
+                        },
+                        "run_summary.docx:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "RUNSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T21:05:59.345298",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "what happened to each genome": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "run_summary"
+                        },
+                        "run_summary.docx:md5,ba1598f4511f9fbf3bb00e2798fc4858"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RUNSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "docx": [
+                    [
+                        {
+                            "id": "run_summary"
+                        },
+                        "run_summary.docx:md5,ba1598f4511f9fbf3bb00e2798fc4858"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "RUNSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T21:05:41.30298",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

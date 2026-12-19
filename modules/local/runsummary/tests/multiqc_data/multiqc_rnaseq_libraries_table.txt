@@ -1,0 +1,3 @@
+Sample	genome	layout	mapped_reads	unique_reads	enough_reads	used
+apis_mellifera.SRR1	apis_mellifera	paired-end	61200345	58001222	yes	yes
+apis_mellifera.SRR2	apis_mellifera	paired-end	900000	800000	no	no

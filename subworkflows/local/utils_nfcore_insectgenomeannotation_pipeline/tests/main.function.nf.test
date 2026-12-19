@@ -275,4 +275,35 @@ nextflow_function {
             assert function.result.collect { database -> database.tokenize(' ')[0] } == []
         }
     }
+
+    test("runDetails - the steps that didn't run, without the names of the user's folders") {
+
+        function "runDetails"
+
+        when {
+            params {
+                skip_quast           = true
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+                skip_braker_busco    = true
+            }
+            function {
+                """
+                input[0] = [ [ genome: 'apis', label: 'Proteins only', full: false, libraries: 0, note: 'no RNA-seq found', failed_step: null ] ]
+                input[1] = [ 'Core Nextflow options': [ userName: 'someone', workDir: '/home/someone/work' ], 'Genome options': [ skip_quast: true ] ]
+                """
+            }
+        }
+
+        then {
+            def details = new groovy.json.JsonSlurper().parseText(function.result)
+            assert function.success
+            assertAll(
+                { assert details.parameters == [ skip_quast: 'true' ] },
+                { assert details.not_run.collect { entry -> entry.option }.containsAll([ '--skip_quast', '--fcsgx_db is not set', '--skip_braker_busco', '--skip_interproscan' ]) },
+                { assert !details.not_run.any { entry -> entry.option == '--skip_gene_prediction' } },
+                { assert details.genomes[0].genome == 'apis' }
+            )
+        }
+    }
 }

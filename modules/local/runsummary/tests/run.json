@@ -1,0 +1,49 @@
+{
+    "pipeline": "chriswyatt1/insectgenomeannotation",
+    "version": "1.0.0",
+    "commit": "",
+    "nextflow": "25.10.4",
+    "started": "2026-12-19T20:42:04.979Z",
+    "profile": "docker",
+    "containers": "docker",
+    "command": "nextflow run chriswyatt1/insectgenomeannotation --input /home/someone/bees/samplesheet.csv --outdir results",
+    "home": "/home/someone",
+    "in_development": false,
+    "genes_predicted": true,
+    "genomes": [
+        {
+            "genome": "apis_mellifera",
+            "label": "RNA-seq and proteins",
+            "full": true,
+            "libraries": 1,
+            "note": "",
+            "failed_step": null
+        },
+        {
+            "genome": "osmia_bicornis",
+            "label": "Proteins only",
+            "full": false,
+            "libraries": 0,
+            "note": "no RNA-seq found",
+            "failed_step": null
+        },
+        {
+            "genome": "vespa_crabro",
+            "label": "Proteins only",
+            "full": false,
+            "libraries": 0,
+            "note": "no RNA-seq found",
+            "failed_step": "BRAKER3"
+        }
+    ],
+    "not_run": [
+        {
+            "step": "Finding protein domains with InterProScan",
+            "option": "--skip_interproscan"
+        }
+    ],
+    "parameters": {
+        "input": "/home/someone/bees/samplesheet.csv",
+        "skip_interproscan": "true"
+    }
+}
