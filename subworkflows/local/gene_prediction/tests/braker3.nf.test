@@ -77,8 +77,6 @@ nextflow_process {
             def rows = { file -> path(file).readLines().findAll { line -> line && !line.startsWith('#') }.collect { line -> line.split('\t') } }
             def genes = rows(process.out.gff3[0][1]).findAll { row -> row[2] == 'gene' }
             def hints = rows(process.out.hintsfile[0][1])
-            println "genes: ${genes.size()}, hints: ${hints.size()}, sources: ${hints.collect { row -> row[8].split(';').find { it.startsWith('src=') } }.countBy { it }}"
-            println "versions: ${process.out.findAll { key, val -> key.startsWith('versions') }}"
             assertAll(
                 { assert path(process.out.log[0][1]).text.contains('BRAKER RUN FINISHED') },
                 // The region has 17 protein-coding genes in RefSeq

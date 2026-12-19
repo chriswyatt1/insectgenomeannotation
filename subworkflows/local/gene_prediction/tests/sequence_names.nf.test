@@ -108,8 +108,6 @@ nextflow_process {
             assert process.success
             def names = { out -> path(out[0][1]).readLines().findAll { line -> line && !line.startsWith('#') }.collect { line -> line.split('\t')[0] }.unique().sort() }
             def genome = path("${projectDir}/tests/testdata/naming.fna.gz").linesGzip.findAll { line -> line.startsWith('>') }.collect { line -> line.substring(1).split(' ')[0] }.sort()
-            println "genes on: ${names(process.out.gff3)}"
-            println "hints on: ${names(process.out.gff)}"
             assertAll(
                 // There are reads from genes on all ten sequences, so a lost or changed name would be missing here
                 { assert names(process.out.gff) == genome },
