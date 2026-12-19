@@ -1,0 +1,69 @@
+nextflow_pipeline {
+
+    name "Test pipeline when gene prediction fails"
+    script "../main.nf"
+    tag "pipeline"
+
+    test("-stub, carry on if gene prediction fails for one genome") {
+
+        options "-stub"
+        config "./failed_genome.config"
+
+        when {
+            params {
+                outdir               = "$outputDir"
+                skip_gene_prediction = false
+                protein_db           = "${projectDir}/tests/testdata/proteins.fasta.gz"
+                skip_quast           = true
+                skip_input_gff_qc    = true
+                skip_repeats         = true
+                skip_interproscan    = true
+            }
+        }
+
+        then {
+            def annotation = getAllFilesFromDir(params.outdir, relative: true, includeDir: false).findAll { file -> file.startsWith('annotation/') }
+            assert workflow.success
+            assertAll(
+                // The other genome is annotated as usual
+                { assert annotation.contains('annotation/apis_mellifera.annotation.gff') },
+                { assert annotation.contains('annotation/apis_mellifera.annotation.functions.gff') },
+                { assert !annotation.any { file -> file.contains('bombus_terrestris') } },
+                { assert removeNextflowVersion("$outputDir/pipeline_info/insectgenomeannotation_software_mqc_versions.yml").containsKey('RESTORE_GENES') },
+                { assert path("$outputDir/gene_prediction/evidence.tsv").readLines() == [
+                    'genome\tannotated\tevidence\trnaseq_libraries\tenough_reads\tunique_reads\tnote',
+                    'apis_mellifera\tyes\tProteins only\t0\t0\t0\tno reads of its RNA-seq libraries map to one place',
+                    'bombus_terrestris\tno\tProteins only\t0\t0\t0\tBRAKER3 failed so there is no annotation; no RNA-seq found'
+                ] },
+                { assert (workflow.stdout + workflow.stderr).toString().contains('Genes could not be predicted for bombus_terrestris, so it has no annotation.') }
+            )
+        }
+    }
+
+    test("-stub, stop if gene prediction fails for every genome") {
+
+        options "-stub"
+        config "./failed_all.config"
+
+        when {
+            params {
+                outdir               = "$outputDir"
+                skip_gene_prediction = false
+                protein_db           = "${projectDir}/tests/testdata/proteins.fasta.gz"
+                skip_quast           = true
+                skip_input_gff_qc    = true
+                skip_repeats         = true
+                skip_interproscan    = true
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assertAll(
+                { assert (workflow.stdout + workflow.stderr).toString().contains('Genes could not be predicted for any genome') },
+                // The table is still there, and names the step that failed
+                { assert path("$outputDir/gene_prediction/evidence.tsv").readLines().count { line -> line.contains('\tno\t') && line.contains('ProtHint failed') } == 2 }
+            )
+        }
+    }
+}

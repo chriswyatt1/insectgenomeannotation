@@ -172,15 +172,24 @@ def remindOfEvidence(evidence_table) {
 }
 
 //
-// Say how many genomes have less evidence for their genes than the others, or nothing if they all have the same
+// Say how many genomes have no annotation, or less evidence for their genes than the others, or nothing if they are all the same
 //
 def evidenceReminder(evidence_table) {
     def table = evidence_table ? file(evidence_table) : null
     if (!table?.exists()) {
         return ''
     }
-    def less = table.readLines().drop(1).count { line -> line.tokenize('\t')[1] != 'RNA-seq and proteins' }
-    return less ? "${less} of the genomes ${less == 1 ? 'has' : 'have'} less evidence than RNA-seq and proteins. See ${table} or the report before you compare them." : ''
+    def rows = table.readLines().drop(1).collect { line -> line.tokenize('\t') }
+    def failed = rows.findAll { row -> row[1] == 'no' }.collect { row -> row[0] }
+    def less = rows.count { row -> row[1] == 'yes' && row[2] != 'RNA-seq and proteins' }
+    def messages = []
+    if (failed) {
+        messages << "Genes could not be predicted for ${failed.join(', ')}, so ${failed.size() == 1 ? 'it has' : 'they have'} no annotation."
+    }
+    if (less) {
+        messages << "${less} of the genomes ${less == 1 ? 'has' : 'have'} less evidence than RNA-seq and proteins."
+    }
+    return messages ? "${messages.join(' ')} See ${table} or the report before you compare the genomes." : ''
 }
 
 //
@@ -235,8 +244,9 @@ def getSamplesheetFile(path, samplesheet) {
 // toolReferences(). 'genomes' has the evidence that each genome had, from RNASEQ_EVIDENCE
 //
 def methodsSteps(genomes) {
-    def with_rnaseq = genomes.findAll { genome -> genome.libraries }
-    def proteins_only = genomes.findAll { genome -> !genome.libraries }
+    def with_rnaseq = genomes.findAll { genome -> genome.libraries && !genome.failed_step }
+    def proteins_only = genomes.findAll { genome -> !genome.libraries && !genome.failed_step }
+    def failed = genomes.findAll { genome -> genome.failed_step }
     def steps = [ 'Assemblies were indexed with {samtools}.' ]
     if (!params.skip_quast) {
         steps << 'Assembly statistics were calculated with {quast}.'
@@ -273,7 +283,7 @@ def methodsSteps(genomes) {
         if (public_runs) {
             steps << 'Public RNA-seq runs were found with {entrezdirect} and downloaded with the {sratools}.'
         }
-        if (with_rnaseq) {
+        if (genomes.any { genome -> genome.libraries }) {
             steps << 'RNA-seq reads were trimmed with {trimmomatic}, checked with {fastqc} and mapped with {hisat2}.'
         }
         if (public_runs && params.compat_mode != 'original') {
@@ -292,6 +302,9 @@ def methodsSteps(genomes) {
         def less = with_rnaseq.findAll { genome -> !genome.full }
         if (less) {
             steps << "The RNA-seq was not equivalent for every genome: ${less.collect { genome -> "${genome.genome} (${genome.note})" }.join('; ')}."
+        }
+        if (failed) {
+            steps << "Genes could not be predicted for ${failed.collect { genome -> genome.genome }.join(', ')}."
         }
         if (!params.skip_duplicates) {
             steps << 'Predicted genes in the hidden copies of duplicated regions were removed with {bedtools} and {agat}.'

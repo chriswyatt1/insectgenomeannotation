@@ -175,7 +175,7 @@ Reads are trimmed with [Trimmomatic](http://www.usadellab.org/cms/?page=trimmoma
 <details markdown="1">
 <summary>Output files</summary>
 
-- `gene_prediction/evidence.tsv`: [The evidence for each genome](usage.md#genomes-with-less-evidence), and why some have less.
+- `gene_prediction/evidence.tsv`: [The evidence for each genome](usage.md#genomes-with-less-evidence), why some have less, and whether the genome was annotated.
 - `gene_prediction/<sample>/`
   - `braker.gff3` and `braker.gtf`: Predicted genes.
   - `braker.aa`: Proteins of the predicted genes.

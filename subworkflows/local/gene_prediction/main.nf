@@ -105,9 +105,27 @@ workflow GENE_PREDICTION {
             .join(SHORTEN_GENOME.out.names)
     )
 
+    //
+    // Genomes without predicted genes, and the step that failed. ProtHint only runs for genomes without RNA-seq
+    //
+    def ch_no_hints = ch_genomes.proteins_only
+        .map { meta, _fasta -> [ meta.id, true ] }
+        .join(PROTHINT.out.hints.map { meta, hints -> [ meta.id, hints ] }, remainder: true)
+        .filter { _genome, _proteins_only, hints -> !hints }
+        .map { genome, _proteins_only, _hints -> [ genome, 'ProtHint' ] }
+
+    def ch_failed = ch_fasta
+        .map { meta, _fasta -> [ meta.id, true ] }
+        .join(RESTORE_GENES.out.gff3.map { meta, gff3 -> [ meta.id, gff3 ] }, remainder: true)
+        .filter { _genome, _expected, gff3 -> !gff3 }
+        .map { genome, expected, _gff3 -> [ genome, expected ] }
+        .join(ch_no_hints, remainder: true)
+        .map { genome, _expected, step -> [ genome, step ?: 'BRAKER3' ] }
+
     emit:
     gtf      = RESTORE_GENES.out.gtf  // channel: [ val(meta), path(gtf) ]
     gff3     = RESTORE_GENES.out.gff3 // channel: [ val(meta), path(gff3) ]
     proteins = BRAKER3.out.aa         // channel: [ val(meta), path(fasta) ]
     cds      = BRAKER3.out.cds        // channel: [ val(meta), path(fasta) ]
+    failed   = ch_failed              // channel: [ val(genome), val(step) ]; genomes without predicted genes, and the step that failed
 }

@@ -86,7 +86,35 @@ nextflow_function {
         }
     }
 
-    test("evidenceReminder - two genomes with less evidence") {
+    test("methodsSteps - gene prediction failed for one genome") {
+
+        function "methodsSteps"
+
+        when {
+            params {
+                skip_gene_prediction = false
+                protein_db           = "proteins.fasta"
+            }
+            function {
+                """
+                input[0] = [
+                    [ genome: 'apis', libraries: 3, full: true, note: '', public_runs: true, failed_step: null ],
+                    [ genome: 'osmia', libraries: 0, full: false, note: 'no RNA-seq found', public_runs: false, failed_step: 'ProtHint' ]
+                ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assertAll(
+                { assert function.result.contains('Genes could not be predicted for osmia.') },
+                { assert !function.result.any { step -> step.contains('no usable RNA-seq') } }
+            )
+        }
+    }
+
+    test("evidenceReminder - one genome without an annotation, and two with less evidence") {
 
         function "evidenceReminder"
 
@@ -100,7 +128,7 @@ nextflow_function {
 
         then {
             assert function.success
-            assert function.result.startsWith('2 of the genomes have less evidence than RNA-seq and proteins.')
+            assert function.result.startsWith('Genes could not be predicted for vespa_crabro, so it has no annotation. 2 of the genomes have less evidence than RNA-seq and proteins.')
         }
     }
 

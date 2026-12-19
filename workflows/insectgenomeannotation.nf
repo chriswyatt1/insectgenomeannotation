@@ -268,22 +268,29 @@ workflow INSECTGENOMEANNOTATION {
             .filter { genomes -> genomes }
             .subscribe { genomes -> log.warn(evidenceWarning(genomes)) }
 
-        ch_multiqc_files = ch_multiqc_files.mix(
-            ch_evidence
-                .map { genome -> [ genome.genome, genome.label, genome.libraries, genome.enough_reads, genome.unique_reads, genome.note ].join('\t') }
-                .collectFile(
-                    storeDir: "${outdir}/gene_prediction",
-                    name: 'evidence.tsv',
-                    seed: [ 'genome', 'evidence', 'rnaseq_libraries', 'enough_reads', 'unique_reads', 'note' ].join('\t'),
-                    sort: true,
-                    newLine: true
-                )
-        )
-
         GENE_PREDICTION (
             ch_genome_for_genes,
             ch_rnaseq_bam,
             file(protein_db, checkIfExists: true)
+        )
+
+        // The evidence for each genome, and whether it was annotated
+        ch_evidence = ch_evidence
+            .map { genome -> [ genome.genome, genome ] }
+            .join(GENE_PREDICTION.out.failed, remainder: true)
+            .map { _name, genome, failed_step -> genome + [ failed_step: failed_step ] }
+
+        ch_multiqc_files = ch_multiqc_files.mix(
+            ch_evidence
+                .map { genome -> evidenceRow(genome) }
+                .collectFile(
+                    storeDir: "${outdir}/gene_prediction",
+                    name: 'evidence.tsv',
+                    seed: [ 'genome', 'annotated', 'evidence', 'rnaseq_libraries', 'enough_reads', 'unique_reads', 'note' ].join('\t'),
+                    sort: true,
+                    newLine: true
+                )
+                .map { table -> checkAnnotated(table) }
         )
 
         //
@@ -444,6 +451,25 @@ def duplicatesSummary(meta, bed, sizes) {
 //
 def proteinEvidence(genome) {
     return [ genome: genome, label: 'Proteins only', full: false, libraries: 0, enough_reads: 0, unique_reads: 0L, public_runs: false, note: 'RNA-seq is turned off' ]
+}
+
+//
+// Evidence for the genes of a genome, and whether it was annotated, as a line of a table
+//
+def evidenceRow(genome) {
+    def notes = [ genome.failed_step ? "${genome.failed_step} failed so there is no annotation" : '', genome.note ].findAll { note -> note }
+    return [ genome.genome, genome.failed_step ? 'no' : 'yes', genome.label, genome.libraries, genome.enough_reads, genome.unique_reads, notes.join('; ') ].join('\t')
+}
+
+//
+// Stop if there are no annotations at all, as then the problem is unlikely to be the genomes. The table is saved first
+//
+def checkAnnotated(table) {
+    def rows = table.readLines().drop(1).collect { line -> line.split('\t', -1) }
+    if (rows && rows.every { row -> row[1] == 'no' }) {
+        error("Genes could not be predicted for any genome: ${rows.collect { row -> "${row[0]} (${row[6]})" }.join(', ')}. The log has the folder of each step that failed. Look for the reason in its '.command.err' and 'braker.log' files.")
+    }
+    return table
 }
 
 //
