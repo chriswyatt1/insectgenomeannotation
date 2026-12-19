@@ -268,12 +268,15 @@ def describe_annotation(results, name):
     return ". ".join(sentences) + "." if sentences else ""
 
 
-def describe_go(row):
+def describe_go(row, interproscan):
+    """Return the number of genes with GO terms. They are only split by tool if both ran. 'interproscan' is True if it did."""
     text = f"{number(row['go_genes'])} of {count(row['genes'], 'gene')} have GO terms ({number(row['go_pct'], 1)}%)"
+    if not (interproscan and "eggnog_genes" in row):
+        return f"{text}, from {'InterProScan' if interproscan else 'eggNOG'}."
     return f"{text}: {number(row['both_genes'])} from both eggNOG and InterProScan, {number(row['eggnog_only_genes'])} only from eggNOG and {number(row['interproscan_only_genes'])} only from InterProScan."
 
 
-def genome_steps(results, genome, predicted):
+def genome_steps(results, genome, predicted, interproscan):
     """Return the steps that ran for a genome, and what happened in each."""
     name, steps = genome["genome"], []
 
@@ -316,7 +319,7 @@ def genome_steps(results, genome, predicted):
     for kind in ("supplied", "predicted"):
         row = results.get("go_summary", f"{name}.{kind}")
         if row:
-            steps.append((f"GO terms of {kind} genes", describe_go(row)))
+            steps.append((f"GO terms of {kind} genes", describe_go(row, interproscan)))
     return steps, libraries
 
 
@@ -345,6 +348,7 @@ def main():
         run = json.load(handle)
     results = Results(args.data)
     genomes, predicted = run["genomes"], run["genes_predicted"]
+    interproscan = not any(entry["option"] == "--skip_interproscan" for entry in run["not_run"])
 
     doc = Document("What this run did", run["home"])
     doc.paragraph([doc.run(f"{run['pipeline']} {run['version']}, {run['started'][:10]}", colour=GREY)])
@@ -379,7 +383,7 @@ def main():
 
     doc.heading("Each genome")
     for genome in genomes:
-        steps, libraries = genome_steps(results, genome, predicted)
+        steps, libraries = genome_steps(results, genome, predicted, interproscan)
         doc.heading(genome["genome"], 2)
         if not steps:
             doc.paragraph("No steps with a result ran for this genome.")

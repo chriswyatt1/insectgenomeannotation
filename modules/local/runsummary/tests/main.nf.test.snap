@@ -48,7 +48,7 @@
                         {
                             "id": "run_summary"
                         },
-                        "run_summary.docx:md5,ba1598f4511f9fbf3bb00e2798fc4858"
+                        "run_summary.docx:md5,766b8bbe85633ee32fcb939ad4a44055"
                     ]
                 ],
                 "1": [
@@ -63,7 +63,7 @@
                         {
                             "id": "run_summary"
                         },
-                        "run_summary.docx:md5,ba1598f4511f9fbf3bb00e2798fc4858"
+                        "run_summary.docx:md5,766b8bbe85633ee32fcb939ad4a44055"
                     ]
                 ],
                 "versions_python": [
@@ -75,7 +75,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-19T21:05:41.30298",
+        "timestamp": "2026-12-19T21:16:20.154387",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

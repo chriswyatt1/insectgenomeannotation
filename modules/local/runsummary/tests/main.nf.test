@@ -43,12 +43,33 @@ nextflow_process {
                 { assert paragraphs.contains('Finding protein domains with InterProScan (--skip_interproscan)') },
                 { assert paragraphs.contains('Genes were predicted with BRAKER3 (Gabriel et al. 2024) & checked.') },
                 { assert part('word/_rels/document.xml.rels').Relationship.any { link -> link.@Target == 'https://doi.org/10.1101/gr.278090.123' } },
+                // InterProScan didn't run, so the GO terms are not split by tool
+                { assert rows.contains('GO terms of predicted genes | 7,600 of 11,804 genes have GO terms (64.4%), from eggNOG.') },
                 // Each version is only there once, and keeps its zeros
                 { assert rows.count { row -> row == 'busco | 6.1.0' } == 1 && rows.contains('samtools | 1.20') },
                 // The home folder, which often has the name of the user, is not in the document
                 { assert !document.text().contains('someone') && rows.contains('input | ~/bees/samplesheet.csv') },
                 { assert snapshot(process.out).match() }
             )
+        }
+    }
+
+    test("GO terms from both tools") {
+
+        when {
+            process {
+                """
+                def folder = "${projectDir}/modules/local/runsummary/tests"
+                def run = channel.of(file("\${folder}/run.json", checkIfExists: true).text.replace('--skip_interproscan', '--skip_quast')).collectFile(name: 'run.json')
+                input[0] = run.map { json -> [ [ id:'run_summary' ], json ] + [ 'multiqc_data', 'methods.yaml', 'versions.yml' ].collect { name -> file("\${folder}/\${name}", checkIfExists: true) } }
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def docx = new java.util.zip.ZipFile(path(process.out.docx[0][1]).toFile())
+            assert docx.getInputStream(docx.getEntry('word/document.xml')).text.contains('64.4%): 5,200 from both eggNOG and InterProScan, 1,500 only from eggNOG and 900 only from InterProScan.')
         }
     }
 

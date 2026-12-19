@@ -301,10 +301,12 @@
                 "rnaseq/hisat2/bombus_terrestris.SRR0000002.hisat2.summary.log",
                 "rnaseq/hisat2/bombus_terrestris.SRR0000002.sorted.flagstat",
                 "rnaseq/hisat2/bombus_terrestris.SRR0000002.sorted.stats",
-                "rnaseq/rnaseq_libraries.tsv"
+                "rnaseq/rnaseq_libraries.tsv",
+                "run_summary",
+                "run_summary/run_summary.docx"
             ]
         ],
-        "timestamp": "2026-12-19T20:46:00.601822",
+        "timestamp": "2026-12-19T21:15:28.890087",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
