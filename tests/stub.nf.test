@@ -17,6 +17,7 @@ nextflow_pipeline {
                 rnaseq_input      = "${projectDir}/tests/testdata/samplesheet_rnaseq.csv"
                 skip_sra_search   = false
                 add_public_rnaseq = true
+                skip_interproscan = false
             }
         }
 

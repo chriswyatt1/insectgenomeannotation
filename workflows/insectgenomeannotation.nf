@@ -3,26 +3,28 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { PREPARE_GENOME                 } from '../subworkflows/local/prepare_genome'
-include { ASSEMBLY_QC                    } from '../subworkflows/local/assembly_qc'
-include { ANNOTATION_QC                  } from '../subworkflows/local/annotation_qc'
-include { ANNOTATION_QC as PREDICTION_QC } from '../subworkflows/local/annotation_qc'
-include { CONTAMINATION                  } from '../subworkflows/local/contamination'
-include { DUPLICATED_REGIONS             } from '../subworkflows/local/duplicated_regions'
-include { REPEATS                        } from '../subworkflows/local/repeats'
-include { TE_PROTEINS                    } from '../subworkflows/local/te_proteins'
-include { RNASEQ_INPUT                   } from '../subworkflows/local/rnaseq_input'
-include { RNASEQ_EVIDENCE                } from '../subworkflows/local/rnaseq_evidence'
-include { GENE_PREDICTION                } from '../subworkflows/local/gene_prediction'
-include { FINAL_ANNOTATION               } from '../subworkflows/local/final_annotation'
-include { PROTEIN_FUNCTIONS              } from '../subworkflows/local/protein_functions'
-include { GO_TERMS                       } from '../subworkflows/local/go_terms'
-include { BUSCO_DOWNLOAD                 } from '../modules/nf-core/busco/download/main'
-include { MULTIQC                        } from '../modules/nf-core/multiqc/main'
-include { paramsSummaryMap               } from 'plugin/nf-schema'
-include { paramsSummaryMultiqc           } from '../subworkflows/nf-core/utils_nfcore_pipeline'
-include { softwareVersionsToYAML         } from '../subworkflows/nf-core/utils_nfcore_pipeline'
-include { methodsDescriptionText         } from '../subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline'
+include { PREPARE_GENOME                                } from '../subworkflows/local/prepare_genome'
+include { ASSEMBLY_QC                                   } from '../subworkflows/local/assembly_qc'
+include { ANNOTATION_QC                                 } from '../subworkflows/local/annotation_qc'
+include { ANNOTATION_QC as PREDICTION_QC                } from '../subworkflows/local/annotation_qc'
+include { CONTAMINATION                                 } from '../subworkflows/local/contamination'
+include { DUPLICATED_REGIONS                            } from '../subworkflows/local/duplicated_regions'
+include { REPEATS                                       } from '../subworkflows/local/repeats'
+include { TE_PROTEINS                                   } from '../subworkflows/local/te_proteins'
+include { RNASEQ_INPUT                                  } from '../subworkflows/local/rnaseq_input'
+include { RNASEQ_EVIDENCE                               } from '../subworkflows/local/rnaseq_evidence'
+include { GENE_PREDICTION                               } from '../subworkflows/local/gene_prediction'
+include { FINAL_ANNOTATION                              } from '../subworkflows/local/final_annotation'
+include { INTERPROSCAN_DOWNLOAD                         } from '../modules/local/interproscan/download/main'
+include { PROTEIN_FUNCTIONS                             } from '../subworkflows/local/protein_functions'
+include { INTERPROSCAN_BATCHES as INTERPROSCAN_SUPPLIED } from '../subworkflows/local/interproscan_batches/main'
+include { GO_TERMS                                      } from '../subworkflows/local/go_terms'
+include { BUSCO_DOWNLOAD                                } from '../modules/nf-core/busco/download/main'
+include { MULTIQC                                       } from '../modules/nf-core/multiqc/main'
+include { paramsSummaryMap                              } from 'plugin/nf-schema'
+include { paramsSummaryMultiqc                          } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { softwareVersionsToYAML                        } from '../subworkflows/nf-core/utils_nfcore_pipeline'
+include { methodsDescriptionText                        } from '../subworkflows/local/utils_nfcore_insectgenomeannotation_pipeline'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -258,6 +260,22 @@ workflow INSECTGENOMEANNOTATION {
     }
 
     //
+    // MODULE: Download the data of InterProScan once, if there isn't a copy. It is used for predicted genes, and for the GO terms
+    // of supplied annotations
+    //
+    def ch_interproscan_db = channel.value(interproscan_db ? file(interproscan_db, checkIfExists: true) : [])
+    if (!skip_interproscan && !interproscan_db && (!skip_gene_prediction || !skip_go_summary)) {
+        def ch_version = skip_gene_prediction
+            ? ch_supplied_proteins.first().map { _meta, _fasta -> '5.59-91.0' }
+            : channel.value('5.59-91.0')
+        INTERPROSCAN_DOWNLOAD ( ch_version )
+        ch_interproscan_db = INTERPROSCAN_DOWNLOAD.out.db
+    }
+
+    // Results of InterProScan for each annotation, with the same names as in ch_go_proteins
+    def ch_interproscan = channel.empty()
+
+    //
     // SUBWORKFLOW: Predict genes
     //
     if (!skip_gene_prediction) {
@@ -326,9 +344,10 @@ workflow INSECTGENOMEANNOTATION {
                 skip_swissprot,
                 skip_swissprot ? [] : file(swissprot_db, checkIfExists: true),
                 skip_interproscan,
-                interproscan_db ? file(interproscan_db, checkIfExists: true) : null,
+                ch_interproscan_db,
                 interproscan_batch_size
             )
+            ch_interproscan = PROTEIN_FUNCTIONS.out.interproscan.map { meta, tsv -> [ [ id: "${meta.id}.predicted" ], tsv ] }
             ch_multiqc_files = ch_multiqc_files.mix(
                 PROTEIN_FUNCTIONS.out.summary
                     .map { _meta, tsv -> tsv }
@@ -340,9 +359,23 @@ workflow INSECTGENOMEANNOTATION {
     //
     // SUBWORKFLOW: Find the GO terms of the supplied and predicted proteins in the same way, so that they can be compared
     //
-    if (!skip_eggnog) {
+    if (!skip_eggnog || (!skip_interproscan && !skip_go_summary)) {
+        if (skip_interproscan) {
+            ch_interproscan = ch_go_proteins.map { meta, _fasta -> [ meta, [] ] }
+        } else if (!skip_go_summary) {
+            // The predicted proteins have been through InterProScan already
+            INTERPROSCAN_SUPPLIED (
+                ch_supplied_proteins.map { meta, fasta -> [ [ id: "${meta.id}.supplied" ], fasta ] },
+                ch_interproscan_db,
+                interproscan_batch_size
+            )
+            ch_interproscan = ch_interproscan.mix(INTERPROSCAN_SUPPLIED.out.tsv)
+        }
+
         GO_TERMS (
             ch_go_proteins,
+            ch_interproscan,
+            skip_eggnog,
             eggnog_db ? file(eggnog_db, checkIfExists: true) : null,
             skip_go_summary,
             skip_go_summary ? [] : file(go_obo, checkIfExists: true)

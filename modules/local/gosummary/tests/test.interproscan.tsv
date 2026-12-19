@@ -1,0 +1,5 @@
+g1-t1	0123456789abcdef0123456789abcdef	300	Pfam	PF00001	Made for this test	1	90	1.0E-10	T	19-12-2026	IPR000001	Made for this test	GO:0044822
+g2-t1	0123456789abcdef0123456789abcdef	300	Pfam	PF00001	Made for this test	1	90	1.0E-10	T	19-12-2026	IPR000001	Made for this test	GO:0003676|GO:0005634
+g2-t2	0123456789abcdef0123456789abcdef	300	Pfam	PF00001	Made for this test	1	90	1.0E-10	T	19-12-2026	IPR000001	Made for this test	GO:0003677
+g3-t1	0123456789abcdef0123456789abcdef	300	Pfam	PF00001	Made for this test	1	90	1.0E-10	T	19-12-2026	IPR000001	Made for this test	GO:0003677(InterPro)|GO:0003677(PANTHER)
+g4-t1	0123456789abcdef0123456789abcdef	300	Pfam	PF00001	Made for this test	1	90	1.0E-10	T	19-12-2026	IPR000001	Made for this test	-

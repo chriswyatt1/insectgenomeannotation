@@ -14,6 +14,7 @@ nextflow_pipeline {
             params {
                 outdir               = "$outputDir"
                 skip_gene_prediction = false
+                skip_interproscan    = false
                 protein_db           = "${projectDir}/tests/testdata/proteins.fasta.gz"
                 skip_quast           = true
                 skip_input_gff_qc    = true
@@ -47,7 +48,8 @@ nextflow_pipeline {
                 { assert annotation.any { file -> file == 'annotation/apis_mellifera.annotation.functions.gff' } },
                 { assert annotation.any { file -> file == 'annotation/bombus_terrestris.annotation.functions.gff' } },
                 { assert path("$outputDir/go_terms/apis_mellifera.predicted.emapper.annotations").exists() },
-                { assert path("$outputDir/go_terms/bombus_terrestris.predicted.emapper.annotations").exists() }
+                { assert path("$outputDir/go_terms/bombus_terrestris.predicted.emapper.annotations").exists() },
+                { assert path("$outputDir/go_terms/apis_mellifera.predicted.gene_go_terms.tsv").exists() }
             )
         }
     }

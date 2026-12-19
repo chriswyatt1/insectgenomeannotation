@@ -1,7 +1,7 @@
 ## Made for this test, in the format of eggNOG-mapper 2
 ##
-#query	seed_ortholog	evalue	score	eggNOG_OGs	max_annot_lvl	COG_category	Description	Preferred_name	GOs	EC	KEGG_ko	KEGG_Pathway	KEGG_Module	KEGG_Reaction	KEGG_rclass	BRITE	KEGG_TC	CAZy	BiGG_Reaction	PFAMs
-g1-t1	7227.X	1e-50	200.0	TEST1@1|root	1|root	S	RNA binding protein #1	-	GO:0003723,GO:0044822,GO:9999999	-	-	-	-	-	-	-	-	-	-	-
-g2-t1	7227.X	1e-50	200.0	TEST1@1|root	1|root	S	Nuclear protein	-	GO:0003723,GO:0005634	-	-	-	-	-	-	-	-	-	-	-
-g3-t1	7227.X	1e-50	200.0	TEST1@1|root	1|root	S	Unknown protein	-	-	-	-	-	-	-	-	-	-	-	-	-
-## 4 queries scanned
+#query	GOs
+g1-t1	GO:0003674,GO:0005488,GO:0003676,GO:0003723,GO:0044822,GO:9999999
+g2-t1	GO:0003674,GO:0005488,GO:0003676,GO:0003723,GO:0005654
+g3-t1	-
+## 3 queries scanned

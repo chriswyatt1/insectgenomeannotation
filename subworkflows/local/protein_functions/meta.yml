@@ -11,9 +11,7 @@ components:
   - agat/spextractsequences
   - blast/makeblastdb
   - blast/blastp
-  - interproscan/download
-  - interproscan
-  - find/concatenate
+  - interproscan_batches
   - agat/spmanagefunctionalannotation
   - proteinfunctions
 input:
@@ -39,9 +37,9 @@ input:
   - val_skip_interproscan:
       type: boolean
       description: Don't run InterProScan
-  - val_interproscan_db:
+  - ch_interproscan_db:
       type: directory
-      description: The data folder of InterProScan, [] for the small sample that comes with it, or null to download it
+      description: The data folder of InterProScan, or [] for the small sample that comes with it
   - val_batch_size:
       type: integer
       description: Number of proteins in each InterProScan task

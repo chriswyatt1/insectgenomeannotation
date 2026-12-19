@@ -233,27 +233,46 @@ The report shows how many genes have a match. Turn this off with `--skip_swisspr
 <summary>Output files</summary>
 
 - `go_terms/`
+  - `*.gene_go_terms.tsv`: **GO terms of each gene, and whether they come from eggNOG, InterProScan or both.**
   - `go_terms.tsv`: Number of genes that have each GO term, for every annotation.
   - `*.emapper.annotations`: GO terms and other functions of each protein, as a [table from eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2.1.5-to-v2.1.13#output-files).
   - `*.emapper.seed_orthologs`: The closest match of each protein in eggNOG.
+- `protein_functions/`
+  - `*.supplied.interproscan.tsv`: Results of InterProScan for supplied annotations.
 
 </details>
 
-[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) finds GO terms from the orthologs of each protein. File names have `supplied` for annotations from the samplesheet, and `predicted` for those made by the pipeline.
+[eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) finds GO terms from the orthologs of each protein, and [InterProScan](https://www.ebi.ac.uk/interpro/) from its domains and families. File names have `supplied` for annotations from the samplesheet, and `predicted` for those made by the pipeline.
+
+`*.gene_go_terms.tsv` has one line for each gene, with these columns:
+
+| Column              | Description                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `gene`              | ID of the gene.                                                                                           |
+| `protein`           | Protein that was searched, from the longest transcript of the gene.                                       |
+| `source`            | Where the GO terms of the gene come from: `both`, `eggNOG`, `InterProScan`, or `none` if it has no terms. |
+| `both`              | GO terms that both tools found.                                                                           |
+| `eggnog_only`       | GO terms that only eggNOG-mapper found.                                                                   |
+| `interproscan_only` | GO terms that only InterProScan found.                                                                    |
+
+This file has the most specific terms that each tool found. If one tool finds a general term, such as _nucleic acid binding_, and the other a more specific one below it, such as _RNA binding_, then the general term is in `both`, and the specific one is only from the second tool.
 
 `go_terms.tsv` has these columns:
 
-| Column       | Description                                                                                              |
-| ------------ | -------------------------------------------------------------------------------------------------------- |
-| `annotation` | Name of the sample, followed by `supplied` or `predicted`.                                               |
-| `go_id`      | GO term, as it is in eggNOG.                                                                             |
-| `name`       | Name of the term in the current Gene Ontology. Empty if the term isn't there any more.                   |
-| `namespace`  | `biological_process`, `molecular_function` or `cellular_component`.                                      |
-| `genes`      | Number of genes that have this term. Each gene counts once, using the protein of its longest transcript. |
+| Column                    | Description                                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `annotation`              | Name of the sample, followed by `supplied` or `predicted`.                                               |
+| `go_id`                   | GO term. Old IDs of terms that were merged are replaced by the current ID.                               |
+| `name`                    | Name of the term in the Gene Ontology. Empty if the term isn't there any more.                           |
+| `namespace`               | `biological_process`, `molecular_function` or `cellular_component`.                                      |
+| `genes`                   | Number of genes that have this term. Each gene counts once, using the protein of its longest transcript. |
+| `genes_both`              | Number of genes that have this term from both tools.                                                     |
+| `genes_eggnog_only`       | Number of genes that have this term only from eggNOG.                                                    |
+| `genes_interproscan_only` | Number of genes that have this term only from InterProScan.                                              |
 
-eggNOG also lists the more general terms above each GO term, so the terms with the most genes are usually very general.
+These numbers include the more general terms above each GO term (`is_a` and `part_of` in the Gene Ontology), so the terms with the most genes are usually very general.
 
-These GO terms are not added to the annotation file. The ones in `*.annotation.functions.gff` come from [InterProScan](#protein-functions), and can be different.
+The GO terms from eggNOG are not added to the annotation file. The ones in `*.annotation.functions.gff` come from InterProScan, for every transcript.
 
 ### MultiQC
 

@@ -56,6 +56,79 @@
             "nextflow": "26.04.6"
         }
     },
+    "GO terms from both tools": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_terms.tsv:md5,f79be83739a6e6b1f90cae8f609764ce"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.gene_go_terms.tsv:md5,7fbaa26d5c590b623a81700c90293dd0"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,8cfabff936b877d7632829304111c474"
+                    ]
+                ],
+                "3": [
+                    [
+                        "GOSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ],
+                "genes": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.gene_go_terms.tsv:md5,7fbaa26d5c590b623a81700c90293dd0"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,8cfabff936b877d7632829304111c474"
+                    ]
+                ],
+                "terms": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_terms.tsv:md5,f79be83739a6e6b1f90cae8f609764ce"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "GOSUMMARY",
+                        "python",
+                        "3.9.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-19T20:20:24.373875",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
     "GO terms - stub": {
         "content": [
             {
@@ -72,14 +145,30 @@
                         {
                             "id": "test"
                         },
-                        "test.go_summary.tsv:md5,f284c318256fafc2912b4c6808a9b363"
+                        "test.gene_go_terms.tsv:md5,c9adb3ffaf819513fb97363549d8a5d4"
                     ]
                 ],
                 "2": [
                     [
+                        {
+                            "id": "test"
+                        },
+                        "test.go_summary.tsv:md5,f284c318256fafc2912b4c6808a9b363"
+                    ]
+                ],
+                "3": [
+                    [
                         "GOSUMMARY",
                         "python",
                         "3.9.5"
+                    ]
+                ],
+                "genes": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.gene_go_terms.tsv:md5,c9adb3ffaf819513fb97363549d8a5d4"
                     ]
                 ],
                 "summary": [
@@ -107,7 +196,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-14T17:13:05.946521",
+        "timestamp": "2026-12-19T20:21:01.448937",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

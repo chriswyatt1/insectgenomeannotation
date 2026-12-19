@@ -28,6 +28,7 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#15](https://github.com/chriswyatt1/insectgenomeannotation/pull/15) Use up to five rounds of reserve RNA-seq runs (`--sra_reserve_rounds`) for genomes that still have too few good libraries
 - [#19](https://github.com/chriswyatt1/insectgenomeannotation/pull/19) Show which genomes have less evidence for their genes than the others, and why, and use every RNA-seq library of genomes that have too few good ones
 - [#20](https://github.com/chriswyatt1/insectgenomeannotation/pull/20) Carry on with the other genomes if genes can't be predicted for one, and show which genomes have no annotation and which step failed
+- [#22](https://github.com/chriswyatt1/insectgenomeannotation/pull/22) Combine the GO terms from eggNOG-mapper and InterProScan, for supplied and predicted genes, and show which of them each term comes from
 
 ### `Fixed`
 

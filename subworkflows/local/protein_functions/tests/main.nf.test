@@ -86,7 +86,7 @@ nextflow_workflow {
         }
     }
 
-    test("only InterProScan, with a download - stub") {
+    test("only InterProScan - stub") {
 
         options "-stub"
 
@@ -104,7 +104,7 @@ nextflow_workflow {
                 input[2] = true
                 input[3] = []
                 input[4] = false
-                input[5] = null
+                input[5] = []
                 input[6] = 1000
                 """
             }
@@ -113,7 +113,7 @@ nextflow_workflow {
         then {
             assert workflow.success
             assertAll(
-                { assert workflow.trace.succeeded().count { task -> task.name.contains('INTERPROSCAN_DOWNLOAD') } == 1 },
+                { assert workflow.trace.succeeded().count { task -> task.name.contains(':INTERPROSCAN ') } == 2 },
                 { assert workflow.trace.succeeded().count { task -> task.name.contains('BLAST') } == 0 },
                 { assert workflow.out.gff.collect { meta, _gff -> meta.id }.sort() == [ 'one', 'two' ] },
                 { assert workflow.out.summary.size() == 2 }

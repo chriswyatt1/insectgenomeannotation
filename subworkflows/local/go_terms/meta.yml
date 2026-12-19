@@ -17,6 +17,15 @@ input:
         Proteins of an annotation, with one for each gene
         Structure: [ val(meta), path(fasta) ]
       pattern: "*.{fa,faa,fasta}"
+  - ch_interproscan:
+      type: file
+      description: |
+        Results of InterProScan for the same annotations, or an empty list if it is skipped
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.interproscan.tsv"
+  - val_skip_eggnog:
+      type: boolean
+      description: Don't run eggNOG-mapper
   - val_eggnog_db:
       type: directory
       description: Folder with the eggNOG database, or null to download it
@@ -40,10 +49,16 @@ output:
         Number of genes that have each GO term. Empty channel if skipped
         Structure: [ val(meta), path(tsv) ]
       pattern: "*.go_terms.tsv"
+  - genes:
+      type: file
+      description: |
+        GO terms of each gene, and whether they come from eggNOG, InterProScan or both. Empty channel if skipped
+        Structure: [ val(meta), path(tsv) ]
+      pattern: "*.gene_go_terms.tsv"
   - summary:
       type: file
       description: |
-        Number of genes that have a match in eggNOG, and that have GO terms. Empty channel if skipped
+        Number of genes that have GO terms, from both tools or from only one. Empty channel if skipped
         Structure: [ val(meta), path(tsv) ]
       pattern: "*.go_summary.tsv"
 authors:

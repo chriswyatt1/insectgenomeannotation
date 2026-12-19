@@ -160,6 +160,7 @@ nextflow_function {
                 protein_db           = "proteins.fasta"
                 eggnog_db            = null
                 interproscan_db      = null
+                skip_interproscan    = false
             }
             function {
                 """
@@ -174,7 +175,7 @@ nextflow_function {
         }
     }
 
-    test("missingDatabases - only eggNOG is needed for supplied annotations") {
+    test("missingDatabases - both are needed for the GO terms of supplied annotations") {
 
         function "missingDatabases"
 
@@ -184,6 +185,7 @@ nextflow_function {
                 protein_db           = "proteins.fasta"
                 eggnog_db            = null
                 interproscan_db      = null
+                skip_interproscan    = false
             }
             function {
                 """
@@ -194,7 +196,7 @@ nextflow_function {
 
         then {
             assert function.success
-            assert function.result.collect { database -> database.tokenize(' ')[0] } == [ 'eggNOG' ]
+            assert function.result.collect { database -> database.tokenize(' ')[0] } == [ 'InterProScan', 'eggNOG' ]
         }
     }
 
@@ -208,6 +210,7 @@ nextflow_function {
                 protein_db           = "proteins.fasta"
                 eggnog_db            = null
                 interproscan_db      = null
+                skip_interproscan    = false
             }
             function {
                 """
@@ -232,6 +235,7 @@ nextflow_function {
                 protein_db           = "proteins.fasta"
                 eggnog_db            = "eggnog"
                 interproscan_db      = "interproscan"
+                skip_interproscan    = false
             }
             function {
                 """

@@ -17,7 +17,6 @@ nextflow_pipeline {
                 skip_quast           = true
                 skip_input_gff_qc    = true
                 skip_repeats         = true
-                skip_interproscan    = true
             }
         }
 
@@ -53,7 +52,6 @@ nextflow_pipeline {
                 skip_quast           = true
                 skip_input_gff_qc    = true
                 skip_repeats         = true
-                skip_interproscan    = true
             }
         }
 

@@ -16,7 +16,7 @@
                     {
                         "id": "apis_mellifera"
                     },
-                    "apis_mellifera.go_terms.tsv:md5,30a99ec16d1d80bbe62f553065407ef9"
+                    "apis_mellifera.go_terms.tsv:md5,cedabebeab9afc6b0aec2c652d16d8a4"
                 ]
             ],
             [
@@ -24,11 +24,19 @@
                     {
                         "id": "apis_mellifera"
                     },
-                    "apis_mellifera.go_summary.tsv:md5,83aa8e8b71a0902a604d9c14fe6d7616"
+                    "apis_mellifera.gene_go_terms.tsv:md5,6eefc070438b20f62d98db0708b6be10"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "apis_mellifera"
+                    },
+                    "apis_mellifera.go_summary.tsv:md5,2040cfc22bb06b9f0bd02d3be2460dc7"
                 ]
             ]
         ],
-        "timestamp": "2026-12-14T17:13:34.81536",
+        "timestamp": "2026-12-19T20:21:26.310542",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
