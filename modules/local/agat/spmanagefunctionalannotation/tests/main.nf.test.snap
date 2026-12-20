@@ -14,12 +14,12 @@
                     [
                         "AGAT_SPMANAGEFUNCTIONALANNOTATION",
                         "agat",
-                        "1.6.1"
+                        "1.7.0"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-12T23:39:41.339454",
+        "timestamp": "2026-12-20T08:58:54.12656",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

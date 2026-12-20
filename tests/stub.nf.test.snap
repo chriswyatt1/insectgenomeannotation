@@ -33,7 +33,7 @@
                     "sratools": "3.2.1"
                 },
                 "DUPLICATEDREGIONS": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "EGGNOGMAPPER": {
                     "eggnog-mapper": "2.1.15"
@@ -48,14 +48,14 @@
                     "gawk": "5.3.1"
                 },
                 "GENEOVERLAPS": {
-                    "genomicranges": "1.54.1",
-                    "r_base": "4.3.3"
+                    "genomicranges": "1.64.0",
+                    "r_base": "4.5.3"
                 },
                 "GENESTRUCTURE": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "GOSUMMARY": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
@@ -94,7 +94,7 @@
                     "repeatmasker": "4.1.5"
                 },
                 "RESTORE_REPEATS": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "RUNINFO_GENUS": {
                     "entrez-direct": 26.0
@@ -118,13 +118,13 @@
                     "samtools": 1.25
                 },
                 "SELECTRNASEQRUNS": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "SEQKIT_UNMASK": {
                     "seqkit": "2.13.0"
                 },
                 "SHORTEN_REPEATS": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "SRATOOLS_FASTERQDUMP": {
                     "pigz": 2.8,
@@ -135,13 +135,13 @@
                     "sratools": "3.2.1"
                 },
                 "TABLE_FCSGX": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "TABLE_TE": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "TEPROTEINS": {
-                    "python": "3.9.5"
+                    "python": "3.15.3"
                 },
                 "TRIMMOMATIC": {
                     "trimmomatic": 0.39
@@ -306,7 +306,7 @@
                 "run_summary/run_summary.docx"
             ]
         ],
-        "timestamp": "2026-12-19T23:10:52.110802",
+        "timestamp": "2026-12-20T09:21:23.227624",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

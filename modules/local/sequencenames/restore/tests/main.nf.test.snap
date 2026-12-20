@@ -46,7 +46,7 @@
                     [
                         "SEQUENCENAMES_RESTORE",
                         "python",
-                        "3.9.5"
+                        "3.15.3"
                     ]
                 ],
                 "gff": [
@@ -93,12 +93,12 @@
                     [
                         "SEQUENCENAMES_RESTORE",
                         "python",
-                        "3.9.5"
+                        "3.15.3"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-19T16:32:33.196185",
+        "timestamp": "2026-12-20T09:07:12.136315",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
