@@ -45,5 +45,6 @@ Initial release of chriswyatt1/insectgenomeannotation, created with the [nf-core
 - [#13](https://github.com/chriswyatt1/insectgenomeannotation/pull/13) Update the nf-core MultiQC module and the `utils_nfcore_pipeline` and `utils_nextflow_pipeline` subworkflows
 - [#16](https://github.com/chriswyatt1/insectgenomeannotation/pull/16) Update BRAKER3 from 3.0.7.5 to 3.1.5, which uses `odb12` lineages, and run it in CI
 - [#26](https://github.com/chriswyatt1/insectgenomeannotation/pull/26) Update InterProScan from 5.59-91.0 to 5.78-109.0, in the container of the InterProScan team. This step doesn't support conda any more
+- [#27](https://github.com/chriswyatt1/insectgenomeannotation/pull/27) Update the tools in the local modules: Python from 3.9.5 to 3.15.3, GenomicRanges from 1.54.1 to 1.64.0 with R 4.5.3, and AGAT from 1.6.1 to 1.7.0 where functions are added to the annotation
 
 ### `Deprecated`

@@ -4,8 +4,8 @@ process GENESTRUCTURE {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/python:3.9--1'
-        : 'quay.io/biocontainers/python:3.9--1'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f9/f94c17f06bd2736e017142bd29e8f85e38d598803dcbff5f89d19a7b79b3c936/data'
+        : 'community.wave.seqera.io/library/python:3.15.3--4aa0c19cd2b4a790'}"
 
     input:
     tuple val(meta), path(gff), path(overlap_counts)

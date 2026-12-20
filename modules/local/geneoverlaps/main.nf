@@ -3,7 +3,9 @@ process GENEOVERLAPS {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container 'ecoflowucl/gene_overlap:v1.0'
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/65/657bd48ac70d3654dda9095b1d81bc2a3dc3084591caca45490c1eaf4f501048/data'
+        : 'community.wave.seqera.io/library/bioconductor-genomicranges_r-base_r-dplyr:16c6e6ac99c3291c'}"
 
     input:
     tuple val(meta), path(gff)
