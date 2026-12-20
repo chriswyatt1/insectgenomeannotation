@@ -207,7 +207,7 @@ def missingDatabases(has_annotations) {
     def missing = []
     def has_supplied = has_annotations && !params.skip_input_gff_qc
     if (!params.skip_interproscan && !params.interproscan_db && (!params.skip_gene_prediction || (has_supplied && !params.skip_go_summary))) {
-        missing << "InterProScan 5.59-91.0, to find protein domains and GO terms: 6.5 GB, or 34 GB and 89,000 files after unpacking.\n    Give its folder with '--interproscan_db', or leave this step out with '--skip_interproscan'."
+        missing << "InterProScan 5.78-109.0, to find protein domains and GO terms: 7 GB, or 52 GB and 87,000 files after unpacking.\n    Give its folder with '--interproscan_db', or leave this step out with '--skip_interproscan'."
     }
     def has_proteins = has_supplied || (!params.skip_gene_prediction && !params.skip_annotation_qc)
     if (!params.skip_eggnog && !params.eggnog_db && has_proteins) {
@@ -237,8 +237,8 @@ def validateInputParameters() {
     if (!params.skip_gene_prediction && !params.protein_db) {
         error("Gene prediction needs a file of proteins from related species. Please set '--protein_db', or use '--skip_gene_prediction'. The usage documentation suggests where to get one.")
     }
-    if (!params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/35.0").exists()) {
-        error("'--interproscan_db' must be the 'data' folder of InterProScan 5.59-91.0, but ${params.interproscan_db} doesn't have the databases of that version. The usage documentation says how to download them.")
+    if (!params.skip_interproscan && params.interproscan_db && !file("${params.interproscan_db}/pfam/38.2").exists()) {
+        error("'--interproscan_db' must be the 'data' folder of InterProScan 5.78-109.0, but ${params.interproscan_db} doesn't have the databases of that version. The usage documentation says how to download them.")
     }
     if (!params.skip_eggnog && params.eggnog_db) {
         def missing = [ 'eggnog.db', 'eggnog_proteins.dmnd' ].findAll { name -> !file("${params.eggnog_db}/${name}").exists() }

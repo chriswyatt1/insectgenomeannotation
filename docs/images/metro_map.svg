@@ -146,13 +146,13 @@
 <text x="1398" y="516" font-size="13" text-anchor="middle" fill="#555">90 MB</text>
 <path d="M 1548.2,529.0 V 547.0 A 15.0,5 0 0 0 1578.2,547.0 V 529.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1563.2" cy="529.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
 <text x="1563" y="500" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">InterPro</text>
-<text x="1563" y="516" font-size="13" text-anchor="middle" fill="#555">34 GB</text>
+<text x="1563" y="516" font-size="13" text-anchor="middle" fill="#555">52 GB</text>
 <path d="M 321.0,913.0 V 931.0 A 15.0,5 0 0 0 351.0,931.0 V 913.0" fill="#BFE3E0" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="336" cy="913.0" rx="15.0" ry="5" fill="#E9F6F5" stroke="#0B4F4F" stroke-width="2"/>
 <text x="336" y="955" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">BUSCO lineage</text>
 <text x="336" y="971" font-size="13" text-anchor="middle" fill="#555">280 MB</text>
 <path d="M 557.0,913.0 V 931.0 A 15.0,5 0 0 0 587.0,931.0 V 913.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="572" cy="913.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
 <text x="572" y="955" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">InterPro</text>
-<text x="572" y="971" font-size="13" text-anchor="middle" fill="#555">34 GB</text>
+<text x="572" y="971" font-size="13" text-anchor="middle" fill="#555">52 GB</text>
 <path d="M 1536.4,783.0 V 801.0 A 15.0,5 0 0 0 1566.4,801.0 V 783.0" fill="#0B6E6E" stroke="#0B4F4F" stroke-width="2"/><ellipse cx="1551.4" cy="783.0" rx="15.0" ry="5" fill="#3F9B98" stroke="#0B4F4F" stroke-width="2"/>
 <text x="1551" y="754" font-size="14" font-weight="bold" text-anchor="middle" fill="#0B4F4F">eggNOG</text>
 <text x="1551" y="770" font-size="13" text-anchor="middle" fill="#555">48 GB</text>

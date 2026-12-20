@@ -115,7 +115,8 @@
                     "interproscan": {
                         "branch": "master",
                         "git_sha": "c578dba977c0ce72256de346cde6731045714313",
-                        "installed_by": ["modules"]
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/interproscan/interproscan.diff"
                     },
                     "minimap2/align": {
                         "branch": "master",

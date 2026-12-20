@@ -269,8 +269,8 @@ workflow INSECTGENOMEANNOTATION {
     def ch_interproscan_db = channel.value(interproscan_db ? file(interproscan_db, checkIfExists: true) : [])
     if (!skip_interproscan && !interproscan_db && (!skip_gene_prediction || !skip_go_summary)) {
         def ch_version = skip_gene_prediction
-            ? ch_supplied_proteins.first().map { _meta, _fasta -> '5.59-91.0' }
-            : channel.value('5.59-91.0')
+            ? ch_supplied_proteins.first().map { _meta, _fasta -> '5.78-109.0' }
+            : channel.value('5.78-109.0')
         INTERPROSCAN_DOWNLOAD ( ch_version )
         ch_interproscan_db = INTERPROSCAN_DOWNLOAD.out.db
     }

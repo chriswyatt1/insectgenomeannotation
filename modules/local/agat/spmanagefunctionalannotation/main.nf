@@ -8,7 +8,7 @@ process AGAT_SPMANAGEFUNCTIONALANNOTATION {
         : 'community.wave.seqera.io/library/agat:1.6.1--1f8d94d325805bb4'}"
 
     input:
-    tuple val(meta), path(gff), path(blast), path(interproscan)
+    tuple val(meta), path(gff), path(blast), path(interproscan, stageAs: 'input/*')
     path proteins_db
 
     output:
@@ -29,9 +29,12 @@ process AGAT_SPMANAGEFUNCTIONALANNOTATION {
     def db_name        = is_compressed ? proteins_db.baseName : proteins_db
     def uncompress_db  = is_compressed ? "gzip -c -d ${proteins_db} > ${db_name}" : ''
     def blast_arg      = blast         ? "--blast ${blast} --db ${db_name}"       : ''
-    def interpro_arg   = interproscan  ? "--interpro ${interproscan}"             : ''
+    def interpro_arg   = interproscan  ? '--interpro interproscan.tsv'            : ''
+    // InterProScan writes where each GO term comes from, such as GO:0003723(InterPro), and AGAT would add this to the GFF file
+    def clean_go       = interproscan  ? "awk -F '\\t' -v OFS='\\t' 'NF > 13 { gsub(/\\([^)]*\\)/, \"\", \$14) } { print }' ${interproscan} > interproscan.tsv" : ''
     """
     ${uncompress_db}
+    ${clean_go}
 
     agat_sp_manage_functional_annotation.pl \\
         --gff ${gff} \\

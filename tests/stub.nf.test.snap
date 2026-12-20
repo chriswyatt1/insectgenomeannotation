@@ -74,10 +74,10 @@
                     "hisat2": "2.2.3"
                 },
                 "INTERPROSCAN": {
-                    "interproscan": "5.59-91.0"
+                    "interproscan": "5.78-109.0"
                 },
                 "INTERPROSCAN_DOWNLOAD": {
-                    "interproscan-database": "5.59-91.0"
+                    "interproscan-database": "5.78-109.0"
                 },
                 "JOIN_INTERPROSCAN": {
                     "coreutils": 9.4,
@@ -306,7 +306,7 @@
                 "run_summary/run_summary.docx"
             ]
         ],
-        "timestamp": "2026-12-19T21:15:28.890087",
+        "timestamp": "2026-12-19T23:10:52.110802",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

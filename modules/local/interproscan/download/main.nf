@@ -8,10 +8,9 @@ process INTERPROSCAN_DOWNLOAD {
     label 'error_retry'
 
     // The databases have to be from the same version as InterProScan, so this must match the INTERPROSCAN module
-    conda "${moduleDir}/environment.yml"
-    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/interproscan:5.59_91.0--hec16e2b_1'
-        : 'quay.io/biocontainers/interproscan:5.59_91.0--hec16e2b_1'}"
+    container "docker.io/interpro/interproscan:5.78-109.0"
+    // The container starts InterProScan instead of the script, unless this is turned off
+    containerOptions "${workflow.containerEngine in ['docker', 'podman'] ? '--entrypoint \"\"' : ''}"
 
     input:
     val version
@@ -24,6 +23,9 @@ process INTERPROSCAN_DOWNLOAD {
     task.ext.when == null || task.ext.when
 
     script:
+    if (workflow.profile.tokenize(',').intersect(['conda', 'mamba']).size() >= 1) {
+        error("INTERPROSCAN_DOWNLOAD module does not support Conda, as Bioconda doesn't have this version of InterProScan. Please use Docker / Singularity / Podman instead.")
+    }
     def args = task.ext.args ?: ''
     """
     url=https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/${version}/alt
@@ -36,17 +38,13 @@ process INTERPROSCAN_DOWNLOAD {
     rm \${file}
     mv interproscan-${version}/data .
 
-    # Index the HMMER databases, using the set-up script of InterProScan with the new data folder. Some databases need an
-    # older version of HMMER, which comes with InterProScan, but the conda package uses the same version for all of them
-    interproscan_dir=\$( dirname "\$( find "\$( dirname "\$( dirname "\$( which interproscan.sh )" )" )/share" -name interproscan.properties )" )
+    # Index the HMMER databases, using the set-up script of InterProScan with the new data folder
     sed \\
-        -e "s|^bin\\.directory=.*|bin.directory=\${interproscan_dir}/bin|" \\
+        -e "s|^bin\\.directory=.*|bin.directory=/opt/interproscan/bin|" \\
         -e "s|^data\\.directory=.*|data.directory=\$PWD/data|" \\
-        -e "s|^binary\\.hmmer3\\.path=.*|binary.hmmer3.path=\${interproscan_dir}/bin/hmmer/hmmer3/3.1b1|" \\
-        -e "s|^binary\\.hmmer33\\.path=.*|binary.hmmer33.path=\${interproscan_dir}/bin/hmmer/hmmer3/3.3|" \\
-        \${interproscan_dir}/interproscan.properties \\
+        /opt/interproscan/interproscan.properties \\
         > interproscan.properties
-    python3 \${interproscan_dir}/setup.py interproscan.properties
+    python3 /opt/interproscan/setup.py interproscan.properties
     """
 
     stub:
